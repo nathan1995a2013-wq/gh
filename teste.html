@@ -27,7 +27,8 @@
     @media(max-width:520px){header{padding:0 10px;gap:9px}.brand{font-size:16px}.brand-mark{width:21px;height:21px}.header-divider{display:none}.board-name{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.save-state{font-size:0;gap:5px}.save-dot{width:8px;height:8px}.header-actions{gap:4px}.quiet-btn{min-height:31px;padding:0 7px;font-size:10px}.icon-btn{width:31px;height:31px;min-height:31px}.workspace{grid-template-columns:44px minmax(0,1fr)}.app{grid-template-rows:48px 1fr 88px}.phase-tag{font-size:9px;padding:7px 8px;top:9px}.floating.zoom-tools{right:8px;bottom:9px;gap:4px}.floating.fit-tools{left:8px;top:8px}.zoom-tools .icon-btn{width:29px;height:29px;min-height:29px}.node{width:38px;height:38px;font-size:11px}.mode-switch button{padding:7px 7px;font-size:10px}.game-controls{gap:4px}.roll-btn{font-size:10px;padding:8px}.die{width:29px;height:29px}.hud{gap:6px}.health{gap:4px}.health-track{width:45px}.inventory span{font-size:8px;padding:4px}.modal-head,.modal-body{padding-left:15px;padding-right:15px}.modal-foot{padding:10px 15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     .workspace{overflow:hidden}
-    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn{display:none!important}
+    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn,body.player-mode #publishBtn{display:none!important}
+    #publishBtn{white-space:nowrap}.publish-state{margin:-6px 0 14px;font-size:11px;color:#c6d6bc}.publish-state.unpublished{color:#f2c879}
     .test-board-note{margin:0 0 14px;padding:10px;border:1px solid #3c4c49;border-radius:6px;color:#c1cec3;font-size:11px;line-height:1.55}
     #testBoardBtn{white-space:nowrap}
     body.player-mode .workspace{grid-template-columns:minmax(0,1fr) 286px}
@@ -78,7 +79,7 @@
     }
     @media(max-width:850px) and (max-height:500px){.app{min-height:0;grid-template-rows:48px minmax(0,1fr) 76px}}
   </style>
-<script>window.RASTRO_JOGO={
+  <script>window.RASTRO_JOGO={
   "version": "demo-3",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
@@ -556,7 +557,9 @@
     "hordeStepsPerTurn": 4,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)"
   }
-};</script></head>
+}
+;</script>
+</head>
 <body class="player-mode">
   <div class="app">
     <header>
@@ -567,7 +570,8 @@
       <div class="header-actions">
         <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
         <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
-        <button class="quiet-btn primary" id="exportJogoBtn" title="Baixar o jogo.json para publicar no GitHub">Exportar jogo.json</button>
+        <button class="quiet-btn primary" id="publishBtn" title="Publicar este tabuleiro no link do jogo">Publicar no link do jogo</button>
+        <button class="quiet-btn wide" id="exportJogoBtn" title="Baixar o jogo.json (alternativa manual)">Exportar jogo.json</button>
         <button class="quiet-btn wide" id="tilesBtn" title="Construir cenário com tiles PNG">Tiles</button>
         <button class="quiet-btn wide" id="importBtn" title="Importar tabuleiro JSON">Importar</button>
         <button class="quiet-btn wide" id="exportBtn" title="Exportar tabuleiro JSON">Exportar</button>
@@ -613,12 +617,14 @@
               <button class="quiet-btn" id="mobileImportBtn">Importar</button>
               <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
             </div>
-            <button class="quiet-btn primary" id="mobileExportJogoBtn">Exportar jogo.json</button>
-            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor: o link público do jogo mostra só o jogo já publicado. Para publicar, use Exportar jogo.json.</p>
+            <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
+            <button class="quiet-btn" id="mobileExportJogoBtn">Exportar jogo.json</button>
+            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
           </div>
           <h1 class="panel-heading">Percurso</h1>
           <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
-          <p class="test-board-note">▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. O link público do jogo mostra só o jogo já publicado; para publicar, use <strong>Exportar jogo.json</strong>.</p>
+          <p class="test-board-note">▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
+          <p class="publish-state" id="publishState"></p>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Desafio</div>
           <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
@@ -660,6 +666,10 @@
       const GAME_CACHE_KEY='rastro-jogo-cache-v1', GAME_PROGRESS_KEY='rastro-game-progress-v1';
       const DB_NAME='rastro-local-v1', DB_STORE='records';
       const IS_ADMIN=new URLSearchParams(location.search).has('admin')||window.RASTRO_ADMIN===true;
+      // Publicação direta no GitHub. Ao publicar a versão oficial, troque branch para 'main'.
+      const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json'};
+      const GITHUB_TOKEN_KEY='rastro-github-token-v1',PUBLISHED_SNAPSHOT_KEY='rastro-published-snapshot-v1';
+      const PUBLISHED_RAW_URL=`https://raw.githubusercontent.com/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/${PUBLISH_CONFIG.branch}/${PUBLISH_CONFIG.path}`;
       let database=null, useLocalStorage=false;
       const storageReady=new Promise((resolve,reject)=>{
         if(!window.indexedDB){useLocalStorage=true;resolve();return}
@@ -755,7 +765,7 @@
         if(state.mode==='game'){scheduleGameProgressSave();return}
         if(!state.isEditor)return;
         if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
-        state.dirty=true;setSaveStatus('saving','salvando');clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
+        state.dirty=true;setSaveStatus('saving','salvando');updatePublishState();clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
       }
       function saveSavedBoards(boards){return storageSet(SAVED_KEY,JSON.stringify(boards))}
       function toast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
@@ -1239,8 +1249,20 @@
         state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;state.gameProgressKey=null;state.checkpoint=null;
         state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=state.hordeEntryTurns;
       }
+      async function fetchPublishedJogo(fetchFn=fetch){
+        try{
+          const response=await fetchFn(PUBLISHED_RAW_URL,{cache:'no-cache'});
+          if(!response.ok)return null;
+          const jogo=await response.json();
+          return jogo&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length?jogo:null;
+        }catch{return null}
+      }
       async function loadGame(){
-        let jogo=window.RASTRO_JOGO||null;
+        // No preview de arquivo único, o link do jogo lê o jogo publicado no
+        // GitHub; se falhar (offline), cai para a demonstração embutida.
+        let jogo=window.RASTRO_JOGO?await fetchPublishedJogo():null;
+        if(jogo)await storageSet(GAME_CACHE_KEY,JSON.stringify(jogo)).catch(()=>{});
+        if(!jogo)jogo=window.RASTRO_JOGO||null;
         if(!jogo){
           try{
             const response=await fetch('./jogo.json',{cache:'no-cache'});
@@ -1267,6 +1289,92 @@
         const blob=new Blob([JSON.stringify(jogo,null,2)],{type:'application/json'}),a=document.createElement('a');
         a.href=URL.createObjectURL(blob);a.download='jogo.json';a.click();URL.revokeObjectURL(a.href);
         toast('jogo.json baixado. Coloque-o no repositório para publicar.');
+      }
+      function gameLink(){
+        if(window.RASTRO_GAME_LINK)return window.RASTRO_GAME_LINK;
+        const url=new URL(location.href);
+        if(url.pathname.endsWith('admin-teste.html'))url.pathname=url.pathname.replace(/admin-teste\.html$/,'teste.html');
+        else if(url.pathname.endsWith('admin.html'))url.pathname=url.pathname.replace(/admin\.html$/,'');
+        url.search='';url.hash='';
+        return url.href;
+      }
+      function boardSummary(){
+        return{title:state.boardTitle||'Rastro',nodes:state.nodes.length,edges:state.nodes.reduce((sum,n)=>sum+(n.edges||[]).length,0),checkpoints:state.nodes.filter(n=>n.checkpoint).length};
+      }
+      function validateBoardForPublish(){
+        const errors=[],ids=new Set(state.nodes.map(n=>Number(n.id)));
+        if(state.nodes.length<2)errors.push('Crie pelo menos 2 nós antes de publicar.');
+        if(boardSummary().edges<1)errors.push('Conecte os nós: o tabuleiro precisa de pelo menos uma ligação.');
+        if(state.nodes.some(n=>(n.edges||[]).some(target=>!ids.has(Number(target)))))errors.push('Há ligações apontando para nós que não existem.');
+        return errors;
+      }
+      function publishedSnapshot(){try{return localStorage.getItem(PUBLISHED_SNAPSHOT_KEY)}catch{return null}}
+      function updatePublishState(){
+        if(!IS_ADMIN)return;
+        const published=publishedSnapshot(),current=snapshot(),el=$('publishState');
+        const label=!published?'Publicar no link do jogo':published===current?'Publicado ✓':'Publicar alterações ●';
+        ['publishBtn','mobilePublishBtn'].forEach(id=>{const b=$(id);if(b)b.textContent=label});
+        if(el){
+          el.textContent=!published?'Este tabuleiro ainda não foi publicado no link do jogo.':published===current?'Publicado: quem abrir o link do jogo joga este tabuleiro.':'Alterações não publicadas: o link do jogo ainda mostra a versão anterior.';
+          el.classList.toggle('unpublished',!!published&&published!==current);
+        }
+      }
+      function utf8ToBase64(text){
+        const bytes=new TextEncoder().encode(text);let binary='';
+        for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+        return btoa(binary);
+      }
+      function publishErrorMessage(status){
+        if(status===401)return 'Token inválido ou vencido. Confira o token e tente de novo.';
+        if(status===403)return 'Sem permissão para publicar. O token precisa ser só do repositório gh, com Contents: Read and write.';
+        if(status===404)return 'Não encontrei o repositório ou a branch, ou o token não tem acesso a eles.';
+        if(status===409||status===422)return 'Conflito: o jogo publicado mudou agora há pouco. Toque em Publicar de novo.';
+        return `O GitHub recusou a publicação (erro ${status}). Seu tabuleiro continua salvo neste aparelho.`;
+      }
+      async function publishToGitHub(token,jogo,fetchFn=fetch){
+        const api=`https://api.github.com/repos/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/contents/${PUBLISH_CONFIG.path}`;
+        const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+        let sha=null;
+        const current=await fetchFn(`${api}?ref=${encodeURIComponent(PUBLISH_CONFIG.branch)}`,{headers,cache:'no-store'});
+        if(current.ok){const data=await current.json();sha=data.sha||null}
+        else if(current.status!==404){const error=new Error(publishErrorMessage(current.status));error.status=current.status;throw error}
+        const body={message:`Publicar jogo: ${jogo.title}`,content:utf8ToBase64(JSON.stringify(jogo,null,2)),branch:PUBLISH_CONFIG.branch};
+        if(sha)body.sha=sha;
+        const response=await fetchFn(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
+        if(!response.ok){const error=new Error(publishErrorMessage(response.status));error.status=response.status;throw error}
+        return response.json();
+      }
+      function openPublish(){
+        if(!IS_ADMIN||!state.isEditor)return;
+        const errors=validateBoardForPublish(),summary=boardSummary();
+        if(errors.length){showModal('Ainda não dá para publicar','Ajuste o tabuleiro e tente de novo',`<div class="empty-panel">${errors.map(escapeHtml).join('<br>')}</div>`,[{label:'Entendi',primary:true,run:()=>$('modal').close()}]);return}
+        let savedToken='';try{savedToken=localStorage.getItem(GITHUB_TOKEN_KEY)||''}catch{}
+        const html=`<p class="preview-copy"><strong>${escapeHtml(summary.title)}</strong> · ${summary.nodes} nós · ${summary.edges} ligações · ${summary.checkpoints} checkpoint${summary.checkpoints===1?'':'s'} ⚑</p>
+        <p class="panel-sub">Quem abrir o link do jogo vai jogar este tabuleiro. Para publicar, cole seu token do GitHub (nunca a sua senha). Crie em: GitHub &gt; Settings &gt; Developer settings &gt; Fine-grained tokens &gt; Generate new token — acesso só ao repositório <strong>gh</strong>, permissão <strong>Contents: Read and write</strong>. O token fica guardado só neste aparelho.</p>
+        <div class="field"><label for="githubToken">Token do GitHub</label><input id="githubToken" type="password" autocomplete="off" placeholder="${savedToken?'Token salvo neste aparelho (deixe vazio para usar)':'Cole o token aqui'}"></div>
+        <div class="status-message" id="publishStatus"></div>`;
+        const actions=[{label:'Cancelar',run:()=>$('modal').close()}];
+        if(savedToken)actions.push({label:'Apagar token salvo',run:()=>{try{localStorage.removeItem(GITHUB_TOKEN_KEY)}catch{}toast('Token apagado deste aparelho');openPublish()}});
+        actions.push({label:'Publicar agora',primary:true,run:async()=>{
+          const typed=$('githubToken').value.trim(),token=typed||savedToken,status=$('publishStatus');
+          if(!token){status.textContent='Cole o token do GitHub para publicar.';return}
+          status.textContent='Publicando…';
+          const jogo={version:new Date().toISOString(),title:summary.title,content:JSON.parse(snapshot())};
+          try{
+            await publishToGitHub(token,jogo);
+            if(typed)try{localStorage.setItem(GITHUB_TOKEN_KEY,typed)}catch{}
+            try{localStorage.setItem(PUBLISHED_SNAPSHOT_KEY,snapshot())}catch{}
+            updatePublishState();
+            const link=gameLink();
+            showModal('Publicado!','Quem abrir o link do jogo já joga este tabuleiro',`<p class="preview-copy">${escapeHtml(link)}</p>`,[
+              {label:'Copiar link do jogo',primary:true,run:()=>{navigator.clipboard?.writeText(link).then(()=>toast('Link do jogo copiado')).catch(()=>toast(link))}},
+              {label:'Fechar',run:()=>$('modal').close()}
+            ]);
+          }catch(error){
+            status.textContent=error&&error.status?error.message:'Sem internet ou o GitHub não respondeu. Seu tabuleiro continua salvo neste aparelho; tente de novo.';
+          }
+        }});
+        showModal('Publicar no link do jogo','O tabuleiro vai para o GitHub e o link do jogo passa a mostrá-lo',html,actions);
       }
       function isDemoJogo(jogo){return !!(jogo&&/^demo-\d+$/.test(String(jogo.version||''))&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length)}
       function demoCoreMatches(obj,jogo){
@@ -1484,12 +1592,12 @@
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
       $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeEntryTurns').onchange=()=>{state.hordeEntryTurns=clampHordeEntryTurns($('hordeEntryTurns').value);if(state.mode!=='game'||state.horde==null)state.hordeTurnsLeft=state.hordeEntryTurns;render();scheduleSave()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=()=>{if(window.confirm('Começar de novo? Seu progresso e checkpoint atuais serão apagados.'))startGame()};$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
-      $('exportJogoBtn').onclick=exportJogo;
+      $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
       $('panelClose').onclick=closePanel;
       $('workspace').addEventListener('click',event=>{if(event.target===$('workspace')&&$('workspace').classList.contains('panel-open'))closePanel()});
-      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;
+      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};
       $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;render()}});window.addEventListener('resize',()=>applyTransform());
       async function startApp(){
         try{
@@ -1524,7 +1632,7 @@
               }
               render();
             }
-            fit();
+            fit();updatePublishState();
           }else{
             document.body.classList.add('player-mode');
             await loadGame();

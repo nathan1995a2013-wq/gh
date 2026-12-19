@@ -1,5 +1,5 @@
 {
-  "version": "demo-2",
+  "version": "demo-3",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -226,8 +226,7 @@
           "keyRequired": 0,
           "shortcutLevel": 0,
           "rewards": {}
-        },
-        "horde": true
+        }
       }
     ],
     "nextId": 13,
@@ -473,7 +472,8 @@
       }
     ],
     "tileSize": 256,
-    "hordeDelay": 45,
+    "hordeEntryTurns": 2,
+    "hordeStepsPerTurn": 4,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)"
   }
 }

@@ -31,7 +31,8 @@ Sirva a pasta por HTTP, por exemplo `python -m http.server 8000`, e abra `http:/
 
 - Dois dados com movimento no grafo (para frente e para trás), botão **Passar dado** quando não há casa alcançável.
 - Inventário: chaves, fé/escudo, espada e calçado, com especiais ativáveis.
-- Horda que entra após o atraso configurado e persegue pelo menor caminho; mini-hordas de emboscada.
+- **Turnos alternados com pausa:** no início do turno do jogador o jogo fica pausado para rolar os dados e escolher o movimento (desafios abertos também pausam). Ao terminar os dois dados, começa o turno da horda: ela não joga dados e avança casa a casa, de forma visível, pela rota mais curta até o jogador. A câmera dá zoom out para mostrar horda e jogador juntos durante o avanço, e o HUD mostra a distância da horda.
+- A horda entra após o número de turnos configurado no editor (**Horda entra após (turnos)**, padrão 2) e anda o número fixo de casas configurado (**Passos da horda por turno**, padrão 4 — o jogador anda em média cerca de 7 com os dois dados); mini-hordas de emboscada andam metade dos passos, arredondando para cima. Ao alcançar o jogador, a horda tira 25 de vida (mini-horda, 10) uma vez naquele turno e para de avançar. Sem casa de horda marcada, ela nasce atrás do início da pista (menor nó), perseguindo o jogador.
 - Checkpoints ⚑ com renascimento e progresso salvo no aparelho.
 - Layout responsivo para desktop e celular, zoom por pinça/roda e encaixe do tabuleiro.
 - Tiles PNG com célula padrão de 256 px (opção de 512 px), rotações e espelhamentos por célula. PNGs oficiais podem ficar na pasta [tiles/](tiles/).

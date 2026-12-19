@@ -1,1 +1,11 @@
-{"firebaseConfig":null}
+{
+  "firebaseConfig": {
+    "apiKey": "AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio",
+    "authDomain": "rastro-1d305.firebaseapp.com",
+    "projectId": "rastro-1d305",
+    "storageBucket": "rastro-1d305.firebasestorage.app",
+    "messagingSenderId": "299950658106",
+    "appId": "1:299950658106:web:6e94b3c25a569a2cd65b03",
+    "measurementId": "G-B11L97PY8K"
+  }
+}

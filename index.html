@@ -228,6 +228,8 @@
       // Publicação direta no GitHub. Ao publicar a versão oficial, troque branch para 'main'.
       const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json',draftPath:'rascunho.json'};
       const FIREBASE_CONFIG_KEY='rastro-firebase-config-v1',CLOUD_DRAFT_SAVED_KEY='rastro-cloud-draft-v1';
+      // Configuração do Firebase do Nathan (apiKey não é senha; segurança são as regras do Firestore).
+      const EMBEDDED_FIREBASE_CONFIG={"apiKey": "AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio", "authDomain": "rastro-1d305.firebaseapp.com", "projectId": "rastro-1d305", "storageBucket": "rastro-1d305.firebasestorage.app", "messagingSenderId": "299950658106", "appId": "1:299950658106:web:6e94b3c25a569a2cd65b03", "measurementId": "G-B11L97PY8K"};
       const GITHUB_TOKEN_KEY='rastro-github-token-v1',PUBLISHED_SNAPSHOT_KEY='rastro-published-snapshot-v1',DRAFT_SAVED_KEY='rastro-draft-github-v1',LOCAL_UPDATED_KEY='rastro-local-updated-v1';
       const PUBLISHED_RAW_URL=`https://raw.githubusercontent.com/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/${PUBLISH_CONFIG.branch}/${PUBLISH_CONFIG.path}`;
       let database=null, useLocalStorage=false;
@@ -1574,7 +1576,8 @@
       }
       function savedFirebaseConfig(){
         if(window.RASTRO_FIREBASE_CONFIG)return parseFirebaseConfig(window.RASTRO_FIREBASE_CONFIG);
-        try{return parseFirebaseConfig(localStorage.getItem(FIREBASE_CONFIG_KEY)||'')}catch{return null}
+        try{const saved=parseFirebaseConfig(localStorage.getItem(FIREBASE_CONFIG_KEY)||'');if(saved)return saved}catch{}
+        return parseFirebaseConfig(EMBEDDED_FIREBASE_CONFIG);
       }
       async function fetchFirebaseConfigFile(){
         // Configuração embutível depois: firebase-config.json no repositório

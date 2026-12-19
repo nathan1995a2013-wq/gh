@@ -78,6 +78,11 @@
       .mobile-editor-hint{font-size:12px}
     }
     @media(max-width:850px) and (max-height:500px){.app{min-height:0;grid-template-rows:48px minmax(0,1fr) 76px}}
+    #hordeCanvas{position:absolute;left:0;top:0;width:1600px;height:1000px;pointer-events:none;z-index:950}
+    .board-area.paused-gray .map-world{filter:grayscale(.72) brightness(.86)}
+    .board-area.paused-gray:after{content:'❚❚ JOGO PAUSADO · faça seu movimento';position:absolute;left:50%;bottom:52px;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.05em;color:#d7dcd2;background:#101a1bd9;border:1px solid #4a5552;border-radius:5px;padding:7px 10px;pointer-events:none;z-index:4;white-space:nowrap}
+    .horde-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
+    .horde-controls .field{margin-bottom:9px}
   </style>
 </head>
 <body class="player-mode">
@@ -118,6 +123,7 @@
           <div class="map-tiles" id="mapTiles"></div>
           <div class="tile-hover" id="tileHover"></div>
           <svg class="edges" id="edges" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+          <canvas id="hordeCanvas" width="1600" height="1000" aria-hidden="true"></canvas>
           <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><div class="pawn-marker" id="pawnMarker" aria-hidden="true">♟</div>
         </div>
         <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
@@ -149,8 +155,21 @@
           <div class="section-title">Desafio</div>
           <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
           <button class="quiet-btn" id="copyModelBtn" style="width:100%;margin-top:7px">Copiar modelo JSON</button>
-          <div class="section-title">Partida</div>
-          <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><p class="panel-sub">A horda já nasce visível atrás do jogador e nunca joga dados: ela é a morte, constante. A cada turno o jogo pausa para o jogador rolar e escolher; ao decidir, os dois correm ao mesmo tempo e ela avança esses passos pela rota mais curta (metade em cada dado). Mini-hordas andam metade dos passos (arredondando para cima).</p>
+          <div class="section-title">Horda</div>
+          <p class="panel-sub">A horda é uma massa de zumbis inundando a pista atrás do jogador. Ela nunca joga dados: é a morte, constante. O jogo pausa (tela cinzenta) para rolar e escolher; ao decidir, os dois correm ao mesmo tempo. Ajuste aqui do seu jeito — vale ao testar e vai junto ao publicar.</p>
+          <div class="horde-controls">
+            <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div>
+            <div class="field"><label for="hordeRunSpeed">Velocidade da corrida</label><input id="hordeRunSpeed" type="number" min="20" max="400" step="5" value="90"></div>
+            <div class="field"><label for="hordeCount">Quantidade de zumbis</label><input id="hordeCount" type="number" min="0" max="400" step="10" value="220"></div>
+            <div class="field"><label for="hordeHalfWidth">Largura da horda (metade)</label><input id="hordeHalfWidth" type="number" min="10" max="220" step="5" value="65"></div>
+            <div class="field"><label for="hordeBaseSpeed">Velocidade dos zumbis</label><input id="hordeBaseSpeed" type="number" min="5" max="300" step="1" value="58"></div>
+            <div class="field"><label for="hordeSplit">% que se espalha na bifurcação</label><input id="hordeSplit" type="number" min="0" max="90" step="5" value="25"></div>
+            <div class="field"><label for="hordeSepRadius">Distância entre zumbis</label><input id="hordeSepRadius" type="number" min="4" max="80" step="1" value="18"></div>
+            <div class="field"><label for="hordeSepForce">Força do empurrão</label><input id="hordeSepForce" type="number" min="0" max="500" step="5" value="115"></div>
+            <div class="field"><label for="hordeCellSize">Grade espacial (desempenho)</label><input id="hordeCellSize" type="number" min="10" max="120" step="1" value="28"></div>
+            <div class="field"><label for="hordeWallBounce">Suavidade da borda</label><input id="hordeWallBounce" type="number" min="0" max="1" step="0.05" value="0.35"></div>
+          </div>
+          <p class="panel-sub">A massa principal segue a rota mais curta; a parte que se espalha entra pelas outras saídas da bifurcação. Casa bloqueada represada: a horda não passa até abrir. Mini-hordas andam metade dos passos.</p>
           <div class="status-message" id="sideMessage"></div>
         </div>
         <div id="gamePanel">
@@ -180,7 +199,7 @@
     <div class="modal-foot" id="modalFoot"></div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-<script>window.RASTRO_JOGO={
+  <script>window.RASTRO_JOGO={
   "version": "demo-4",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
@@ -843,7 +862,18 @@
     "tileSize": 256,
     "hordeStepsPerTurn": 4,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)",
-    "openingVersion": 1
+    "openingVersion": 1,
+    "hordeConfig": {
+      "count": 220,
+      "halfWidth": 65,
+      "baseSpeed": 58,
+      "separationRadius": 18,
+      "separationForce": 115,
+      "cellSize": 28,
+      "wallBounce": 0.35,
+      "runSpeed": 90,
+      "splitPercent": 25
+    }
   }
 };window.RASTRO_ADMIN=true;</script>
   <script>
@@ -913,20 +943,39 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
+      const HORDE_CONFIG_DEFAULTS={count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25};
+      const HORDE_CONFIG_LIMITS={count:[0,400],halfWidth:[10,220],baseSpeed:[5,300],separationRadius:[4,80],separationForce:[0,500],cellSize:[10,120],wallBounce:[0,1],runSpeed:[20,400],splitPercent:[0,90]};
+      function clampHordeConfig(raw={}){
+        const out={};
+        for(const key of Object.keys(HORDE_CONFIG_DEFAULTS)){
+          const n=Number(raw&&raw[key]),[min,max]=HORDE_CONFIG_LIMITS[key];
+          out[key]=Number.isFinite(n)?Math.max(min,Math.min(max,n)):HORDE_CONFIG_DEFAULTS[key];
+        }
+        out.count=Math.round(out.count);out.splitPercent=Math.round(out.splitPercent);
+        return out;
+      }
       function migrateHordeSettings(obj={}){
         const entry=obj.hordeEntryTurns!==undefined?clampHordeEntryTurns(obj.hordeEntryTurns):(obj.hordeDelay!==undefined?clampHordeEntryTurns(Math.round((Number(obj.hordeDelay)||0)/15)):2);
-        return{hordeEntryTurns:entry,hordeStepsPerTurn:clampHordeSteps(obj.hordeStepsPerTurn)};
+        return{hordeEntryTurns:entry,hordeStepsPerTurn:clampHordeSteps(obj.hordeStepsPerTurn),hordeConfig:clampHordeConfig(obj.hordeConfig)};
       }
 
-      const OPENING_FIRST=-10,OPENING_LAST=0,RUN_SPEED=190;
+      const OPENING_FIRST=-10,OPENING_LAST=0;
+      const HORDE_CONTROL_FIELDS={hordeRunSpeed:'runSpeed',hordeCount:'count',hordeHalfWidth:'halfWidth',hordeBaseSpeed:'baseSpeed',hordeSplit:'splitPercent',hordeSepRadius:'separationRadius',hordeSepForce:'separationForce',hordeCellSize:'cellSize',hordeWallBounce:'wallBounce'};
+      function syncHordeControls(){
+        if(document.activeElement!==$('hordeStepsPerTurn'))$('hordeStepsPerTurn').value=state.hordeStepsPerTurn;
+        const cfg=clampHordeConfig(state.hordeConfig);
+        for(const [id,key]of Object.entries(HORDE_CONTROL_FIELDS)){
+          const el=$(id);if(el&&document.activeElement!==el)el.value=cfg[key];
+        }
+      }
       function isOpeningNode(node){return !!node&&(node.opening===true||(Number(node.id)>=OPENING_FIRST&&Number(node.id)<=OPENING_LAST))}
       function nextNodeId(nodes=state.nodes){return nodes.length?Math.max(...nodes.map(n=>Number(n.id)||0))+1:OPENING_FIRST}
       function normalizeOpening(board){if(!board||!Array.isArray(board.nodes))return;board.nodes.forEach(n=>{if(Number(n.id)>=OPENING_FIRST&&Number(n.id)<=OPENING_LAST){n.opening=true;if(n.label==null||n.label==='')n.label=String(n.id)}})}
-      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:nextNodeId(),background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeStepsPerTurn:state.hordeStepsPerTurn,boardTitle:state.boardTitle,demoVersion:state.demoVersion,openingVersion:state.openingVersion||1})}
+      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:nextNodeId(),background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeStepsPerTurn:state.hordeStepsPerTurn,hordeConfig:clampHordeConfig(state.hordeConfig),boardTitle:state.boardTitle,demoVersion:state.demoVersion,openingVersion:state.openingVersion||1})}
       function setSaveStatus(status,label){state.saveStatus=status;$('saveState').className=`save-state ${status}`;$('saveLabel').textContent=label}
       function reportSaveError(error){console.error('Falha ao salvar o tabuleiro:',error);setSaveStatus('error','falha ao salvar');toast(error?.name==='QuotaExceededError'?'Falha ao salvar. Verifique o espaço disponível no navegador.':'Falha ao acessar o armazenamento do navegador. Seus dados não foram confirmados como salvos.')}
       function pushHistorySnapshot(value){if(state.history[state.history.length-1]!==value)state.history.push(value);if(state.history.length>60)state.history.shift();state.future=[];updateHistoryButtons()}
@@ -981,13 +1030,13 @@
         const pawnMarker=$('pawnMarker'),hordeMarker=$('hordeMarker');
         pawnMarker.classList.toggle('show',!!pawnPoint);
         if(pawnPoint){pawnMarker.style.left=pawnPoint.x+'px';pawnMarker.style.top=pawnPoint.y+'px'}
-        hordeMarker.classList.toggle('show',!!hordePoint);
+        hordeMarker.classList.toggle('show',!!hordePoint&&clampHordeConfig(state.hordeConfig).count<=0);
         if(hordePoint){hordeMarker.style.left=hordePoint.x+'px';hordeMarker.style.top=hordePoint.y+'px'}
         const minis=$('miniMarkers');minis.replaceChildren();
         if(inGame)state.miniHordes.forEach((id,i)=>{const point=state.miniHordePos[i]===false?null:(state.miniHordePos[i]||nodePos(id));if(!point)return;const el=document.createElement('div');el.className='mini-marker';el.textContent='☠';el.style.left=point.x+'px';el.style.top=point.y+'px';minis.append(el)});
       }
       function render(){
-        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');renderTiles();if(document.activeElement!==$('hordeStepsPerTurn'))$('hordeStepsPerTurn').value=state.hordeStepsPerTurn;updateMarkers();
+        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');area.classList.toggle('paused-gray',state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating);renderTiles();syncHordeControls();updateMarkers();if(!state.hordeAnimating)drawHordeMass();
         const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Toque para criar o nó -10: desenhe a abertura -10 até 0, depois o 1':'Volte mais tarde.';
         state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
         state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(1000+Math.round(node.y));el.title=`Nó ${node.label||node.id}`;if(isOpeningNode(node))el.classList.add('opening');if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind)el.classList.add(kind);else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&!state.hordeAnimating&&state.pawn===node.id)el.classList.add('pawn');if(!state.hordeAnimating&&state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
@@ -1293,6 +1342,188 @@
         return path;
       }
       function splitSteps(total,part){const first=Math.ceil(total/2);return part===0?first:total-first}
+      // ===== Horda-massa: centenas de zumbis inundando o corredor da pista =====
+      // Adaptado da simulação do Nathan: skins top-down procedurais, separação
+      // leve (boids) com grade espacial, contenção nas bordas e velocidades
+      // individuais. A frente lógica continua mandando em distância/dano.
+      const zombieSkins=[],zombies=[];let zombiePoolKey='';
+      function buildZombieSkins(){
+        const palettes=[
+          {name:'common',body:'#4b6b4f',clothes:'#3f4752',accent:'#6d8f70',r:8},
+          {name:'worker',body:'#5a6b4f',clothes:'#c87d28',accent:'#8f2424',r:8.5},
+          {name:'crawler',body:'#3c4a3e',clothes:'#2d3138',accent:'#5a2222',r:7},
+          {name:'brute',body:'#3e5440',clothes:'#2c353d',accent:'#753030',r:11}
+        ];
+        zombieSkins.length=0;
+        for(const p of palettes){
+          const size=36,c=document.createElement('canvas');c.width=size;c.height=size;
+          const g=c.getContext('2d');g.translate(size/2,size/2);
+          g.fillStyle='rgba(0,0,0,0.28)';g.beginPath();g.ellipse(-1,2,p.r*1.1,p.r*.85,0,0,Math.PI*2);g.fill();
+          g.strokeStyle=p.body;g.lineWidth=p.name==='brute'?4.5:3;g.lineCap='round';g.beginPath();
+          g.moveTo(2,-p.r*.72);g.lineTo(p.r*1.25,-p.r*.45);g.moveTo(2,p.r*.72);g.lineTo(p.r*1.2,p.r*.5);g.stroke();
+          g.fillStyle=p.clothes;g.beginPath();g.ellipse(-1,0,p.r*.75,p.r*.95,0,0,Math.PI*2);g.fill();
+          g.fillStyle=p.accent;g.beginPath();g.arc(1,0,p.r*.45,0,Math.PI*2);g.fill();
+          g.fillStyle=p.body;g.beginPath();g.arc(2,0,p.r*.62,0,Math.PI*2);g.fill();
+          zombieSkins.push({canvas:c,half:size/2,radius:p.r});
+        }
+      }
+      function hordePassable(id){
+        const node=findNode(id);if(!node)return false;
+        return !node.blocked||state.openedBlocks.includes(id)||id===state.pawn;
+      }
+      function hordeDistancesTo(target){
+        const distance=new Map();if(target==null||!findNode(target))return distance;
+        distance.set(target,0);const queue=[target];
+        while(queue.length){
+          const id=queue.shift();
+          for(const next of undirectedNeighbors(id)){
+            if(distance.has(next)||!hordePassable(next))continue;
+            distance.set(next,distance.get(id)+1);queue.push(next);
+          }
+        }
+        return distance;
+      }
+      // Próxima casa de um zumbi: maioria pela rota mais curta; a parte que se
+      // espalha entra pelas outras saídas. Casa bloqueada é intransponível.
+      function chooseHordeNextNode(from,prev,target,explorer,rand=Math.random){
+        const candidates=undirectedNeighbors(from).filter(id=>hordePassable(id));
+        if(!candidates.length)return from;
+        const distances=hordeDistancesTo(target);
+        const scored=candidates.map(id=>({id,d:distances.has(id)?distances.get(id):Infinity}));
+        const best=Math.min(...scored.map(s=>s.d));
+        const main=scored.filter(s=>s.d===best).map(s=>s.id);
+        if(explorer){
+          const others=scored.filter(s=>s.d!==best&&s.id!==prev).map(s=>s.id);
+          if(others.length)return others[Math.floor(rand()*others.length)];
+        }
+        const forward=main.filter(id=>id!==prev);
+        const pool=forward.length?forward:main;
+        return pool[Math.floor(rand()*pool.length)];
+      }
+      function chainBehind(frontId,maxNodes=12){
+        const chain=[frontId],seen=new Set([frontId]);let cursor=frontId;
+        while(chain.length<maxNodes){
+          const preds=neighbors(cursor,true).filter(id=>!seen.has(id)&&findNode(id)).sort((a,b)=>a-b);
+          const any=preds.length?preds:undirectedNeighbors(cursor).filter(id=>!seen.has(id)&&findNode(id)).sort((a,b)=>a-b);
+          if(!any.length)break;
+          cursor=any[0];seen.add(cursor);chain.unshift(cursor);
+        }
+        return chain;
+      }
+      function segmentGeom(fromId,toId){
+        const a=findNode(fromId),b=findNode(toId);if(!a||!b)return null;
+        const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+        return{a,b,dx,dy,len,tx:dx/len,ty:dy/len,nx:-dy/len,ny:dx/len};
+      }
+      function placeZombie(z){
+        const seg=segmentGeom(z.from,z.to);if(!seg)return;
+        z.x=seg.a.x+seg.tx*z.dist+seg.nx*z.lateral;
+        z.y=seg.a.y+seg.ty*z.dist+seg.ny*z.lateral;
+        z.angle=Math.atan2(seg.ty,seg.tx);
+      }
+      function resetHordeMass(){
+        zombies.length=0;zombiePoolKey='';
+        const cfg=clampHordeConfig(state.hordeConfig);
+        if(state.mode!=='game'||state.horde==null||cfg.count<=0){drawHordeMass();return}
+        if(!zombieSkins.length)buildZombieSkins();
+        const chain=chainBehind(state.horde);
+        const segments=[];
+        for(let i=0;i<chain.length-1;i++){const seg=segmentGeom(chain[i],chain[i+1]);if(seg)segments.push({from:chain[i],to:chain[i+1],len:seg.len})}
+        if(!segments.length){const next=chooseHordeNextNode(state.horde,null,state.pawn,false);const seg=segmentGeom(state.horde,next);if(seg&&next!==state.horde)segments.push({from:state.horde,to:next,len:seg.len})}
+        if(!segments.length){drawHordeMass();return}
+        const totalLen=segments.reduce((sum,s)=>sum+s.len,0);
+        for(let i=0;i<cfg.count;i++){
+          // Concentrados perto da frente, cauda longa atrás: efeito inundação.
+          const lag=Math.pow(Math.random(),1.7)*Math.min(720,totalLen+260);
+          let remaining=lag,segIndex=segments.length-1,distInSeg=segments[segIndex].len;
+          for(let s=segments.length-1;s>=0;s--){
+            if(remaining<=segments[s].len){segIndex=s;distInSeg=segments[s].len-remaining;remaining=0;break}
+            remaining-=segments[s].len;
+            if(s===0){segIndex=0;distInSeg=-remaining}
+          }
+          const seg=segments[segIndex];
+          const z={
+            from:seg.from,to:seg.to,dist:distInSeg,prev:segIndex>0?segments[segIndex-1].from:null,
+            lateral:(Math.random()*2-1)*cfg.halfWidth*.92,
+            speedMult:.85+Math.random()*.35,
+            explorer:Math.random()*100<cfg.splitPercent,
+            skinIndex:Math.random()<.08?3:Math.floor(Math.random()*3),
+            wobblePhase:Math.random()*Math.PI*2,x:0,y:0,angle:0
+          };
+          placeZombie(z);zombies.push(z);
+        }
+        zombiePoolKey=`${cfg.count}|${state.horde}`;
+        drawHordeMass();
+      }
+      function updateHordeMass(dt,targetId,speedFactor=1){
+        const cfg=clampHordeConfig(state.hordeConfig);
+        if(!zombies.length||dt<=0)return;
+        const step=Math.min(dt,.05);
+        // Grade espacial: separação só entre vizinhos próximos.
+        const cs=Math.max(10,cfg.cellSize),grid=new Map();
+        zombies.forEach((z,i)=>{
+          const key=`${Math.floor(z.x/cs)},${Math.floor(z.y/cs)}`;
+          if(!grid.has(key))grid.set(key,[]);
+          grid.get(key).push(i);
+        });
+        const sepR=cfg.separationRadius,sepR2=sepR*sepR;
+        zombies.forEach((z,i)=>{
+          let sepX=0,sepY=0;
+          const cx=Math.floor(z.x/cs),cy=Math.floor(z.y/cs);
+          for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){
+            const bucket=grid.get(`${cx+ox},${cy+oy}`);if(!bucket)continue;
+            for(const j of bucket){
+              if(j===i)continue;
+              const other=zombies[j],dx=z.x-other.x,dy=z.y-other.y,d2=dx*dx+dy*dy;
+              if(d2>.0001&&d2<sepR2){const d=Math.sqrt(d2),push=(sepR-d)/sepR;sepX+=dx/d*push;sepY+=dy/d*push}
+            }
+          }
+          const seg=segmentGeom(z.from,z.to);if(!seg)return;
+          z.wobblePhase+=step*4.5*z.speedMult;
+          const speed=cfg.baseSpeed*z.speedMult*speedFactor;
+          z.dist+=speed*step;
+          // Separação empurra de lado e um pouco para frente/trás, sem sair do corredor.
+          z.lateral+=(sepX*seg.nx+sepY*seg.ny)*cfg.separationForce*step;
+          z.dist+=(sepX*seg.tx+sepY*seg.ty)*cfg.separationForce*step*.35;
+          const radius=zombieSkins[z.skinIndex]?.radius||8;
+          const maxLat=Math.max(0,cfg.halfWidth-radius);
+          if(z.lateral>maxLat)z.lateral=maxLat-(z.lateral-maxLat)*cfg.wallBounce*.2;
+          if(z.lateral<-maxLat)z.lateral=-maxLat-(z.lateral+maxLat)*cfg.wallBounce*.2;
+          z.lateral=Math.max(-maxLat,Math.min(maxLat,z.lateral));
+          if(z.dist>=seg.len){
+            const arrived=z.to;
+            const next=chooseHordeNextNode(arrived,z.from,targetId,z.explorer);
+            if(next===arrived){
+              // Represado: bloqueio à frente ou beco. Fica encostado, esperando abrir.
+              z.dist=seg.len-Math.min(14,seg.len*.2);
+            }else{
+              z.prev=z.from;z.from=arrived;z.to=next;z.dist=Math.min(z.dist-seg.len,20);
+            }
+          }
+          if(z.dist<-320)z.dist=-320;
+          placeZombie(z);
+        });
+        drawHordeMass();
+      }
+      function hordeMassContact(point,radius=42){
+        if(!point)return false;
+        return zombies.some(z=>Math.hypot(z.x-point.x,z.y-point.y)<radius);
+      }
+      function drawHordeMass(){
+        const canvas=$('hordeCanvas');if(!canvas)return;
+        const ctx=canvas.getContext('2d');
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        if(state.mode!=='game'||!zombies.length)return;
+        if(!zombieSkins.length)buildZombieSkins();
+        const sorted=[...zombies].sort((a,b)=>a.y-b.y);
+        for(const z of sorted){
+          const skin=zombieSkins[z.skinIndex];if(!skin)continue;
+          const wobble=Math.sin(z.wobblePhase)*.08;
+          ctx.save();ctx.translate(z.x,z.y);ctx.rotate(z.angle+wobble);
+          ctx.drawImage(skin.canvas,-skin.half,-skin.half);
+          ctx.restore();
+        }
+      }
       function animateRun({playerPath,hordeSteps=0,miniSteps=0,phase='running',collide=true,hordePathOverride=null}){
         return new Promise(resolve=>{
           const token=++state.hordeTurnToken;
@@ -1307,7 +1538,10 @@
           const playerLen=pathLength(playerPoints),hordeLen=pathLength(hordePoints);
           const miniLens=miniPoints.map(pathLength);
           const maxLen=Math.max(playerLen,hordeLen,...miniLens,0);
-          const duration=maxLen?Math.max(500,maxLen/RUN_SPEED*1000):0;
+          const runSpeed=clampHordeConfig(state.hordeConfig).runSpeed;
+          const duration=maxLen?Math.max(500,maxLen/runSpeed*1000):0;
+          const frontSpeed=duration?hordeLen/(duration/1000):0;
+          const massSpeedFactor=Math.max(1,Math.min(2.2,frontSpeed/Math.max(1,clampHordeConfig(state.hordeConfig).baseSpeed)));
           let hordeFrozenAt=null;const miniGone=new Set();let died=false;
           // Já estar na mesma casa no início não bate de novo ao fugir:
           // só conta se ela alcançar de novo ou terminar na sua casa.
@@ -1334,17 +1568,20 @@
           };
           render();
           if(!duration){settle();finish({cancelled:false,died:false});return}
-          const started=performance.now();
+          const started=performance.now();let lastFrame=started;
           const frame=now=>{
             if(token!==state.hordeTurnToken||state.mode!=='game'){finish({cancelled:true});return}
             const t=Math.min(1,(now-started)/duration);
+            const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
+            if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor);
             state.pawnPos=pointAlong(playerPoints,playerLen*t);
             if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*t);
             miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*t)});
             if(collide&&state.pawnPos){
               const hordeGap=state.hordePos?Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y):Infinity;
               if(hordeGap>=44)hordeWasOutside=true;
-              if(state.hordePos&&hordeFrozenAt==null&&!state.hordeHitThisTurn&&hordeGap<44&&(hordeWasOutside||t>=1)){
+              const massTouch=hordeMassContact(state.pawnPos,42);
+              if(hordeFrozenAt==null&&!state.hordeHitThisTurn&&(massTouch||hordeGap<44)&&(hordeWasOutside||t>=1)){
                 state.hordeHitThisTurn=true;hordeFrozenAt=hordeLen*t;
                 if(damagePlayer(25))died=true;
                 render();
@@ -1406,6 +1643,7 @@
         state.pawn=route[playerStartIndex];state.pawnPos=nodePos(state.pawn);
         state.horde=route[hordeStartIndex];state.hordePos=nodePos(state.horde);
         if(route.length<2||state.horde===state.pawn){state.pawn=start.id;state.pawnPos=nodePos(start.id);placeHordeBehind(start.id)}
+        resetHordeMass();
         $('gameLog').textContent='Abertura: você já está correndo, e a horda vem atrás. Fuja para o nó 1!';
         render();frameHordeAndPlayer();scheduleGameProgressSave();
         if(travel>0){
@@ -1430,7 +1668,7 @@
         state.nodes.forEach(node=>{if(state.openedBlocks.includes(node.id))node.blocked=false});
         state.miniHordes=[];state.miniHordePos=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
         state.turnPhase='player';state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
-        placeHordeBehind(cp.nodeId);
+        placeHordeBehind(cp.nodeId);resetHordeMass();
         state.checkpoint={...cp,health:state.health,openedBlocks:[...state.openedBlocks]};
         const label=findNode(cp.nodeId)?.label||cp.nodeId;
         $('gameLog').textContent=manual?`Você voltou ao checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`:`Sua vida chegou a zero. Você renasceu no checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`;
@@ -1439,7 +1677,7 @@
       }
       function handleDeath(){if(state.mode!=='game'||state.health>0)return false;respawnAtCheckpoint(false);return true}
       function stopGame(){
-        cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];
+        cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];zombies.length=0;drawHordeMass();
         // Voltar do teste restaura o tabuleiro exatamente como estava no editor.
         if(state.testBoardSnapshot){const data=state.testBoardSnapshot;state.testBoardSnapshot=null;restore(data,false);state.mode='editor'}
         render();
@@ -1510,7 +1748,7 @@
         if(result.died||handleDeath())return;
         const node=findNode(id);resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);finishDie();
       }
-      function resolveChallenge(node){if(!node)return;const c=node.challenge||{},r=c.rewards||{};state.keys+=Number(r.keys)||0;state.wait+=Number(r.wait)||0;state.faith+=Number(r.faith)||0;state.sword+=Number(r.sword)||0;state.shoes+=Number(r.shoes)||0;state.health=Math.max(0,Math.min(100,state.health-(Number(r.damage)||0)));if(c.type==='ambush'){state.miniHordes.push(node.id);state.miniHordePos.push(nodePos(node.id));if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);$('gameLog').textContent='Emboscada! Uma mini-horda surgiu e a horda principal foi empurrada para longe.'}}if(c.type==='wait'&&!r.wait)state.wait+=1;if(c.type==='supplies'&&!r.keys&&!r.faith&&!r.sword&&!r.shoes){state.health=Math.min(100,state.health+15)}if(c.type==='block'&&node.blocked)state.blocked=true;if(state.health>0&&(!node.challenge?.type||node.challenge.type==='none'))$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`}
+      function resolveChallenge(node){if(!node)return;const c=node.challenge||{},r=c.rewards||{};state.keys+=Number(r.keys)||0;state.wait+=Number(r.wait)||0;state.faith+=Number(r.faith)||0;state.sword+=Number(r.sword)||0;state.shoes+=Number(r.shoes)||0;state.health=Math.max(0,Math.min(100,state.health-(Number(r.damage)||0)));if(c.type==='ambush'){state.miniHordes.push(node.id);state.miniHordePos.push(nodePos(node.id));if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);resetHordeMass();$('gameLog').textContent='Emboscada! Uma mini-horda surgiu e a horda principal foi empurrada para longe.'}}if(c.type==='wait'&&!r.wait)state.wait+=1;if(c.type==='supplies'&&!r.keys&&!r.faith&&!r.sword&&!r.shoes){state.health=Math.min(100,state.health+15)}if(c.type==='block'&&node.blocked)state.blocked=true;if(state.health>0&&(!node.challenge?.type||node.challenge.type==='none'))$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`}
       function undirectedNeighbors(id){return [...new Set([...neighbors(id),...neighbors(id,true)])]}
       function undirectedDistances(start){const distance=new Map([[start,0]]),queue=[start];while(queue.length){const id=queue.shift();for(const next of undirectedNeighbors(id)){if(distance.has(next))continue;distance.set(next,distance.get(id)+1);queue.push(next)}}return distance}
       function hordeDistance(from=state.horde,to=state.pawn){
@@ -1557,7 +1795,7 @@
         if(type==='sword'){if(state.horde==null){toast('A horda não está no tabuleiro');return}swordTarget=stepAway(state.horde,state.pawn,2);if(swordTarget===state.horde){toast('A horda não tem para onde recuar');return}}
         state[key]-=100;
         if(type==='faith'){state.health=Math.min(100,state.health+25);toast('Fé ativada: +25 de vida')}
-        if(type==='sword'){state.horde=swordTarget;state.hordePos=nodePos(swordTarget);toast('Espada ativada: horda recuada');frameHordeAndPlayer(true)}
+        if(type==='sword'){state.horde=swordTarget;state.hordePos=nodePos(swordTarget);resetHordeMass();toast('Espada ativada: horda recuada');frameHordeAndPlayer(true)}
         if(type==='shoes'){state.shoes+=1;toast('Calçado ativado: nível aumentado')}
         render();scheduleGameProgressSave();
       }
@@ -1824,6 +2062,7 @@
         state.pawnPos=nodePos(state.pawn);state.hordePos=nodePos(state.horde);
         state.miniHordePos=state.miniHordes.map(id=>nodePos(id));
         if(state.horde==null)placeHordeBehind(state.pawn);
+        resetHordeMass();
         if(state.dice?.length)state.moveTarget=getReachable(state.dice[state.chosenDie]||state.dice[0]);
         else{state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null}
         const dist=hordeDistance();
@@ -1865,7 +2104,7 @@
         state.mode='editor';state.nodes=[];state.nextId=OPENING_FIRST;state.openingVersion=1;state.background='';
         state.tiles=[];state.tileCells=[];state.selectedTile=null;
         state.tileRotation=0;state.tileFlipX=false;state.tileFlipY=false;
-        state.hordeStepsPerTurn=4;state.hordeTurnsLeft=0;state.turnPhase='player';state.turnNumber=1;state.boardTitle=name;state.demoVersion=null;state.demoSnapshot=null;
+        state.hordeStepsPerTurn=4;state.hordeConfig=clampHordeConfig({});state.hordeTurnsLeft=0;state.turnPhase='player';state.turnNumber=1;state.boardTitle=name;state.demoVersion=null;state.demoSnapshot=null;
         state.origin=null;state.selected=null;state.tool='select';syncToolButtons();
         state.history=[];state.future=[];updateHistoryButtons();
         $('sideMessage').textContent='';
@@ -1944,7 +2183,7 @@
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
-      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};

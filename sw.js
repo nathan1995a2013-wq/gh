@@ -1,8 +1,8 @@
-const CACHE_NAME='rastro-shell-v4';
+const CACHE_NAME='rastro-shell-v5';
 const APP_SHELL=['./','./index.html','./admin.html','./jogo.json','./manifest.webmanifest','./icons/rastro.svg'];
 
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).catch(()=>{}));
   self.skipWaiting();
 });
 
@@ -14,6 +14,9 @@ self.addEventListener('activate',event=>{
   );
 });
 
+// Network-first em tudo: link novo mostra a versão nova sem precisar limpar
+// o cache (limpar o cache apagava o rascunho salvo no aparelho). O cache só
+// entra como reserva offline.
 self.addEventListener('fetch',event=>{
   const request=event.request;
   const url=new URL(request.url);
@@ -21,19 +24,13 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
-    if(request.mode==='navigate'||url.pathname.endsWith('/jogo.json')){
-      try{
-        const response=await fetch(request);
-        if(response.ok)await cache.put(request,response.clone());
-        return response;
-      }catch{
-        return await cache.match(request)||await cache.match('./index.html');
-      }
+    try{
+      const fresh=new Request(request,{cache:'no-store'});
+      const response=await fetch(fresh);
+      if(response.ok)await cache.put(request,response.clone());
+      return response;
+    }catch{
+      return await cache.match(request)||await cache.match('./index.html');
     }
-    const cached=await cache.match(request);
-    if(cached)return cached;
-    const response=await fetch(request);
-    if(response.ok)await cache.put(request,response.clone());
-    return response;
   })());
 });

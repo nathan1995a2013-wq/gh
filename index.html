@@ -614,11 +614,18 @@
       }
       function placeHordeBehind(pawnId){
         let spawn=nodeBehind(pawnId,3);
-        if(spawn==null){const marked=state.nodes.filter(n=>n.horde&&n.id!==pawnId).sort((a,b)=>a.id-b.id)[0];spawn=marked?marked.id:null}
-        if(spawn==null){
-          const distances=undirectedDistances(pawnId);let bestDist=-1;
-          for(const [id,dist]of distances)if(id!==pawnId&&dist>bestDist){spawn=id;bestDist=dist}
+        if(spawn==null||hordeDistance(spawn,pawnId)!==3){
+          // Sem rota de abertura suficiente: nasce a exatamente 3 casas pela
+          // rota (ou o mais perto disso), nunca no nó mais distante.
+          const distances=undirectedDistances(pawnId);let best=null,bestScore=Infinity;
+          for(const [id,dist]of distances){
+            if(id===pawnId||dist===0)continue;
+            const score=Math.abs(dist-3)*1000+(id>0?id:0);
+            if(score<bestScore){bestScore=score;best=id}
+          }
+          if(best!=null)spawn=best;
         }
+        if(spawn==null){const marked=state.nodes.filter(n=>n.horde&&n.id!==pawnId).sort((a,b)=>a.id-b.id)[0];spawn=marked?marked.id:null}
         state.horde=spawn;state.hordePos=nodePos(spawn);state.hordeTurnsLeft=0;
         return spawn;
       }
@@ -726,10 +733,11 @@
       function chainBehind(frontId,maxNodes=12){
         const chain=[frontId],seen=new Set([frontId]);let cursor=frontId;
         while(chain.length<maxNodes){
+          // Só para trás, pelos predecessores: a cauda fica atrás da frente,
+          // nunca distribuída pelo caminho à frente da horda.
           const preds=neighbors(cursor,true).filter(id=>!seen.has(id)&&findNode(id)).sort((a,b)=>a-b);
-          const any=preds.length?preds:undirectedNeighbors(cursor).filter(id=>!seen.has(id)&&findNode(id)).sort((a,b)=>a-b);
-          if(!any.length)break;
-          cursor=any[0];seen.add(cursor);chain.unshift(cursor);
+          if(!preds.length)break;
+          cursor=preds[0];seen.add(cursor);chain.unshift(cursor);
         }
         return chain;
       }
@@ -778,7 +786,7 @@
         zombiePoolKey=`${cfg.count}|${state.horde}`;
         drawHordeMass();
       }
-      function updateHordeMass(dt,targetId,speedFactor=1){
+      function updateHordeMass(dt,targetId,speedFactor=1,gate={}){
         const cfg=clampHordeConfig(state.hordeConfig);
         if(!zombies.length||dt<=0)return;
         const step=Math.min(dt,.05);
@@ -813,10 +821,20 @@
           if(z.lateral>maxLat)z.lateral=maxLat-(z.lateral-maxLat)*cfg.wallBounce*.2;
           if(z.lateral<-maxLat)z.lateral=-maxLat-(z.lateral+maxLat)*cfg.wallBounce*.2;
           z.lateral=Math.max(-maxLat,Math.min(maxLat,z.lateral));
+          // Casa bloqueada à frente: represado antes de entrar, esperando abrir.
+          if(!hordePassable(z.to)&&z.to!==targetId)z.dist=Math.min(z.dist,seg.len-Math.min(14,seg.len*.2));
           if(z.dist>=seg.len){
             const arrived=z.to;
             const next=chooseHordeNextNode(arrived,z.from,targetId,z.explorer);
-            if(next===arrived){
+            // Ninguém ultrapassa a frente lógica pela rota principal; o
+            // explorador só passa pela bifurcação, para o outro caminho.
+            const distToTarget=hordeDistancesTo(targetId);
+            const frontGate=gate.frontNode!=null&&arrived===gate.frontNode&&next!==arrived&&(!z.explorer||(distToTarget.get(next)??Infinity)<(distToTarget.get(arrived)??Infinity));
+            if(arrived===targetId||frontGate){
+              // Frente principal não passa da frente lógica; quem chega ao
+              // jogador represado nele, sem atravessar e se espalhar além.
+              z.dist=seg.len-Math.min(10,seg.len*.15);
+            }else if(next===arrived){
               // Represado: bloqueio à frente ou beco. Fica encostado, esperando abrir.
               z.dist=seg.len-Math.min(14,seg.len*.2);
             }else{
@@ -828,9 +846,24 @@
         });
         drawHordeMass();
       }
-      function hordeMassContact(point,radius=42){
+      function hordeMassContact(point,radius=42,pawnNode=null){
         if(!point)return false;
-        return zombies.some(z=>Math.hypot(z.x-point.x,z.y-point.y)<radius);
+        // Contato só pela rota: o zumbi precisa estar no trecho que chega à
+        // casa do jogador e perto dele. Proximidade geométrica através de
+        // outro trecho/atalho visual não conta.
+        return zombies.some(z=>{
+          if(pawnNode!=null&&z.to!==pawnNode&&z.from!==pawnNode)return false;
+          return Math.hypot(z.x-point.x,z.y-point.y)<radius;
+        });
+      }
+      function hordeContactDamage({pawnPos,destination,hordeGap,t,hordeSteps=0}){
+        if(!pawnPos)return false;
+        if(hordeMassContact(pawnPos,42,destination))return true;
+        // Frente lógica só encosta se a rota dela até o destino é curta o
+        // bastante para este movimento; com a horda a 5 casas, nunca.
+        const routeDist=hordeDistance(state.horde,destination);
+        if(routeDist==null||routeDist>Math.max(1,hordeSteps+1))return false;
+        return hordeGap<44;
       }
       function drawHordeMass(){
         const canvas=$('hordeCanvas');if(!canvas)return;
@@ -896,15 +929,15 @@
             if(token!==state.hordeTurnToken||state.mode!=='game'){finish({cancelled:true});return}
             const t=Math.min(1,(now-started)/duration);
             const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
-            if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor);
+            if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor,{frontNode:hordePath.length?hordePath[hordePath.length-1]:null});
             state.pawnPos=pointAlong(playerPoints,playerLen*t);
             if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*t);
             miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*t)});
             if(collide&&state.pawnPos){
               const hordeGap=state.hordePos?Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y):Infinity;
               if(hordeGap>=44)hordeWasOutside=true;
-              const massTouch=hordeMassContact(state.pawnPos,42);
-              if(hordeFrozenAt==null&&!state.hordeHitThisTurn&&(massTouch||hordeGap<44)&&(hordeWasOutside||t>=1)){
+              const massTouch=hordeContactDamage({pawnPos:state.pawnPos,destination,hordeGap,t,hordeSteps});
+              if(hordeFrozenAt==null&&!state.hordeHitThisTurn&&massTouch&&(hordeWasOutside||t>=1)){
                 state.hordeHitThisTurn=true;hordeFrozenAt=hordeLen*t;
                 if(damagePlayer(25))died=true;
                 render();
@@ -974,7 +1007,9 @@
           if(result.cancelled||state.mode!=='game')return;
         }
         state.pawn=start.id;state.pawnPos=nodePos(start.id);
-        if(route.length>=2){state.horde=route[hordeEndIndex];state.hordePos=nodePos(state.horde)}
+        if(route.length>=4){state.horde=route[hordeEndIndex];state.hordePos=nodePos(state.horde)}
+        else placeHordeBehind(start.id);
+        resetHordeMass();
         state.turnPhase='player';state.hordeAnimating=false;
         $('gameLog').textContent='Faça seu movimento — comece o jogo. Role os dados e fuja: a horda está 3 casas atrás.';
         toast('Faça seu movimento — comece o jogo');

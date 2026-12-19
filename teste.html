@@ -904,7 +904,7 @@
       const IS_ADMIN=new URLSearchParams(location.search).has('admin')||window.RASTRO_ADMIN===true;
       // Publicação direta no GitHub. Ao publicar a versão oficial, troque branch para 'main'.
       const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json',draftPath:'rascunho.json'};
-      const FIREBASE_CONFIG_KEY='rastro-firebase-config-v1',CLOUD_DRAFT_SAVED_KEY='rastro-cloud-draft-v1';
+      const FIREBASE_CONFIG_KEY='rastro-firebase-config-v1',CLOUD_DRAFT_SAVED_KEY='rastro-cloud-draft-v1',GOOGLE_LOGIN_PENDING_KEY='rastro-google-login-pending-v1';
       // Configuração do Firebase do Nathan (apiKey não é senha; segurança são as regras do Firestore).
       const EMBEDDED_FIREBASE_CONFIG={"apiKey": "AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio", "authDomain": "rastro-1d305.firebaseapp.com", "projectId": "rastro-1d305", "storageBucket": "rastro-1d305.firebasestorage.app", "messagingSenderId": "299950658106", "appId": "1:299950658106:web:6e94b3c25a569a2cd65b03", "measurementId": "G-B11L97PY8K"};
       const GITHUB_TOKEN_KEY='rastro-github-token-v1',PUBLISHED_SNAPSHOT_KEY='rastro-published-snapshot-v1',DRAFT_SAVED_KEY='rastro-draft-github-v1',LOCAL_UPDATED_KEY='rastro-local-updated-v1';
@@ -2286,7 +2286,21 @@
             config,
             currentUser:()=>auth.currentUser,
             onUser:callback=>authMod.onAuthStateChanged(auth,callback),
-            signIn:async()=>{const result=await authMod.signInWithPopup(auth,new authMod.GoogleAuthProvider());return result.user},
+            signIn:async()=>{
+              const provider=new authMod.GoogleAuthProvider();
+              provider.setCustomParameters({prompt:'select_account'});
+              try{localStorage.setItem(GOOGLE_LOGIN_PENDING_KEY,JSON.stringify({at:Date.now(),admin:IS_ADMIN,href:location.href}))}catch{}
+              try{
+                await authMod.signInWithRedirect(auth,provider);
+                return null; // a página sai para o Google e volta para cá
+              }catch(redirectError){
+                console.warn('Login por redirecionamento falhou, tentando janela:',redirectError);
+                try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
+                const result=await authMod.signInWithPopup(auth,provider);
+                return result.user;
+              }
+            },
+            redirectResult:()=>authMod.getRedirectResult(auth),
             signOut:()=>authMod.signOut(auth),
             getDoc:async path=>{const snap=await fsMod.getDoc(fsMod.doc(db,...path));return snap.exists()?snap.data():null},
             setDoc:async(path,data)=>fsMod.setDoc(fsMod.doc(db,...path),data),
@@ -2294,6 +2308,22 @@
           };
           state.cloudReady=true;
           cloud.onUser(user=>handleCloudUser(user));
+          // Retorno do login por redirecionamento (celular/Brave: popup abre
+          // guia about:blank parada). O onAuthStateChanged acima já recebe o
+          // usuário; aqui tratamos o erro do retorno com mensagem clara.
+          cloud.redirectResult().then(result=>{
+            let pending=null;try{pending=JSON.parse(localStorage.getItem(GOOGLE_LOGIN_PENDING_KEY)||'null')}catch{}
+            try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
+            if(result&&result.user)handleCloudUser(result.user);
+            else if(pending&&Date.now()-(pending.at||0)<10*60*1000&&!auth.currentUser){
+              setTimeout(()=>{if(!state.cloudUser)updateCloudUI('O login com Google voltou sem concluir. Toque em Entrar com Google e escolha sua conta até o fim.')},1500);
+            }
+          }).catch(error=>{
+            try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
+            console.error('Falha no retorno do login Google:',error);
+            updateCloudUI(googleLoginErrorMessage(error));
+            toast(googleLoginErrorMessage(error));
+          });
           updateCloudUI();
           return cloud;
         })().catch(error=>{console.error('Falha ao iniciar a nuvem Google:',error);cloudInitPromise=null;updateCloudUI('Não consegui conectar na nuvem Google agora — o jogo continua funcionando neste aparelho.');return null});
@@ -2331,15 +2361,33 @@
           else scheduleCloudProgressSave();
         }
       }
+      function googleLoginErrorMessage(error){
+        const code=String(error&&error.code||'');
+        if(code.includes('unauthorized-domain'))return 'Este endereço ainda não está autorizado no Firebase. Em Authentication → Configurações → Domínios autorizados, adicione '+location.hostname+'.';
+        if(code.includes('operation-not-allowed'))return 'O login com Google não está ativado no Firebase. Em Authentication → Método de login, ative o Google.';
+        if(code.includes('popup-blocked'))return 'O navegador bloqueou a janela do Google. Permita janelas para este site ou tente de novo.';
+        if(code.includes('popup-closed')||code.includes('cancelled-popup')||code.includes('user-cancelled'))return 'O login com Google foi fechado antes de concluir. Toque em Entrar com Google e escolha sua conta até o fim.';
+        if(code.includes('network'))return 'Sem conexão para entrar com o Google. Confira a internet e tente de novo.';
+        if(code.includes('web-storage-unsupported'))return 'O navegador está bloqueando o armazenamento que o login precisa. Desative o bloqueio de cookies/armazenamento para este site e tente de novo.';
+        return 'Não consegui entrar com o Google agora. Tente de novo; se repetir, confira os domínios autorizados no Firebase.';
+      }
       async function toggleGoogleLogin(){
         const ready=await initCloud();
         if(!ready){openFirebaseConfig();return}
         try{
           if(state.cloudUser){await cloud.signOut();toast('Você saiu da conta Google')}
-          else await cloud.signIn();
+          else{
+            // Salva o estado local antes de sair para o Google: ao voltar,
+            // editor/jogo reabrem exatamente como estavam.
+            try{if(IS_ADMIN)await flushPendingSave();else await persistGameProgress()}catch{}
+            toast('Abrindo o login do Google…');
+            updateCloudUI('Abrindo o login do Google nesta mesma guia…');
+            await cloud.signIn();
+          }
         }catch(error){
           console.error('Falha no login Google:',error);
-          toast('Não consegui entrar com o Google. Confira se o domínio do jogo está autorizado no Firebase.');
+          const message=googleLoginErrorMessage(error);
+          toast(message);updateCloudUI(message);return;
         }
         updateCloudUI();
       }

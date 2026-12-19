@@ -18,7 +18,7 @@ O `jogo.json` atual é uma **demonstração** pequena para testar o fluxo; subst
 O editor fica num endereço separado, que não aparece em nenhum lugar do jogo: **`admin.html`** no mesmo site (ele abre `index.html?admin=1`). Guarde esse link nos seus favoritos e não o divulgue aos jogadores.
 
 - Crie nós e conexões direcionais, desafios (evento, espera, bloqueio, emboscada, suprimentos), casas de horda, checkpoints ⚑, fundo e tiles.
-- O rascunho e os tabuleiros nomeados (com até cinco backups automáticos) são salvos no seu aparelho. Use **Importar/Exportar** para mover o tabuleiro entre aparelhos em JSON.
+- O rascunho e os tabuleiros nomeados (com até cinco backups automáticos) são salvos no seu aparelho, no mesmo armazenamento que o editor antigo usava: abrindo o admin no mesmo aparelho e navegador, seu tabuleiro e seus tiles reaparecem sozinhos. Se nenhum rascunho for encontrado, o editor abre o tabuleiro de demonstração (com tiles de exemplo) e avisa na tela. Use **Importar/Exportar** para mover o tabuleiro entre aparelhos ou navegadores em JSON.
 - Alterne para o modo **Jogo** para testar a partida e volte ao **Editor** para continuar criando.
 - Para **publicar**: clique em **Exportar jogo.json**, baixe o arquivo e coloque-o na raiz deste repositório (substituindo o anterior), por exemplo pedindo ao assistente ou subindo pelo site do GitHub. Na próxima visita, os jogadores carregam a nova versão; o progresso deles recomeça porque a versão do jogo mudou.
 - Mesmo que alguém descubra o endereço do admin, as edições ficam só no aparelho dessa pessoa: publicar exige acesso de escrita a este repositório.

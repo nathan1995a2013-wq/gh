@@ -1,5 +1,5 @@
 {
-  "version": "demo-1",
+  "version": "demo-2",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -232,8 +232,246 @@
     ],
     "nextId": 13,
     "background": "",
-    "tiles": [],
-    "tileCells": [],
+    "tiles": [
+      {
+        "id": "demo-grama",
+        "name": "exemplo-grama.png",
+        "image": "data:image/png;base64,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",
+        "width": 256,
+        "height": 128
+      },
+      {
+        "id": "demo-terra",
+        "name": "exemplo-terra.png",
+        "image": "data:image/png;base64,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",
+        "width": 256,
+        "height": 128
+      },
+      {
+        "id": "demo-pedra",
+        "name": "exemplo-pedra.png",
+        "image": "data:image/png;base64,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",
+        "width": 256,
+        "height": 128
+      },
+      {
+        "id": "demo-agua",
+        "name": "exemplo-agua.png",
+        "image": "data:image/png;base64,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",
+        "width": 256,
+        "height": 128
+      }
+    ],
+    "tileCells": [
+      {
+        "gx": 1,
+        "gy": 6,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 1,
+        "gy": 5,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 2,
+        "gy": 4,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 2,
+        "gy": 3,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 3,
+        "gy": 4,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 3,
+        "gy": 3,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 3,
+        "gy": 2,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 4,
+        "gy": 2,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 2,
+        "gy": 2,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 3,
+        "gy": 1,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 5,
+        "gy": 1,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 4,
+        "gy": 0,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 6,
+        "gy": 0,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 6,
+        "gy": 2,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 1,
+        "gy": 4,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 2,
+        "gy": 6,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 3,
+        "gy": 5,
+        "tileId": "demo-grama",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 2,
+        "gy": 5,
+        "tileId": "demo-terra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 5,
+        "gy": 2,
+        "tileId": "demo-terra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 4,
+        "gy": 1,
+        "tileId": "demo-pedra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 6,
+        "gy": 1,
+        "tileId": "demo-pedra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 5,
+        "gy": 0,
+        "tileId": "demo-pedra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 4,
+        "gy": -1,
+        "tileId": "demo-pedra",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 0,
+        "gy": 6,
+        "tileId": "demo-agua",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 0,
+        "gy": 5,
+        "tileId": "demo-agua",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "gx": 1,
+        "gy": 7,
+        "tileId": "demo-agua",
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false
+      }
+    ],
     "tileSize": 256,
     "hordeDelay": 45,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)"

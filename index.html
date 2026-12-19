@@ -358,7 +358,7 @@
       function deleteNode(id){pushHistory();state.nodes=state.nodes.filter(n=>n.id!==id);state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(x=>x!==id));if(state.selected===id)state.selected=null;if(state.origin===id)state.origin=null;render();scheduleSave()}
       function mapPoint(clientX,clientY){const rect=area.getBoundingClientRect();return{x:(clientX-rect.left-state.pan.x)/state.zoom,y:(clientY-rect.top-state.pan.y)/state.zoom}}
       let pointer=null;const pointers=new Map();let pinchStart=null;
-      area.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
+      area.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null&&!pointer.painting)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
       area.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinchStart){const [a,b]=[...pointers.values()],dist=Math.hypot(a.x-b.x,a.y-b.y),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2,rect=area.getBoundingClientRect(),ratio=dist/pinchStart.distance,newZoom=Math.max(.25,Math.min(2,pinchStart.zoom*ratio));const worldX=(pinchStart.midX-rect.left-state.pan.x)/pinchStart.zoom,worldY=(pinchStart.midY-rect.top-state.pan.y)/pinchStart.zoom;state.zoom=newZoom;state.pan={x:midX-rect.left-worldX*newZoom,y:midY-rect.top-worldY*newZoom};render();return}if(!pointer||pointer.id!==e.pointerId)return;if(pointer.painting){paintTile(mapPoint(e.clientX,e.clientY));pointer.lastX=e.clientX;pointer.lastY=e.clientY;return}const dx=e.clientX-pointer.startX,dy=e.clientY-pointer.startY;if(Math.hypot(dx,dy)>(pointer.pointerType==='mouse'?6:16)){pointer.moved=true;if(pointer.timer){clearTimeout(pointer.timer);pointer.timer=null}if(pointer.nodeId==null)pointer.pan=true;else if(!pointer.dragging)pointer.pan=true}if(pointer.dragging){const pt=mapPoint(e.clientX,e.clientY),node=findNode(pointer.nodeId);node.x=Math.max(20,Math.min(1580,pt.x));node.y=Math.max(20,Math.min(980,pt.y));render()}else if(pointer.pan){state.pan.x+=e.clientX-pointer.lastX;state.pan.y+=e.clientY-pointer.lastY;world.style.transform=`translate(${state.pan.x}px,${state.pan.y}px) scale(${state.zoom})`}pointer.lastX=e.clientX;pointer.lastY=e.clientY});
       area.addEventListener('pointerup',e=>{
         pointers.delete(e.pointerId);
@@ -384,10 +384,10 @@
           if(target!=null){
             state.selected=target;
             if(state.tool==='challenge'){
-              const n=findNode(target);
+              pushHistory();const n=findNode(target);
               if(!n.challenge)n.challenge={type:'event',title:'',text:'',rewards:{}};
               else if(n.challenge.type==='none')n.challenge.type='event';
-              state.tool='select';$('challengeTool').classList.remove('active');pushHistory();scheduleSave();
+              state.tool='select';$('challengeTool').classList.remove('active');scheduleSave();
             }else if(state.tool==='horde'){
               pushHistory();const n=findNode(target);n.horde=!n.horde;state.tool='select';$('hordeTool').classList.remove('active');scheduleSave();
             }else if(state.origin!=null)connectNodes(state.origin,target);
@@ -448,7 +448,7 @@
       function showModal(title,sub,body,actions=[]){$('modalTitle').textContent=title;$('modalSub').textContent=sub||'';$('modalBody').innerHTML=body;$('modalFoot').replaceChildren();actions.forEach(({label,primary,run})=>{const b=document.createElement('button');b.className=`quiet-btn ${primary?'primary':''}`;b.textContent=label;b.onclick=run;$('modalFoot').append(b)});if(!$('modal').open)$('modal').showModal()}
       function openTiles(){
         const choices=state.tiles.map(tile=>`<button class="tile-choice ${state.selectedTile===tile.id?'active':''}" data-tile="${tile.id}" title="${escapeHtml(tile.name)}" style="background-image:url('${tile.image}')"></button>`).join('');
-        const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="section-title">Transformação do próximo tile</div><div class="tile-transforms"><button class="quiet-btn" id="tileRotateLeft" title="Girar 90 graus para a esquerda">↺ Girar -90°</button><button class="quiet-btn" id="tileRotateRight" title="Girar 90 graus para a direita">↻ Girar +90°</button><button class="quiet-btn ${state.tileFlipX?'primary':''}" id="tileFlipX">↔ Inverter horizontal</button><button class="quiet-btn ${state.tileFlipY?'primary':''}" id="tileFlipY">↕ Inverter vertical</button></div><div class="status-message" id="tileTransformStatus">Rotação: ${state.tileRotation}° · espelhamento: ${state.tileFlipX?'H':''}${state.tileFlipY?'V':''||'nenhum'}</div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile e toque ou arraste no tabuleiro para assentar. As transformações são aplicadas apenas ao próximo tile colocado.</p>`;
+        const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="section-title">Transformação do próximo tile</div><div class="tile-transforms"><button class="quiet-btn" id="tileRotateLeft" title="Girar 90 graus para a esquerda">↺ Girar -90°</button><button class="quiet-btn" id="tileRotateRight" title="Girar 90 graus para a direita">↻ Girar +90°</button><button class="quiet-btn ${state.tileFlipX?'primary':''}" id="tileFlipX">↔ Inverter horizontal</button><button class="quiet-btn ${state.tileFlipY?'primary':''}" id="tileFlipY">↕ Inverter vertical</button></div><div class="status-message" id="tileTransformStatus">Rotação: ${state.tileRotation}° · espelhamento: ${state.tileFlipX?'H':''}${state.tileFlipY?'V':''||'nenhum'}</div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar. As transformações são aplicadas apenas ao próximo tile colocado.</p>`;
         showModal('Tiles do cenário','Monte o fundo a partir de imagens PNG',html,[{label:'Fechar',run:()=>{$('modal').close();state.tool='tile';syncToolButtons()}}]);
         $('tileSize').value=String(state.tileSize);
         $('tileSize').onchange=e=>{pushHistory();state.tileSize=Number(e.target.value);render();scheduleSave()};
@@ -459,7 +459,7 @@
         $('tileRotateRight').onclick=()=>{state.tileRotation+=90;updateTransform()};
         $('tileFlipX').onclick=()=>{state.tileFlipX=!state.tileFlipX;$('tileFlipX').classList.toggle('primary',state.tileFlipX);updateTransform()};
         $('tileFlipY').onclick=()=>{state.tileFlipY=!state.tileFlipY;$('tileFlipY').classList.toggle('primary',state.tileFlipY);updateTransform()};
-        $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';syncToolButtons();$('modal').close();toast(state.selectedTile==='eraser'?'Borracha selecionada — toque ou arraste sobre os tiles para apagar':'Tile selecionado — toque ou arraste no tabuleiro para assentar')});
+        $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';syncToolButtons();openTiles()});
       }
       function syncToolButtons(){
         $('selectTool').classList.toggle('active',state.tool==='select');
@@ -605,13 +605,21 @@
         try{
           await initializeStorage();
           if(IS_ADMIN){
-            state.isEditor=true;state.mode='editor';
+            state.isEditor=true;state.mode='editor';state.tool='select';syncToolButtons();
             document.body.classList.remove('player-mode');document.body.classList.add('editor-mode');
-            if(!await restoreLocalWorkspace()){
+            if(await restoreLocalWorkspace()){
+              toast('Editor aberto · seu tabuleiro salvo neste aparelho foi restaurado');
+            }else{
               state.mode='editor';
               let jogo=window.RASTRO_JOGO||null;
               if(!jogo){try{const response=await fetch('./jogo.json',{cache:'no-cache'});if(response.ok)jogo=await response.json()}catch{}}
-              if(jogo&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length){restore(jogo.content,false);state.boardTitle=jogo.title||state.boardTitle;state.mode='editor'}
+              if(jogo&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length){
+                restore(jogo.content,false);state.boardTitle=jogo.title||state.boardTitle;state.mode='editor';
+                $('sideMessage').textContent='Este é o tabuleiro de demonstração, com tiles de exemplo para testar. Nenhum rascunho seu foi encontrado neste navegador: o tabuleiro que você já criou abre sozinho no endereço oficial do admin, no mesmo aparelho e navegador de antes. Para trazer um tabuleiro de outro lugar, use Importar.';
+                toast('Tabuleiro de demonstração carregado');
+              }else{
+                $('sideMessage').textContent='Nenhum rascunho encontrado neste navegador. Clique no tabuleiro para criar o primeiro nó ou use Importar para abrir um tabuleiro seu.';
+              }
               render();
             }
             fit();

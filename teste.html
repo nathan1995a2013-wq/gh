@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101a1b">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="description" content="Jogue tabuleiros digitais no navegador, online ou offline neste aparelho.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/rastro.svg" type="image/svg+xml">
@@ -27,8 +30,8 @@
     @media(max-width:520px){header{padding:0 10px;gap:9px}.brand{font-size:16px}.brand-mark{width:21px;height:21px}.header-divider{display:none}.board-name{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.save-state{font-size:0;gap:5px}.save-dot{width:8px;height:8px}.header-actions{gap:4px}.quiet-btn{min-height:31px;padding:0 7px;font-size:10px}.icon-btn{width:31px;height:31px;min-height:31px}.workspace{grid-template-columns:44px minmax(0,1fr)}.app{grid-template-rows:48px 1fr 88px}.phase-tag{font-size:9px;padding:7px 8px;top:9px}.floating.zoom-tools{right:8px;bottom:9px;gap:4px}.floating.fit-tools{left:8px;top:8px}.zoom-tools .icon-btn{width:29px;height:29px;min-height:29px}.node{width:38px;height:38px;font-size:11px}.mode-switch button{padding:7px 7px;font-size:10px}.game-controls{gap:4px}.roll-btn{font-size:10px;padding:8px}.die{width:29px;height:29px}.hud{gap:6px}.health{gap:4px}.health-track{width:45px}.inventory span{font-size:8px;padding:4px}.modal-head,.modal-body{padding-left:15px;padding-right:15px}.modal-foot{padding:10px 15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     .workspace{overflow:hidden}
-    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn,body.player-mode #publishBtn{display:none!important}
-    #publishBtn{white-space:nowrap}.publish-state{margin:-6px 0 14px;font-size:11px;color:#c6d6bc}.publish-state.unpublished{color:#f2c879}
+    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn,body.player-mode #publishBtn,body.player-mode #draftBtn{display:none!important}
+    #publishBtn,#draftBtn{white-space:nowrap}.publish-state{margin:-6px 0 14px;font-size:11px;color:#c6d6bc}.publish-state.unpublished{color:#f2c879}.draft-state{margin:0 0 8px;font-size:11px;color:#c6d6bc}.draft-state.warn{color:#f2c879}
     .test-board-note{margin:0 0 14px;padding:10px;border:1px solid #3c4c49;border-radius:6px;color:#c1cec3;font-size:11px;line-height:1.55}
     #testBoardBtn{white-space:nowrap}
     body.player-mode .workspace{grid-template-columns:minmax(0,1fr) 286px}
@@ -95,6 +98,7 @@
       <div class="header-actions">
         <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
         <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
+        <button class="quiet-btn" id="draftBtn" title="Salvar o rascunho no GitHub, fora do cache deste aparelho">Salvar rascunho no GitHub</button>
         <button class="quiet-btn primary" id="publishBtn" title="Publicar este tabuleiro no link do jogo">Publicar no link do jogo</button>
         <button class="quiet-btn wide" id="exportJogoBtn" title="Baixar o jogo.json (alternativa manual)">Exportar jogo.json</button>
         <button class="quiet-btn wide" id="tilesBtn" title="Construir cenário com tiles PNG">Tiles</button>
@@ -143,6 +147,7 @@
               <button class="quiet-btn" id="mobileImportBtn">Importar</button>
               <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
             </div>
+            <button class="quiet-btn" id="mobileDraftBtn">Salvar rascunho no GitHub</button>
             <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
             <button class="quiet-btn" id="mobileExportJogoBtn">Exportar jogo.json</button>
             <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Você cria os nós de abertura -10 até 0 e depois o 1: o jogo já começa correndo por eles até o nó 1. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
@@ -151,6 +156,8 @@
           <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
           <p class="test-board-note">Você cria os nós de abertura <strong>-10 até 0</strong> e depois o <strong>1</strong>: o jogador já começa correndo por eles, com a horda atrás, e para no nó 1 para o primeiro movimento. Pode arrastar esses nós como os outros. ▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
           <p class="publish-state" id="publishState"></p>
+          <p class="draft-state warn" id="draftState">Rascunho só neste aparelho — salve no GitHub para não perder ao limpar o cache.</p>
+          <button class="quiet-btn" id="panelDraftBtn" style="width:100%;margin-bottom:14px">Salvar rascunho no GitHub</button>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Desafio</div>
           <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
@@ -883,8 +890,8 @@
       const DB_NAME='rastro-local-v1', DB_STORE='records';
       const IS_ADMIN=new URLSearchParams(location.search).has('admin')||window.RASTRO_ADMIN===true;
       // Publicação direta no GitHub. Ao publicar a versão oficial, troque branch para 'main'.
-      const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json'};
-      const GITHUB_TOKEN_KEY='rastro-github-token-v1',PUBLISHED_SNAPSHOT_KEY='rastro-published-snapshot-v1';
+      const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json',draftPath:'rascunho.json'};
+      const GITHUB_TOKEN_KEY='rastro-github-token-v1',PUBLISHED_SNAPSHOT_KEY='rastro-published-snapshot-v1',DRAFT_SAVED_KEY='rastro-draft-github-v1',LOCAL_UPDATED_KEY='rastro-local-updated-v1';
       const PUBLISHED_RAW_URL=`https://raw.githubusercontent.com/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/${PUBLISH_CONFIG.branch}/${PUBLISH_CONFIG.path}`;
       let database=null, useLocalStorage=false;
       const storageReady=new Promise((resolve,reject)=>{
@@ -943,7 +950,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -1002,6 +1009,7 @@
           await storageSet(SAVED_KEY,JSON.stringify(boards));
         }
         state.dirty=false;
+        await storageSet(LOCAL_UPDATED_KEY,new Date().toISOString()).catch(()=>{});
         setSaveStatus('saved','salvo neste aparelho');
       }
       async function flushPendingSave(){
@@ -1016,7 +1024,7 @@
         if(state.mode==='game'){scheduleGameProgressSave();return}
         if(!state.isEditor)return;
         if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
-        state.dirty=true;setSaveStatus('saving','salvando');updatePublishState();clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
+        state.dirty=true;setSaveStatus('saving','salvando');updatePublishState();scheduleDraftSave();clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
       }
       function saveSavedBoards(boards){return storageSet(SAVED_KEY,JSON.stringify(boards))}
       function toast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
@@ -1951,30 +1959,191 @@
         if(status===409||status===422)return 'Conflito: o jogo publicado mudou agora há pouco. Toque em Publicar de novo.';
         return `O GitHub recusou a publicação (erro ${status}). Seu tabuleiro continua salvo neste aparelho.`;
       }
-      async function publishToGitHub(token,jogo,fetchFn=fetch){
-        const api=`https://api.github.com/repos/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/contents/${PUBLISH_CONFIG.path}`;
-        const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+      function githubHeaders(token){return{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+      function githubContentsUrl(path){return `https://api.github.com/repos/${PUBLISH_CONFIG.owner}/${PUBLISH_CONFIG.repo}/contents/${path}`}
+      async function putGitHubJson(token,path,value,message,fetchFn=fetch){
+        const api=githubContentsUrl(path),headers=githubHeaders(token);
         let sha=null;
         const current=await fetchFn(`${api}?ref=${encodeURIComponent(PUBLISH_CONFIG.branch)}`,{headers,cache:'no-store'});
         if(current.ok){const data=await current.json();sha=data.sha||null}
         else if(current.status!==404){const error=new Error(publishErrorMessage(current.status));error.status=current.status;throw error}
-        const body={message:`Publicar jogo: ${jogo.title}`,content:utf8ToBase64(JSON.stringify(jogo,null,2)),branch:PUBLISH_CONFIG.branch};
+        const body={message,content:utf8ToBase64(JSON.stringify(value,null,2)),branch:PUBLISH_CONFIG.branch};
         if(sha)body.sha=sha;
         const response=await fetchFn(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
         if(!response.ok){const error=new Error(publishErrorMessage(response.status));error.status=response.status;throw error}
         return response.json();
       }
+      async function publishToGitHub(token,jogo,fetchFn=fetch){
+        return putGitHubJson(token,PUBLISH_CONFIG.path,jogo,`Publicar jogo: ${jogo.title}`,fetchFn);
+      }
+      // ---- Rascunho durável no GitHub (rascunho.json, separado do jogo publicado) ----
+      // O tabuleiro em criação não pode viver só no cache do celular: limpar o
+      // cache para ver uma atualização apagava o que ele criou. O rascunho vai
+      // para o GitHub com o mesmo token; publicar (jogo.json) continua separado.
+      function savedGithubToken(){try{return localStorage.getItem(GITHUB_TOKEN_KEY)||''}catch{return ''}}
+      function isUntouchedDemo(){return !!(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot)}
+      function draftTimeLabel(iso){const d=new Date(iso);return Number.isNaN(d.getTime())?'':d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+      function updateDraftState(message){
+        if(!IS_ADMIN)return;
+        const el=$('draftState');if(!el)return;
+        const token=savedGithubToken();
+        if(message){el.textContent=message;el.classList.toggle('warn',false);return}
+        if(!token){
+          el.textContent='Rascunho só neste aparelho — salve no GitHub para não perder ao limpar o cache. Toque em Salvar rascunho no GitHub e cole seu token uma vez.';
+          el.classList.add('warn');return;
+        }
+        if(state.draftSavedAt&&state.draftSnapshot===snapshot()){
+          el.textContent=`Rascunho salvo no GitHub às ${draftTimeLabel(state.draftSavedAt)} — limpar o cache não apaga seu tabuleiro.`;
+          el.classList.remove('warn');
+        }else{
+          el.textContent='Alterações só neste aparelho — salvando o rascunho no GitHub…';
+          el.classList.add('warn');
+        }
+      }
+      function scheduleDraftSave(){
+        if(!IS_ADMIN||!state.isEditor||state.mode!=='editor'||!state.draftReady)return;
+        if(isUntouchedDemo())return;
+        updateDraftState();
+        if(!savedGithubToken())return;
+        clearTimeout(state.draftAutosave);
+        state.draftAutosave=setTimeout(()=>{state.draftAutosave=null;saveDraftToGitHub().catch(error=>{console.error('Falha ao salvar rascunho no GitHub:',error);updateDraftState('Não consegui salvar o rascunho no GitHub agora — ele continua neste aparelho. Confira a internet/token e toque em Salvar rascunho no GitHub.')})},5000);
+      }
+      async function buildDraftPayload(now=new Date()){
+        await flushPendingSave();
+        let boards=[];try{boards=await savedBoards()}catch{boards=[]}
+        return{version:1,updatedAt:now.toISOString(),title:state.boardTitle||'Novo tabuleiro',content:JSON.parse(snapshot()),savedBoards:boards};
+      }
+      async function saveDraftToGitHub(token=savedGithubToken(),fetchFn=fetch){
+        if(!token)throw new Error('Cole o token do GitHub para salvar o rascunho fora do cache.');
+        if(state.draftSaving)return null;
+        state.draftSaving=true;
+        try{
+          const payload=await buildDraftPayload();
+          await putGitHubJson(token,PUBLISH_CONFIG.draftPath,payload,`Salvar rascunho: ${payload.title}`,fetchFn);
+          state.draftSavedAt=payload.updatedAt;state.draftSnapshot=snapshot();
+          try{localStorage.setItem(DRAFT_SAVED_KEY,JSON.stringify({updatedAt:payload.updatedAt,snapshot:state.draftSnapshot}))}catch{}
+          await storageSet(LOCAL_UPDATED_KEY,payload.updatedAt).catch(()=>{});
+          updateDraftState();
+          return payload;
+        }finally{state.draftSaving=false}
+      }
+      function base64ToUtf8(b64){
+        const binary=atob(String(b64||'').replace(/\s/g,''));
+        const bytes=new Uint8Array(binary.length);
+        for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+      async function fetchDraftFromGitHub(token=savedGithubToken(),fetchFn=fetch){
+        if(!token)return null;
+        const response=await fetchFn(`${githubContentsUrl(PUBLISH_CONFIG.draftPath)}?ref=${encodeURIComponent(PUBLISH_CONFIG.branch)}`,{headers:githubHeaders(token),cache:'no-store'});
+        if(response.status===404)return null;
+        if(!response.ok){const error=new Error(publishErrorMessage(response.status));error.status=response.status;throw error}
+        const data=await response.json();
+        const draft=JSON.parse(base64ToUtf8(data.content));
+        if(!draft||!draft.content||!Array.isArray(draft.content.nodes))throw new Error('O rascunho salvo no GitHub está inválido.');
+        return draft;
+      }
+      function decideDraftRestore(draft,localUpdatedAt,localIsDemoOrEmpty,localSnapshot){
+        if(!draft)return'none';
+        const draftTime=Date.parse(draft.updatedAt||'')||0,localTime=Date.parse(localUpdatedAt||'')||0;
+        const same=JSON.stringify(draft.content)===localSnapshot;
+        if(same)return'same';
+        if(localIsDemoOrEmpty)return'restore';
+        if(draftTime>localTime)return'ask';
+        return'keep-local';
+      }
+      async function applyDraft(draft){
+        resetGameState();state.mode='editor';
+        restore(draft.content,false);
+        if(draft.title)state.boardTitle=draft.title;
+        state.demoVersion=null;state.demoSnapshot=null;
+        if(Array.isArray(draft.savedBoards))await storageSet(SAVED_KEY,JSON.stringify(draft.savedBoards)).catch(()=>{});
+        state.history=[];state.future=[];updateHistoryButtons();
+        await persistSnapshot();
+        state.draftSavedAt=draft.updatedAt||new Date().toISOString();state.draftSnapshot=snapshot();
+        try{localStorage.setItem(DRAFT_SAVED_KEY,JSON.stringify({updatedAt:state.draftSavedAt,snapshot:state.draftSnapshot}))}catch{}
+        await storageSet(LOCAL_UPDATED_KEY,state.draftSavedAt).catch(()=>{});
+        render();fit();updatePublishState();updateDraftState();
+      }
+      async function checkGitHubDraft(localIsDemoOrEmpty){
+        // Restaura o rascunho do GitHub ao abrir o editor. Nunca sobrescreve
+        // edição local mais nova sem perguntar.
+        try{
+          const saved=JSON.parse(localStorage.getItem(DRAFT_SAVED_KEY)||'null');
+          if(saved&&saved.snapshot===snapshot()){state.draftSavedAt=saved.updatedAt;state.draftSnapshot=saved.snapshot}
+        }catch{}
+        const token=savedGithubToken();
+        if(!token){updateDraftState();return}
+        let draft=null;
+        try{draft=await fetchDraftFromGitHub(token)}catch(error){console.error('Falha ao buscar rascunho no GitHub:',error);updateDraftState('Não consegui buscar seu rascunho no GitHub agora — o tabuleiro deste aparelho foi mantido.');return}
+        if(!draft){updateDraftState();if(!isUntouchedDemo())scheduleDraftSave();return}
+        const localUpdatedAt=await storageGet(LOCAL_UPDATED_KEY).catch(()=>null);
+        const decision=decideDraftRestore(draft,localUpdatedAt,localIsDemoOrEmpty,snapshot());
+        if(decision==='same'){state.draftSavedAt=draft.updatedAt;state.draftSnapshot=snapshot();updateDraftState();return}
+        if(decision==='restore'){
+          await applyDraft(draft);
+          toast('Seu tabuleiro foi restaurado do GitHub');
+          $('sideMessage').textContent='Seu tabuleiro voltou do rascunho salvo no GitHub — limpar o cache não apaga mais o que você criou.';
+          return;
+        }
+        if(decision==='ask'){
+          updateDraftState('Há um rascunho mais novo no GitHub do que o deste aparelho.');
+          showModal('Rascunho mais novo no GitHub','Escolha qual versão abrir',`<p class="preview-copy">O rascunho salvo no GitHub (${escapeHtml(draft.title||'tabuleiro')}, ${escapeHtml(new Date(draft.updatedAt).toLocaleString('pt-BR'))}) é mais novo que o deste aparelho. Restaurar substitui o tabuleiro aberto aqui; manter continua com o deste aparelho e salva ele no GitHub em seguida.</p>`,[
+            {label:'Manter o deste aparelho',run:()=>{$('modal').close();scheduleDraftSave()}},
+            {label:'Restaurar do GitHub',primary:true,run:async()=>{$('modal').close();await applyDraft(draft);toast('Seu tabuleiro foi restaurado do GitHub')}}
+          ]);
+          return;
+        }
+        updateDraftState();scheduleDraftSave();
+      }
+      function openDraftSave(){
+        if(!IS_ADMIN||!state.isEditor)return;
+        const savedToken=savedGithubToken();
+        if(savedToken){
+          updateDraftState('Salvando rascunho no GitHub…');
+          saveDraftToGitHub(savedToken).then(()=>toast('Rascunho salvo no GitHub')).catch(error=>{updateDraftState(error&&error.status?error.message:'Sem internet ou o GitHub não respondeu. O rascunho continua neste aparelho; tente de novo.');toast('Não consegui salvar o rascunho no GitHub')});
+          return;
+        }
+        const html=`<p class="preview-copy">Seu tabuleiro em criação fica salvo no GitHub, fora do cache do celular: limpar o cache não apaga mais o que você criou. Isso <strong>não publica</strong> o jogo — publicar continua sendo o botão Publicar no link do jogo.</p>
+        <p class="panel-sub">Cole seu token do GitHub (nunca a sua senha). Crie em: GitHub &gt; Settings &gt; Developer settings &gt; Fine-grained tokens &gt; Generate new token — acesso só ao repositório <strong>gh</strong>, permissão <strong>Contents: Read and write</strong>. O token fica guardado só neste aparelho; se limpar o cache, cole ele de novo uma vez e seu tabuleiro volta do GitHub.</p>
+        <div class="field"><label for="draftToken">Token do GitHub</label><input id="draftToken" type="password" autocomplete="off" placeholder="Cole o token aqui"></div>
+        <div class="status-message" id="draftStatus"></div>`;
+        showModal('Salvar rascunho no GitHub','Seu tabuleiro fora do cache do celular',html,[
+          {label:'Cancelar',run:()=>$('modal').close()},
+          {label:'Restaurar do GitHub',run:async()=>{
+            const typed=$('draftToken').value.trim(),status=$('draftStatus');
+            if(!typed){status.textContent='Cole o token do GitHub para restaurar.';return}
+            status.textContent='Buscando seu rascunho no GitHub…';
+            try{
+              const draft=await fetchDraftFromGitHub(typed);
+              if(!draft){status.textContent='Ainda não há rascunho salvo no GitHub. Toque em Salvar agora para criar o primeiro.';return}
+              try{localStorage.setItem(GITHUB_TOKEN_KEY,typed)}catch{}
+              await applyDraft(draft);$('modal').close();toast('Seu tabuleiro foi restaurado do GitHub');
+            }catch(error){status.textContent=error&&error.status?error.message:'Sem internet ou o GitHub não respondeu. Tente de novo.'}
+          }},
+          {label:'Salvar agora',primary:true,run:async()=>{
+            const typed=$('draftToken').value.trim(),status=$('draftStatus');
+            if(!typed){status.textContent='Cole o token do GitHub para salvar.';return}
+            status.textContent='Salvando rascunho no GitHub…';
+            try{
+              await saveDraftToGitHub(typed);
+              try{localStorage.setItem(GITHUB_TOKEN_KEY,typed)}catch{}
+              updateDraftState();$('modal').close();toast('Rascunho salvo no GitHub');
+            }catch(error){status.textContent=error&&error.status?error.message:'Sem internet ou o GitHub não respondeu. O rascunho continua neste aparelho; tente de novo.'}
+          }}
+        ]);
+      }
       function openPublish(){
         if(!IS_ADMIN||!state.isEditor)return;
         const errors=validateBoardForPublish(),summary=boardSummary();
         if(errors.length){showModal('Ainda não dá para publicar','Ajuste o tabuleiro e tente de novo',`<div class="empty-panel">${errors.map(escapeHtml).join('<br>')}</div>`,[{label:'Entendi',primary:true,run:()=>$('modal').close()}]);return}
-        let savedToken='';try{savedToken=localStorage.getItem(GITHUB_TOKEN_KEY)||''}catch{}
+        const savedToken=savedGithubToken();
         const html=`<p class="preview-copy"><strong>${escapeHtml(summary.title)}</strong> · ${summary.nodes} nós · ${summary.edges} ligações · ${summary.checkpoints} checkpoint${summary.checkpoints===1?'':'s'} ⚑</p>
         <p class="panel-sub">Quem abrir o link do jogo vai jogar este tabuleiro. Para publicar, cole seu token do GitHub (nunca a sua senha). Crie em: GitHub &gt; Settings &gt; Developer settings &gt; Fine-grained tokens &gt; Generate new token — acesso só ao repositório <strong>gh</strong>, permissão <strong>Contents: Read and write</strong>. O token fica guardado só neste aparelho.</p>
         <div class="field"><label for="githubToken">Token do GitHub</label><input id="githubToken" type="password" autocomplete="off" placeholder="${savedToken?'Token salvo neste aparelho (deixe vazio para usar)':'Cole o token aqui'}"></div>
         <div class="status-message" id="publishStatus"></div>`;
         const actions=[{label:'Cancelar',run:()=>$('modal').close()}];
-        if(savedToken)actions.push({label:'Apagar token salvo',run:()=>{try{localStorage.removeItem(GITHUB_TOKEN_KEY)}catch{}toast('Token apagado deste aparelho');openPublish()}});
+        if(savedToken)actions.push({label:'Apagar token salvo',run:()=>{try{localStorage.removeItem(GITHUB_TOKEN_KEY)}catch{}updateDraftState();toast('Token apagado deste aparelho');openPublish()}});
         actions.push({label:'Publicar agora',primary:true,run:async()=>{
           const typed=$('githubToken').value.trim(),token=typed||savedToken,status=$('publishStatus');
           if(!token){status.textContent='Cole o token do GitHub para publicar.';return}
@@ -1983,6 +2152,7 @@
           try{
             await publishToGitHub(token,jogo);
             if(typed)try{localStorage.setItem(GITHUB_TOKEN_KEY,typed)}catch{}
+            scheduleDraftSave();
             try{localStorage.setItem(PUBLISHED_SNAPSHOT_KEY,snapshot())}catch{}
             updatePublishState();
             const link=gameLink();
@@ -2219,12 +2389,12 @@
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
       $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
-      $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;
+      $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
       $('panelClose').onclick=closePanel;
       $('workspace').addEventListener('click',event=>{if(event.target===$('workspace')&&$('workspace').classList.contains('panel-open'))closePanel()});
-      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};
+      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};$('mobileDraftBtn').onclick=()=>{closePanel();openDraftSave()};
       $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;state.connectArmed=false;render()}});window.addEventListener('resize',()=>applyTransform());
       async function startApp(){
         try{
@@ -2233,10 +2403,12 @@
             state.isEditor=true;state.mode='editor';state.tool='select';syncToolButtons();
             document.body.classList.remove('player-mode');document.body.classList.add('editor-mode');
             const jogo=await fetchJogo();
+            let localIsDemoOrEmpty=false;
             const savedRaw=await storageGet(STORAGE_KEY);
             let savedBoard=null;
             if(savedRaw){try{savedBoard=JSON.parse(savedRaw)}catch{savedBoard=null}}
             if(savedBoard&&isOutdatedDemoWorkspace(savedBoard,jogo)){
+              localIsDemoOrEmpty=true;
               loadDemoBoard(jogo);
               await storageSet(STORAGE_KEY,snapshot());
               $('sideMessage').textContent='O tabuleiro de demonstração antigo salvo neste navegador foi substituído pela demonstração nova, com tiles de exemplo (grama, terra, pedra e água) já assentados sob o percurso. Nenhum tabuleiro seu foi apagado: para abrir um jogo seu, use Importar.';
@@ -2249,6 +2421,7 @@
               }
               toast('Editor aberto · seu tabuleiro salvo neste aparelho foi restaurado');
             }else{
+              localIsDemoOrEmpty=true;
               state.mode='editor';
               if(jogo&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length){
                 loadDemoBoard(jogo);
@@ -2260,7 +2433,9 @@
               }
               render();
             }
-            fit();updatePublishState();
+            fit();updatePublishState();updateDraftState();
+            state.draftReady=true;
+            await checkGitHubDraft(localIsDemoOrEmpty||isUntouchedDemo()||!state.nodes.length);
           }else{
             document.body.classList.add('player-mode');
             await loadGame();
@@ -2282,7 +2457,7 @@
       startApp();
     })();
     if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-      navigator.serviceWorker.register('./sw.js').catch(error=>console.error('Não foi possível ativar o modo offline:',error));
+      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(error=>console.error('Não foi possível ativar o modo offline:',error));
     }
   </script>
 </body>

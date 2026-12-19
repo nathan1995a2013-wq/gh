@@ -175,7 +175,7 @@
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
       const GAME_CACHE_KEY='rastro-jogo-cache-v1', GAME_PROGRESS_KEY='rastro-game-progress-v1';
       const DB_NAME='rastro-local-v1', DB_STORE='records';
-      const IS_ADMIN=new URLSearchParams(location.search).has('admin');
+      const IS_ADMIN=new URLSearchParams(location.search).has('admin')||window.RASTRO_ADMIN===true;
       let database=null, useLocalStorage=false;
       const storageReady=new Promise((resolve,reject)=>{
         if(!window.indexedDB){useLocalStorage=true;resolve();return}

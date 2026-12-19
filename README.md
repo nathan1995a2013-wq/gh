@@ -1,17 +1,30 @@
 # Rastro
 
-Jogo de tabuleiro digital em português, executado diretamente no navegador, com um editor separado para o autor criar o percurso. Sem login e sem servidor: o jogo é um arquivo `jogo.json` dentro deste repositório.
+Jogo de tabuleiro digital em português, executado diretamente no navegador, com um editor separado para o autor criar o percurso. O jogo continua hospedado no GitHub. Opcionalmente, login Google + Firebase guardam o tabuleiro do autor e o progresso dos jogadores na nuvem (sem token); sem essa configuração, tudo funciona localmente como antes.
 
 ## Jogador
 
 Abra o endereço do site (GitHub Pages). O jogador vê apenas o jogo: tabuleiro, dados, vida, itens e checkpoints ⚑. Não há botão de entrar nem acesso ao editor.
 
-- O progresso é salvo automaticamente no aparelho (IndexedDB), separado por versão do `jogo.json`.
+- O progresso é salvo automaticamente no aparelho (IndexedDB), separado por versão do jogo. Com **Entrar com Google** (opcional, nunca obrigatório para jogar), o progresso dos checkpoints também salva na conta do jogador e acompanha ele em qualquer aparelho.
 - Casas marcadas com ⚑ são **checkpoints**: ao pousar nelas, o progresso (posição, vida, chaves e itens) fica guardado. Se a vida chegar a zero, o peão renasce no último checkpoint.
 - No painel da partida há **Voltar ao checkpoint** e **Começar de novo**.
 - Depois do primeiro carregamento com internet, o jogo funciona offline (PWA). Limpar os dados do site apaga o progresso salvo.
 
 O `jogo.json` atual é uma **demonstração** pequena para testar o fluxo; substitua-o pelo jogo de verdade pelo editor.
+
+## Nuvem Google (Firebase) — sem token
+
+O Firebase é só login + cofre de salvamentos; o jogo continua no GitHub.
+
+1. Em [console.firebase.google.com](https://console.firebase.google.com), crie um projeto (ex.: Rastro).
+2. **Authentication → Começar → Google → Ativar.** Em **Authentication → Configurações → Domínios autorizados**, adicione o domínio do jogo (ex.: `nathan1995a2013-wq.github.io`).
+3. **Firestore Database → Criar banco** (modo produção). Na aba **Regras**, apague tudo, cole o conteúdo de [`firestore.rules`](firestore.rules) e publique.
+4. **Configurações do projeto → Seus apps → Web (`</>`)**: registre o app e copie o bloco `firebaseConfig`.
+5. No editor, toque **Configurar Firebase**, cole o bloco e salve; depois **Entrar com Google**. Seu tabuleiro passa a salvar sozinho na sua conta, em qualquer aparelho, mesmo limpando o cache. **Publicar na nuvem (Google)** coloca o tabuleiro no link do jogo para qualquer pessoa.
+6. Para os jogadores lerem o tabuleiro publicado e salvarem progresso na conta deles, a configuração precisa ir embutida no jogo: ela não é secreta (a segurança são as regras). Coloque o bloco em `firebase-config.json` neste repositório, no formato `{"firebaseConfig": { ... }}`, ou mande o bloco para o Coder embutir.
+
+Regras em resumo: cada usuário só lê/escreve os próprios dados (`users/{uid}/...`); o tabuleiro publicado (`public/game`) é leitura pública e escrita só do dono — o primeiro a publicar vira o dono. O token do GitHub continua existindo como alternativa, sem ser o caminho principal.
 
 ## Administrador (autor do jogo)
 

@@ -661,6 +661,17 @@
     "tileSize": 256,
     "hordeStepsPerTurn": 4,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)",
-    "openingVersion": 1
+    "openingVersion": 1,
+    "hordeConfig": {
+      "count": 220,
+      "halfWidth": 65,
+      "baseSpeed": 58,
+      "separationRadius": 18,
+      "separationForce": 115,
+      "cellSize": 28,
+      "wallBounce": 0.35,
+      "runSpeed": 90,
+      "splitPercent": 25
+    }
   }
 }

@@ -27,7 +27,9 @@
     @media(max-width:520px){header{padding:0 10px;gap:9px}.brand{font-size:16px}.brand-mark{width:21px;height:21px}.header-divider{display:none}.board-name{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.save-state{font-size:0;gap:5px}.save-dot{width:8px;height:8px}.header-actions{gap:4px}.quiet-btn{min-height:31px;padding:0 7px;font-size:10px}.icon-btn{width:31px;height:31px;min-height:31px}.workspace{grid-template-columns:44px minmax(0,1fr)}.app{grid-template-rows:48px 1fr 88px}.phase-tag{font-size:9px;padding:7px 8px;top:9px}.floating.zoom-tools{right:8px;bottom:9px;gap:4px}.floating.fit-tools{left:8px;top:8px}.zoom-tools .icon-btn{width:29px;height:29px;min-height:29px}.node{width:38px;height:38px;font-size:11px}.mode-switch button{padding:7px 7px;font-size:10px}.game-controls{gap:4px}.roll-btn{font-size:10px;padding:8px}.die{width:29px;height:29px}.hud{gap:6px}.health{gap:4px}.health-track{width:45px}.inventory span{font-size:8px;padding:4px}.modal-head,.modal-body{padding-left:15px;padding-right:15px}.modal-foot{padding:10px 15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     .workspace{overflow:hidden}
-    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn{display:none!important}
+    body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn{display:none!important}
+    .test-board-note{margin:0 0 14px;padding:10px;border:1px solid #3c4c49;border-radius:6px;color:#c1cec3;font-size:11px;line-height:1.55}
+    #testBoardBtn{white-space:nowrap}
     body.player-mode .workspace{grid-template-columns:minmax(0,1fr) 286px}
     body.player-mode .mode-switch{display:none}
     #exportJogoBtn{white-space:nowrap}
@@ -85,6 +87,7 @@
       <div class="board-name" id="boardName">Rastro</div>
       <div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveLabel">salvo</span></div>
       <div class="header-actions">
+        <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
         <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
         <button class="quiet-btn primary" id="exportJogoBtn" title="Baixar o jogo.json para publicar no GitHub">Exportar jogo.json</button>
         <button class="quiet-btn wide" id="tilesBtn" title="Construir cenário com tiles PNG">Tiles</button>
@@ -124,6 +127,7 @@
         <div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
         <div id="editorPanel">
           <div class="mobile-editor-actions" aria-label="Ações do editor">
+            <button class="quiet-btn primary" id="mobileTestBoardBtn">▶ Testar este tabuleiro</button>
             <button class="quiet-btn" id="mobileNewBoardBtn">＋ Novo tabuleiro</button>
             <div class="mobile-action-grid">
               <button class="quiet-btn" id="mobileSavedBtn">Tabuleiros</button>
@@ -132,10 +136,11 @@
               <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
             </div>
             <button class="quiet-btn primary" id="mobileExportJogoBtn">Exportar jogo.json</button>
-            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo.</p>
+            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor: o link público do jogo mostra só o jogo já publicado. Para publicar, use Exportar jogo.json.</p>
           </div>
           <h1 class="panel-heading">Percurso</h1>
           <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
+          <p class="test-board-note">▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. O link público do jogo mostra só o jogo já publicado; para publicar, use <strong>Exportar jogo.json</strong>.</p>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Desafio</div>
           <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
@@ -160,7 +165,7 @@
       </aside>
     </main>
     <footer>
-      <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode">Jogo</button></div>
+      <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode" title="Testar o tabuleiro atual">▶ Testar</button></div>
       <div class="game-controls"><button class="roll-btn" id="rollBtn">Rolar dados</button><div class="dice"><button type="button" class="die" id="die1" title="Selecionar dado 1" aria-label="Selecionar dado 1" aria-pressed="false">·</button><button type="button" class="die" id="die2" title="Selecionar dado 2" aria-label="Selecionar dado 2" aria-pressed="false">·</button></div><button class="quiet-btn" id="passDieBtn" title="Passar o dado selecionado" disabled>Passar dado</button><span class="turn-note" id="turnNote">Crie uma trilha para jogar</span></div>
       <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda em 2 turnos</span></div></div>
     </footer>
@@ -223,7 +228,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:1,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:2,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null};
+      const state={nodes:[],nextId:1,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:2,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -243,6 +248,8 @@
       async function persistSnapshot(){
         const data=snapshot();
         await storageSet(STORAGE_KEY,data);
+        // O tabuleiro atual também fica em Tabuleiros salvos: fechar e reabrir
+        // o editor (ou criar outro) nunca faz o que ele criou sumir.
         const boards=await savedBoards(),board=boards.find(item=>item.name===state.boardTitle);
         if(board&&board.data!==data){
           board.backups=board.backups||[];
@@ -251,15 +258,26 @@
           board.data=data;
           board.updated=new Date().toISOString();
           await storageSet(SAVED_KEY,JSON.stringify(boards));
+        }else if(!board){
+          boards.unshift({name:state.boardTitle,data,updated:new Date().toISOString(),backups:[]});
+          await storageSet(SAVED_KEY,JSON.stringify(boards));
         }
         state.dirty=false;
         setSaveStatus('saved','salvo neste aparelho');
       }
+      async function flushPendingSave(){
+        if(!state.isEditor||state.mode!=='editor')return;
+        clearTimeout(state.autosave);state.autosave=null;
+        if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
+        if(state.dirty)await persistSnapshot();
+      }
       function scheduleSave(){
-        if(state.mode==='game'&&!state.isEditor){scheduleGameProgressSave();return}
+        // Jogando (inclusive testando pelo editor), nada do tabuleiro é gravado:
+        // abrir um bloqueio no teste não altera o tabuleiro em criação.
+        if(state.mode==='game'){scheduleGameProgressSave();return}
         if(!state.isEditor)return;
         if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
-        state.dirty=true;setSaveStatus('saving','salvando');clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},1500)
+        state.dirty=true;setSaveStatus('saving','salvando');clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
       }
       function saveSavedBoards(boards){return storageSet(SAVED_KEY,JSON.stringify(boards))}
       function toast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
@@ -513,6 +531,7 @@
       }
       function startGame(){
         if(!state.nodes.length){toast(state.isEditor?'Crie pelo menos um nó primeiro':'Jogo em construção');return}
+        if(state.isEditor&&state.mode==='editor')state.testBoardSnapshot=snapshot();
         cancelHordeTurn();cancelCameraAnimation();
         state.mode='game';state.origin=null;state.pawn=startNode().id;state.health=100;state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.wait=0;
         state.horde=null;state.miniHordes=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
@@ -541,7 +560,20 @@
         render();framePlayerPlanning();scheduleGameProgressSave();
       }
       function handleDeath(){if(state.mode!=='game'||state.health>0)return false;respawnAtCheckpoint(false);return true}
-      function stopGame(){cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];render()}
+      function stopGame(){
+        cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];
+        // Voltar do teste restaura o tabuleiro exatamente como estava no editor.
+        if(state.testBoardSnapshot){const data=state.testBoardSnapshot;state.testBoardSnapshot=null;restore(data,false);state.mode='editor'}
+        render();
+      }
+      async function testCurrentBoard(){
+        if(!state.isEditor)return;
+        if(!state.nodes.length){toast('Crie pelo menos um nó primeiro para testar');return}
+        try{await flushPendingSave()}catch(error){reportSaveError(error);return}
+        $('workspace').classList.remove('panel-open');
+        startGame();
+        toast(`Testando "${state.boardTitle}" · volte em Editor para continuar criando`);
+      }
       function rollDice(){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||state.dice)return;
         if(state.wait>0){state.wait--;toast(`Turno de espera: restam ${state.wait}`);$('gameLog').textContent='Você perdeu este turno esperando. Agora é a vez da horda.';endPlayerTurn();return}
@@ -767,16 +799,15 @@
           if(Number(node.x)!==Number(demoNode.x)||Number(node.y)!==Number(demoNode.y))return false;
           const edges=(node.edges||[]).map(Number).sort((a,b)=>a-b),demoEdges=(demoNode.edges||[]).map(Number).sort((a,b)=>a-b);
           if(JSON.stringify(edges)!==JSON.stringify(demoEdges))return false;
-          if(!!node.checkpoint!==!!demoNode.checkpoint||!!node.blocked!==!!demoNode.blocked)return false;
+          if(!!node.checkpoint!==!!demoNode.checkpoint||!!node.blocked!==!!demoNode.blocked||!!node.horde!==!!demoNode.horde||!!node.hiddenShortcut!==!!demoNode.hiddenShortcut)return false;
+          if(String(node.label||node.id)!==String(demoNode.label||demoNode.id))return false;
           const challenge=node.challenge||{},demoChallenge=demoNode.challenge||{};
-          if((challenge.type||'none')!==(demoChallenge.type||'none')||(challenge.title||'')!==(demoChallenge.title||''))return false;
+          if((challenge.type||'none')!==(demoChallenge.type||'none')||(challenge.title||'')!==(demoChallenge.title||'')||(challenge.text||'')!==(demoChallenge.text||''))return false;
+          if((Number(challenge.keyRequired)||0)!==(Number(demoChallenge.keyRequired)||0)||(Number(challenge.shortcutLevel)||0)!==(Number(demoChallenge.shortcutLevel)||0))return false;
+          if(JSON.stringify(challenge.rewards||{})!==JSON.stringify(demoChallenge.rewards||{}))return false;
         }
-        const coreIds=new Set(core.map(n=>Number(n.id)));
-        for(const node of obj.nodes){
-          if(coreIds.has(Number(node.id)))continue;
-          const challenge=node.challenge||{};
-          if(node.horde||node.checkpoint||node.blocked||(challenge.type&&challenge.type!=='none')||(node.edges||[]).length)return false;
-        }
+        // Qualquer nó a mais já é edição dele: nunca migrar/apagar.
+        if(obj.nodes.length!==core.length)return false;
         return true;
       }
       function demoTilesOnly(obj){
@@ -801,8 +832,10 @@
         const title=String(obj.boardTitle||'');
         if(title!==jogo.title&&!title.startsWith('Rastro — demonstração'))return false;
         if(!demoCoreMatches(obj,jogo)||!demoTilesOnly(obj))return false;
-        // Demo antigo sem tiles, ou demo anterior intocado (mesmas células), migra para o demo atual.
-        return !hasCurrentDemoTiles(obj,jogo)||demoCellsMatch(obj,jogo);
+        // Só migra demo realmente intocado: sem células pintadas por ele, ou
+        // com as células exatamente iguais às do demo atual.
+        const cells=Array.isArray(obj.tileCells)?obj.tileCells:[];
+        return cells.length===0||demoCellsMatch(obj,jogo);
       }
       function loadDemoBoard(jogo){
         resetGameState();state.mode='editor';
@@ -939,11 +972,11 @@
           render();scheduleSave();toast('Tabuleiro salvo');openSaved();
         };
         $('modalBody').querySelectorAll('[data-open]').forEach(button=>button.onclick=async()=>{
-          try{const item=(await savedBoards())[Number(button.dataset.open)];if(!item)throw new Error('Tabuleiro não encontrado.');restore(item.data);state.boardTitle=item.name;render();$('modal').close();toast('Tabuleiro aberto')}
+          try{await flushPendingSave();const item=(await savedBoards())[Number(button.dataset.open)];if(!item)throw new Error('Tabuleiro não encontrado.');restore(item.data);state.boardTitle=item.name;render();scheduleSave();$('modal').close();toast('Tabuleiro aberto')}
           catch(error){reportSaveError(error)}
         });
         $('modalBody').querySelectorAll('[data-delete]').forEach(button=>button.onclick=async()=>{
-          try{const list=await savedBoards();list.splice(Number(button.dataset.delete),1);await saveSavedBoards(list);scheduleSave();openSaved()}
+          try{const list=await savedBoards();list.splice(Number(button.dataset.delete),1);await saveSavedBoards(list);openSaved()}
           catch(error){reportSaveError(error)}
         });
         $('modalBody').querySelectorAll('[data-history]').forEach(button=>button.onclick=()=>showHistory(Number(button.dataset.history)));
@@ -972,13 +1005,13 @@
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
-      $('editorMode').onclick=stopGame;$('gameMode').onclick=startGame;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeEntryTurns').onchange=()=>{state.hordeEntryTurns=clampHordeEntryTurns($('hordeEntryTurns').value);if(state.mode!=='game'||state.horde==null)state.hordeTurnsLeft=state.hordeEntryTurns;render();scheduleSave()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=()=>{if(window.confirm('Começar de novo? Seu progresso e checkpoint atuais serão apagados.'))startGame()};$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeEntryTurns').onchange=()=>{state.hordeEntryTurns=clampHordeEntryTurns($('hordeEntryTurns').value);if(state.mode!=='game'||state.horde==null)state.hordeTurnsLeft=state.hordeEntryTurns;render();scheduleSave()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=()=>{if(window.confirm('Começar de novo? Seu progresso e checkpoint atuais serão apagados.'))startGame()};$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
       $('panelClose').onclick=closePanel;
       $('workspace').addEventListener('click',event=>{if(event.target===$('workspace')&&$('workspace').classList.contains('panel-open'))closePanel()});
-      $('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;
+      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;
       $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;render()}});window.addEventListener('resize',()=>applyTransform());
       async function startApp(){
         try{
@@ -1020,6 +1053,9 @@
           }
         }catch(error){render();reportSaveError(error)}
         state.history=[];updateHistoryButtons();
+        document.addEventListener('visibilitychange',()=>{
+          if(document.visibilityState==='hidden'&&state.dirty)flushPendingSave().catch(error=>console.error('Falha ao salvar o tabuleiro ao ocultar:',error));
+        });
         window.addEventListener('pagehide',()=>{
           if(state.dirty){clearTimeout(state.autosave);state.autosave=null;persistSnapshot().catch(error=>console.error('Falha ao salvar o tabuleiro ao sair:',error))}
           clearTimeout(state.gameAutosave);persistGameProgress().catch(error=>console.error('Falha ao salvar o progresso ao sair:',error));

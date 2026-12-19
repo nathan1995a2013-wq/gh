@@ -1,53 +1,38 @@
 # Rastro
 
-Editor e jogo de tabuleiros digitais, em português, executado diretamente no navegador.
+Jogo de tabuleiro digital em português, executado diretamente no navegador, com um editor separado para o autor criar o percurso. Sem login e sem servidor: o jogo é um arquivo `jogo.json` dentro deste repositório.
 
-## Executar
+## Jogador
 
-Para testar no computador, sirva a pasta por HTTP, por exemplo com `python -m http.server 8000`, e abra `http://localhost:8000`. Não é necessário instalar dependências.
+Abra o endereço do site (GitHub Pages). O jogador vê apenas o jogo: tabuleiro, dados, vida, itens e checkpoints ⚑. Não há botão de entrar nem acesso ao editor.
 
-Para instalar no celular, publique estes arquivos em um endereço HTTPS e use a opção **Adicionar à tela inicial/Instalar app** do navegador. O acesso offline fica disponível depois que o app for carregado uma vez com internet. Abrir o HTML por `file://` continua funcionando, mas não permite instalar o PWA nem usar o modo offline do service worker.
+- O progresso é salvo automaticamente no aparelho (IndexedDB), separado por versão do `jogo.json`.
+- Casas marcadas com ⚑ são **checkpoints**: ao pousar nelas, o progresso (posição, vida, chaves e itens) fica guardado. Se a vida chegar a zero, o peão renasce no último checkpoint.
+- No painel da partida há **Voltar ao checkpoint** e **Começar de novo**.
+- Depois do primeiro carregamento com internet, o jogo funciona offline (PWA). Limpar os dados do site apaga o progresso salvo.
 
-## Recursos
+O `jogo.json` atual é uma **demonstração** pequena para testar o fluxo; substitua-o pelo jogo de verdade pelo editor.
 
-- Crie nós numerados e conexões direcionais; conecte trilhas existentes para formar bifurcações e junções.
-- Navegue com pan, zoom por roda/pinch, encaixe, desfazer/refazer e arraste de nó com espera de 500 ms.
-- Configure eventos, espera, bloqueio, emboscada e suprimentos com texto, imagem e recompensas.
-- Faça upload de imagem de fundo, importe/exporte o mapa em JSON e use o modelo ou exemplo de desafio.
-- Jogue com dois dados, movimento no grafo, inventário, especiais, bloqueios e horda com perseguição BFS a cada 4 segundos.
-- Salve tabuleiros nomeados, restaure até cinco backups automáticos e use autosave com debounce de 1,5 s.
-- Instale como PWA e abra a interface offline depois do primeiro carregamento.
-- Layout responsivo para desktop e celular.
-- Tiles com célula padrão de 256 px, opção de 512 px para alta resolução, renderização suave e transformações por célula (90°, 180°, 270°, inversão horizontal e vertical).
-- PNGs oficiais podem ser organizados na pasta [tiles/](tiles/) do projeto. Ao abrir o HTML diretamente, o navegador mantém uma cópia persistida do upload; ele não consegue gravar automaticamente na pasta por limitações de segurança do navegador.
+## Administrador (autor do jogo)
 
-## Armazenamento e aparelhos
+O editor fica num endereço separado, que não aparece em nenhum lugar do jogo: **`admin.html`** no mesmo site (ele abre `index.html?admin=1`). Guarde esse link nos seus favoritos e não o divulgue aos jogadores.
 
-O progresso da partida fica no armazenamento local do navegador (IndexedDB) e é separado por versão publicada do tabuleiro. O app solicita ao navegador que preserve esse armazenamento; limpar os dados do site/app ou desinstalá-lo pode apagá-lo.
+- Crie nós e conexões direcionais, desafios (evento, espera, bloqueio, emboscada, suprimentos), casas de horda, checkpoints ⚑, fundo e tiles.
+- O rascunho e os tabuleiros nomeados (com até cinco backups automáticos) são salvos no seu aparelho, no mesmo armazenamento que o editor antigo usava: abrindo o admin no mesmo aparelho e navegador, seu tabuleiro e seus tiles reaparecem sozinhos. Se nenhum rascunho for encontrado, o editor abre o tabuleiro de demonstração (com tiles de exemplo) e avisa na tela. Use **Importar/Exportar** para mover o tabuleiro entre aparelhos ou navegadores em JSON.
+- Para testar o tabuleiro que você está criando, clique em **▶ Testar este tabuleiro** no editor (no celular, ele fica no painel): a partida abre com o seu tabuleiro atual e voltar ao **Editor** restaura tudo como estava. O link público do jogo mostra só o jogo já publicado (`jogo.json`), não o rascunho em criação.
+- Para **publicar**: clique em **Publicar no link do jogo** no editor. Na primeira vez, cole um token do GitHub criado em *Settings > Developer settings > Fine-grained tokens*, com acesso só a este repositório (`gh`) e permissão **Contents: Read and write** (nunca use sua senha). O token fica guardado só no seu aparelho e pode ser apagado no mesmo diálogo. O editor grava o `jogo.json` neste repositório e, a partir daí, qualquer pessoa que abrir o link do jogo joga o tabuleiro publicado; o progresso dos jogadores recomeça porque a versão do jogo mudou. Se você editar depois, o botão mostra **Publicar alterações ●** até publicar de novo. **Exportar jogo.json** continua como alternativa manual.
+- Mesmo que alguém descubra o endereço do admin, as edições ficam só no aparelho dessa pessoa: publicar exige o token com acesso de escrita a este repositório.
 
-O rascunho do editor, os tabuleiros nomeados e seus até cinco backups são salvos localmente e sincronizados com o Supabase quando configurado e conectado à internet. O rascunho não é público. Só contas autorizadas como editoras podem carregá-lo ou alterá-lo; a tabela separada de publicação é pública para os jogadores. Alterações simultâneas são detectadas para evitar sobrescrever silenciosamente o trabalho de outro aparelho.
+## Executar localmente
 
-O modo jogador só carrega o tabuleiro publicado. O progresso individual da partida continua local ao aparelho e não é enviado ao Supabase.
+Sirva a pasta por HTTP, por exemplo `python -m http.server 8000`, e abra `http://localhost:8000` (jogador) ou `http://localhost:8000/admin.html` (editor). Não é necessário instalar dependências. Abrir por `file://` não carrega o `jogo.json` nem instala o PWA.
 
-### Configurar a sincronização Supabase
+## Recursos do jogo
 
-O site continua estático e hospedado no GitHub Pages; o Supabase é usado apenas como banco e autenticação. Para ativar:
-
-1. Crie um projeto no Supabase e execute o conteúdo de [supabase-setup.sql](supabase-setup.sql) no SQL Editor do projeto.
-2. Crie sua conta de editor em **Authentication → Users** e copie o UUID dela.
-3. No SQL Editor, autorize apenas essa conta, substituindo o UUID:
-
-   ```sql
-   insert into public.board_editors (user_id)
-   values ('UUID-DA-SUA-CONTA');
-   ```
-
-4. Preencha `url` e `anonKey` em [supabase-config.js](supabase-config.js) com a URL do projeto e sua chave pública (anon/publishable), disponíveis no painel do Supabase. Essa chave pública pode estar no site; as políticas RLS do SQL protegem o rascunho. **Nunca coloque a chave `service_role` no site ou no GitHub.**
-5. Publique a alteração no GitHub Pages. Entre em **Entrar** primeiro no aparelho que contém seus tabuleiros atuais: na primeira sincronização, esse aparelho envia o rascunho e os tabuleiros salvos. Nos outros aparelhos, entre com a mesma conta para carregá-los. Somente contas cadastradas em `board_editors` abrem o editor; contas de jogador permanecem no jogo, que também pode ser usado sem login.
-6. Edite normalmente; o autosave local continua com debounce de 1,5 s e envia o rascunho à nuvem quando conectado. Use **Publicar** para atualizar o tabuleiro que os jogadores veem. O PWA mantém a interface e a última publicação carregada disponíveis offline; entrar pela primeira vez e publicar exigem internet.
-
-Se duas sessões editarem o mesmo rascunho ao mesmo tempo, **Sincronizar** detecta a divergência e permite carregar a cópia da nuvem ou enviar explicitamente a cópia local. O editor não sobrescreve a outra versão sem essa escolha.
-
-O endereço e a chave pública do Supabase são configuração, não credenciais administrativas. A senha do editor não é gravada no código nem enviada ao GitHub.
-
-No celular, abra o painel **☷** para acessar as ações do editor (tabuleiros, tiles, importar/exportar, sincronizar, publicar e sair). Use os controles `+`/`−`, o gesto de pinça ou **Encaixar tabuleiro** para navegar pelo mapa.
+- Dois dados com movimento no grafo (para frente e para trás), botão **Passar dado** quando não há casa alcançável.
+- Inventário: chaves, fé/escudo, espada e calçado, com especiais ativáveis.
+- **Abertura corrida:** tabuleiro novo nasce **vazio** e você cria os nós de abertura **-10 até 0** e depois o **1**, em cadeia automática. O jogo já abre com o jogador disparando pelos nós de abertura e a horda visível atrás; ele para no nó 1, com a horda 3 casas atrás, e o jogo pausa: “Faça seu movimento — comece o jogo”.
+- **Pausa, decisão, corrida:** cada turno pausa para rolar os dados e escolher (desafios abertos também pausam; entre o primeiro e o segundo dado, pausa de novo). Ao decidir, o jogo descongela e jogador e horda se movem **ao mesmo tempo**, percorrendo suavemente a distância entre os nós, sem pular de casa em casa. A horda nunca joga dados — ela é a morte, constante — e avança o número fixo de casas configurado (**Passos da horda por turno**, padrão 4, metade em cada dado; passar um dado ou esperar não a detém) pela rota mais curta. Mini-hordas andam metade dos passos, arredondando para cima. Se ela alcançar o jogador no caminho, tira 25 de vida (mini-horda, 10) uma vez naquele turno e para de avançar. A câmera enquadra jogador e horda durante a corrida, e o HUD mostra a distância dela.
+- Checkpoints ⚑ com renascimento e progresso salvo no aparelho.
+- Layout responsivo para desktop e celular, zoom por pinça/roda e encaixe do tabuleiro.
+- Tiles PNG com célula padrão de 256 px (opção de 512 px), rotações e espelhamentos por célula. PNGs oficiais podem ficar na pasta [tiles/](tiles/).

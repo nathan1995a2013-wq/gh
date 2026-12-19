@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     .workspace{overflow:hidden}
     body.player-mode .rail,body.player-mode #editorPanel,body.player-mode #tilesBtn,body.player-mode #importBtn,body.player-mode #exportBtn,body.player-mode #savedBtn,body.player-mode #saveState,body.player-mode #exportJogoBtn,body.player-mode #newBoardBtn,body.player-mode #testBoardBtn,body.player-mode #publishBtn,body.player-mode #draftBtn,body.player-mode #googleBtn{display:none!important}
-    #publishBtn,#draftBtn{white-space:nowrap}.publish-state{margin:-6px 0 14px;font-size:11px;color:#c6d6bc}.publish-state.unpublished{color:#f2c879}.draft-state{margin:0 0 8px;font-size:11px;color:#c6d6bc}.draft-state.warn{color:#f2c879}.cloud-state{margin:0 0 8px;font-size:11px;color:#c6d6bc}.cloud-state.warn{color:#f2c879}.cloud-actions{display:grid;gap:7px;margin-bottom:14px}.rules-box{width:100%;min-height:150px;background:#101b1c;border:1px solid #344344;border-radius:5px;color:#d5ddd3;font:10px var(--mono);padding:9px;white-space:pre;overflow:auto}
+    #publishBtn,#draftBtn{white-space:nowrap}.publish-state{margin:-6px 0 14px;font-size:11px;color:#c6d6bc}.publish-state.unpublished{color:#f2c879}.draft-state{margin:0 0 8px;font-size:11px;color:#c6d6bc}.draft-state.warn{color:#f2c879}.cloud-state{margin:0 0 8px;font-size:11px;color:#c6d6bc}.cloud-state.warn{color:#f2c879}.cloud-state.error{color:#ff9b8a}.cloud-state.ok{color:#9fe8a8}.cloud-actions{display:grid;gap:7px;margin-bottom:14px}.rules-box{width:100%;min-height:150px;background:#101b1c;border:1px solid #344344;border-radius:5px;color:#d5ddd3;font:10px var(--mono);padding:9px;white-space:pre;overflow:auto}
     .test-board-note{margin:0 0 14px;padding:10px;border:1px solid #3c4c49;border-radius:6px;color:#c1cec3;font-size:11px;line-height:1.55}
     #testBoardBtn{white-space:nowrap}
     body.player-mode .workspace{grid-template-columns:minmax(0,1fr) 286px}
@@ -149,6 +149,7 @@
               <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
             </div>
             <button class="quiet-btn primary" id="mobileGoogleBtn">Entrar com Google</button>
+            <button class="quiet-btn" id="mobileCloudSaveBtn">Salvar na nuvem agora</button>
             <button class="quiet-btn" id="mobileCloudPublishBtn">Publicar na nuvem (Google)</button>
             <button class="quiet-btn" id="mobileDraftBtn">Salvar rascunho no GitHub</button>
             <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
@@ -164,6 +165,7 @@
           <p class="cloud-state warn" id="cloudState">Sem nuvem configurada: o tabuleiro fica neste aparelho (ou no GitHub com token). Configure o Firebase uma vez e entre com seu Google para salvar sozinho, sem token.</p>
           <div class="cloud-actions">
             <button class="quiet-btn primary" id="panelGoogleBtn">Entrar com Google</button>
+            <button class="quiet-btn" id="cloudSaveNowBtn">Salvar na nuvem agora</button>
             <button class="quiet-btn" id="cloudPublishBtn">Publicar na nuvem (Google)</button>
             <button class="quiet-btn" id="firebaseConfigBtn">Configurar Firebase</button>
           </div>
@@ -219,7 +221,8 @@
     <div class="modal-foot" id="modalFoot"></div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script>window.RASTRO_JOGO={
+  <script>window.RASTRO_JOGO=
+{
   "version": "demo-4",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
@@ -895,7 +898,8 @@
       "splitPercent": 25
     }
   }
-};</script>
+}
+;</script>
   <script>
     (()=>{
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
@@ -966,7 +970,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:''};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -1724,7 +1728,7 @@
           try{await storageDelete(state.gameProgressKey)}
           catch(error){console.error('Falha ao apagar o progresso local:',error);toast('Não foi possível apagar o progresso salvo neste aparelho.')}
         }
-        deleteCloudProgress().catch(()=>{});
+        deleteCloudProgress().catch(error=>{console.error('Falha ao apagar progresso na nuvem:',error);toast(cloudErrorMessage(error,'apagar seu progresso na nuvem'))});
         startGame();
       }
       function confirmRestartGame(){
@@ -1955,8 +1959,12 @@
       async function loadGame(){
         // Jogo continua no GitHub; o Firebase é só login + cofre. Se houver
         // tabuleiro publicado na nuvem, ele manda; senão, jogo.json/demo.
-        await initCloud().catch(()=>null);
-        let jogo=await fetchCloudPublishedGame().catch(()=>null);
+        await initCloud().catch(error=>{console.error('Falha ao iniciar a nuvem:',error);return null});
+        let jogo=await fetchCloudPublishedGame().catch(error=>{
+          console.error('Falha ao ler o tabuleiro publicado na nuvem:',error);
+          state.cloudProgressMessage=cloudErrorMessage(error,'ler o tabuleiro publicado na nuvem')+' Mostrando a cópia local/demonstração.';
+          return null;
+        });
         if(!jogo&&window.RASTRO_JOGO)jogo=await fetchPublishedJogo();
         if(jogo)await storageSet(GAME_CACHE_KEY,JSON.stringify(jogo)).catch(()=>{});
         if(!jogo)jogo=window.RASTRO_JOGO||null;
@@ -1976,7 +1984,14 @@
         state.boardTitle=jogo.title||state.boardTitle||'Rastro';
         state.gameVersion=String(jogo.version||jogo.title||'local');state.gameProgressKey=`${GAME_PROGRESS_KEY}:${state.gameVersion}`;
         let resumed=await restoreGameProgress();
-        if(state.cloudUser){const cloudResumed=await restoreCloudProgress().catch(()=>false);resumed=resumed||cloudResumed}
+        if(state.cloudUser){
+          const cloudResumed=await restoreCloudProgress().catch(error=>{
+            console.error('Falha ao restaurar progresso da nuvem:',error);
+            state.cloudProgressMessage=cloudErrorMessage(error,'ler seu progresso na nuvem');
+            return false;
+          });
+          resumed=resumed||cloudResumed;
+        }
         if(!resumed)startGame();
         render();if(resumed)framePlayerPlanning();
         return true;
@@ -2289,15 +2304,21 @@
             signIn:async()=>{
               const provider=new authMod.GoogleAuthProvider();
               provider.setCustomParameters({prompt:'select_account'});
-              try{localStorage.setItem(GOOGLE_LOGIN_PENDING_KEY,JSON.stringify({at:Date.now(),admin:IS_ADMIN,href:location.href}))}catch{}
+              // Janelinha primeiro: é o jeito recomendado quando o jogo está
+              // num endereço e o login (authDomain) em outro — o retorno do
+              // redirecionamento pode voltar deslogado por bloqueio de
+              // armazenamento de terceiros. Redirect só se a janela for
+              // bloqueada pelo navegador.
               try{
-                await authMod.signInWithRedirect(auth,provider);
-                return null; // a página sai para o Google e volta para cá
-              }catch(redirectError){
-                console.warn('Login por redirecionamento falhou, tentando janela:',redirectError);
-                try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
                 const result=await authMod.signInWithPopup(auth,provider);
                 return result.user;
+              }catch(popupError){
+                const code=String(popupError&&popupError.code||'');
+                if(!code.includes('popup-blocked')&&!code.includes('operation-not-supported'))throw popupError;
+                console.warn('Janela do Google bloqueada, tentando redirecionamento:',popupError);
+                try{localStorage.setItem(GOOGLE_LOGIN_PENDING_KEY,JSON.stringify({at:Date.now(),admin:IS_ADMIN,href:location.href}))}catch{}
+                await authMod.signInWithRedirect(auth,provider);
+                return null; // a página sai para o Google e volta para cá
               }
             },
             redirectResult:()=>authMod.getRedirectResult(auth),
@@ -2316,49 +2337,89 @@
             try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
             if(result&&result.user)handleCloudUser(result.user);
             else if(pending&&Date.now()-(pending.at||0)<10*60*1000&&!auth.currentUser){
-              setTimeout(()=>{if(!state.cloudUser)updateCloudUI('O login com Google voltou sem concluir. Toque em Entrar com Google e escolha sua conta até o fim.')},1500);
+              setTimeout(()=>{if(!state.cloudUser)setCloudStatus('error','O login com Google voltou sem concluir (você continua deslogado, por isso nada salva na nuvem). Toque em Entrar com Google e escolha sua conta até o fim.')},1500);
             }
           }).catch(error=>{
             try{localStorage.removeItem(GOOGLE_LOGIN_PENDING_KEY)}catch{}
             console.error('Falha no retorno do login Google:',error);
-            updateCloudUI(googleLoginErrorMessage(error));
+            setCloudStatus('error',googleLoginErrorMessage(error));
             toast(googleLoginErrorMessage(error));
           });
           updateCloudUI();
           return cloud;
-        })().catch(error=>{console.error('Falha ao iniciar a nuvem Google:',error);cloudInitPromise=null;updateCloudUI('Não consegui conectar na nuvem Google agora — o jogo continua funcionando neste aparelho.');return null});
+        })().catch(error=>{console.error('Falha ao iniciar a nuvem Google:',error);cloudInitPromise=null;setCloudStatus('error','Não consegui conectar na nuvem Google agora ('+cloudErrorCode(error)+') — o jogo continua funcionando neste aparelho.');return null});
         return cloudInitPromise;
       }
-      function cloudUserLabel(user){return user?(user.displayName||user.email||'conta Google'):''}
+      function cloudUserLabel(user){return user?(user.email||user.displayName||'conta Google'):''}
+      function cloudErrorCode(error){return String(error&&error.code||error&&error.message||'erro desconhecido')}
+      function cloudErrorMessage(error,action){
+        const code=cloudErrorCode(error),what=action||'salvar na nuvem';
+        if(code.includes('permission-denied'))return 'O Firebase recusou '+what+': sem permissão. Confira se as regras do Firestore foram publicadas exatamente como no botão Configurar Firebase e se você está logado na sua conta. ('+code+')';
+        if(code.includes('unauthenticated'))return 'O Firebase recusou '+what+' porque a sessão não está logada. Toque em Entrar com Google e tente de novo. ('+code+')';
+        if(code.includes('resource-exhausted'))return 'A cota gratuita do Firebase acabou por hoje, então não consegui '+what+'. Tente amanhã. ('+code+')';
+        if(code.includes('unavailable')||code.includes('network')||code.includes('deadline-exceeded'))return 'Sem conexão com o Firebase para '+what+' (rede lenta ou bloqueada). Confira a internet e toque em Salvar na nuvem agora. ('+code+')';
+        if(code.includes('not-found')||code.includes('failed-precondition'))return 'O banco Firestore não respondeu para '+what+'. Confira no console do Firebase se o Firestore Database foi criado. ('+code+')';
+        if(code.includes('invalid-argument'))return 'O Firebase recusou os dados ao '+what+' (tabuleiro grande demais para um documento? imagens/tiles muito pesados). ('+code+')';
+        if(code.includes('readback-mismatch'))return 'Escrevi na nuvem, mas ao ler de volta o conteúdo não conferiu — não considere salvo. Toque em Salvar na nuvem agora para tentar de novo.';
+        return 'Não consegui '+what+'. Erro do Firebase: '+code;
+      }
+      function setCloudStatus(status,message){
+        state.cloudStatus=status;
+        state.cloudStatusMessage=message||'';
+        if(status==='error')state.cloudLastError=message||'';
+        updateCloudUI();
+      }
       function updateCloudUI(message){
         const user=state.cloudUser,config=savedFirebaseConfig();
-        const editorText=message||(user
-          ?(state.cloudSavedAt&&state.cloudSnapshot===snapshot()
-            ?`Tabuleiro salvo na sua conta Google (${cloudUserLabel(user)}) às ${draftTimeLabel(state.cloudSavedAt)} — limpar o cache não apaga.`
-            :`Conectado como ${cloudUserLabel(user)}. Seu tabuleiro salva sozinho na nuvem ao editar.`)
-          :config
-            ?'Nuvem configurada. Toque em Entrar com Google para salvar seu tabuleiro na sua conta, sem token.'
-            :'Sem nuvem configurada: o tabuleiro fica neste aparelho (ou no GitHub com token). Configure o Firebase uma vez e entre com seu Google para salvar sozinho, sem token.');
+        let editorText=message||state.cloudStatusMessage||'';
+        if(!editorText){
+          if(!user)editorText=config
+            ?'Deslogado: nada está salvando na nuvem. Toque em Entrar com Google para salvar seu tabuleiro na sua conta, sem token.'
+            :'Sem nuvem configurada: o tabuleiro fica neste aparelho (ou no GitHub com token). Configure o Firebase uma vez e entre com seu Google para salvar sozinho, sem token.';
+          else if(state.cloudSaving)editorText='Logado como '+cloudUserLabel(user)+'. Salvando seu tabuleiro na nuvem…';
+          else if(state.cloudSavedAt&&state.cloudSnapshot===snapshot())editorText='Logado como '+cloudUserLabel(user)+'. Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' e confirmado — limpar o cache não apaga.';
+          else editorText='Logado como '+cloudUserLabel(user)+'. Há alterações ainda não salvas na nuvem — salvando sozinho em segundos, ou toque em Salvar na nuvem agora.';
+        }
         const el=$('cloudState');
-        if(el){el.textContent=editorText;el.classList.toggle('warn',!user)}
+        if(el){
+          el.textContent=editorText;
+          el.classList.toggle('warn',!user||state.cloudStatus==='pending'||state.cloudStatus==='checking'||state.cloudStatus==='saving'||state.cloudStatus==='publishing');
+          el.classList.toggle('error',state.cloudStatus==='error');
+          el.classList.toggle('ok',!!user&&(state.cloudStatus==='saved'||state.cloudStatus==='published'));
+        }
         const playerEl=$('playerCloudState');
-        if(playerEl)playerEl.textContent=user
-          ?`Conectado como ${cloudUserLabel(user)}: seu progresso dos checkpoints salva na sua conta e acompanha você em qualquer aparelho.`
-          :'Sem login, seu progresso salva neste aparelho. Entrando com Google, ele acompanha você em qualquer aparelho.';
+        if(playerEl)playerEl.textContent=state.cloudProgressMessage||(user
+          ?'Logado como '+cloudUserLabel(user)+': seu progresso dos checkpoints salva na sua conta'+(state.cloudProgressSavedAt?' (último salvamento às '+draftTimeLabel(state.cloudProgressSavedAt)+')':'')+' e acompanha você em qualquer aparelho.'
+          :'Deslogado: seu progresso salva só neste aparelho. Entrando com Google, ele acompanha você em qualquer aparelho.');
         const label=user?'Sair do Google':'Entrar com Google';
         ['googleBtn','mobileGoogleBtn','panelGoogleBtn','playerGoogleBtn'].forEach(id=>{const b=$(id);if(b)b.textContent=label});
+        ['cloudSaveNowBtn','mobileCloudSaveBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!!state.cloudSaving;b.textContent=state.cloudSaving?'Salvando na nuvem…':'Salvar na nuvem agora'}});
       }
       async function handleCloudUser(user){
         const previous=state.cloudUser;
         state.cloudUser=user||null;
-        updateCloudUI();
-        if(!user||(previous&&previous.uid===user.uid))return;
-        toast(`Conectado como ${cloudUserLabel(user)}`);
-        if(IS_ADMIN&&state.isEditor)await checkCloudDraft().catch(error=>console.error('Falha ao buscar tabuleiro na nuvem:',error));
+        if(!user){state.cloudStatus='signed-out';state.cloudStatusMessage='';updateCloudUI();return}
+        if(previous&&previous.uid===user.uid){updateCloudUI();return}
+        toast('Conectado como '+cloudUserLabel(user));
+        if(IS_ADMIN&&state.isEditor){
+          setCloudStatus('checking','Logado como '+cloudUserLabel(user)+'. Conferindo seu tabuleiro na nuvem…');
+          try{await checkCloudDraft()}
+          catch(error){
+            console.error('Falha ao buscar/salvar tabuleiro na nuvem:',error);
+            const message=cloudErrorMessage(error,'conferir/salvar seu tabuleiro na nuvem');
+            setCloudStatus('error',message);toast(message);
+          }
+        }else updateCloudUI();
         if(!IS_ADMIN&&state.hasGame){
-          const resumed=await restoreCloudProgress().catch(()=>false);
-          if(resumed){render();framePlayerPlanning()}
-          else scheduleCloudProgressSave();
+          try{
+            const resumed=await restoreCloudProgress();
+            if(resumed){render();framePlayerPlanning()}
+            else scheduleCloudProgressSave();
+          }catch(error){
+            console.error('Falha ao restaurar progresso da nuvem:',error);
+            state.cloudProgressMessage=cloudErrorMessage(error,'ler seu progresso na nuvem');
+            updateCloudUI();toast(state.cloudProgressMessage);
+          }
         }
       }
       function googleLoginErrorMessage(error){
@@ -2375,19 +2436,20 @@
         const ready=await initCloud();
         if(!ready){openFirebaseConfig();return}
         try{
-          if(state.cloudUser){await cloud.signOut();toast('Você saiu da conta Google')}
+          if(state.cloudUser){await cloud.signOut();state.cloudUser=null;state.cloudStatus='signed-out';state.cloudStatusMessage='';toast('Você saiu da conta Google — nada mais salva na nuvem até entrar de novo.')}
           else{
             // Salva o estado local antes de sair para o Google: ao voltar,
             // editor/jogo reabrem exatamente como estavam.
             try{if(IS_ADMIN)await flushPendingSave();else await persistGameProgress()}catch{}
-            toast('Abrindo o login do Google…');
-            updateCloudUI('Abrindo o login do Google nesta mesma guia…');
-            await cloud.signIn();
+            toast('Abrindo a janelinha do Google…');
+            setCloudStatus('checking','Abrindo a janelinha do Google: escolha sua conta até o fim. Enquanto estiver deslogado, nada salva na nuvem.');
+            const signedUser=await cloud.signIn();
+            if(signedUser)await handleCloudUser(signedUser);
           }
         }catch(error){
           console.error('Falha no login Google:',error);
           const message=googleLoginErrorMessage(error);
-          toast(message);updateCloudUI(message);return;
+          toast(message);setCloudStatus('error',message);return;
         }
         updateCloudUI();
       }
@@ -2406,26 +2468,64 @@
         }catch{return null}
       }
       function scheduleCloudDraftSave(){
-        if(!IS_ADMIN||!state.isEditor||state.mode!=='editor'||!state.cloudUser||isUntouchedDemo())return;
-        updateCloudUI();
+        if(!IS_ADMIN||!state.isEditor||state.mode!=='editor'||isUntouchedDemo())return;
+        if(!state.cloudUser){
+          if(state.cloudStatus!=='error')setCloudStatus('signed-out','Deslogado: suas alterações NÃO estão salvando na nuvem. Toque em Entrar com Google.');
+          return;
+        }
+        if(state.cloudStatus!=='saving')setCloudStatus('pending','Logado como '+cloudUserLabel(state.cloudUser)+'. Alterações aguardando salvamento na nuvem…');
         clearTimeout(state.cloudAutosave);
-        state.cloudAutosave=setTimeout(()=>{state.cloudAutosave=null;saveDraftToCloud().catch(error=>{console.error('Falha ao salvar tabuleiro na nuvem:',error);updateCloudUI('Não consegui salvar na nuvem agora — o tabuleiro continua neste aparelho e tento de novo na próxima edição.')})},4000);
+        state.cloudAutosave=setTimeout(()=>{state.cloudAutosave=null;saveDraftToCloud().catch(error=>{
+          console.error('Falha ao salvar tabuleiro na nuvem:',error);
+          const message=cloudErrorMessage(error,'salvar seu tabuleiro na nuvem');
+          setCloudStatus('error',message);toast(message);
+        })},4000);
       }
       async function saveDraftToCloud(adapter=cloud){
-        if(!adapter||!state.cloudUser)return null;
+        if(!adapter)throw new Error('firestore/unavailable: nuvem não inicializada');
+        if(!state.cloudUser)throw new Error('firestore/unauthenticated: deslogado');
         if(state.cloudSaving)return null;
         state.cloudSaving=true;
+        setCloudStatus('saving','Logado como '+cloudUserLabel(state.cloudUser)+'. Salvando seu tabuleiro na nuvem…');
         try{
           await flushPendingSave();
           let boards=[];try{boards=await savedBoards()}catch{boards=[]}
           const payload=cloudDraftPayload(new Date(),boards);
-          await adapter.setDoc(['users',state.cloudUser.uid,'editor','draft'],payload);
+          const path=['users',state.cloudUser.uid,'editor','draft'];
+          await adapter.setDoc(path,payload);
+          // Confirma lendo de volta: só diz "salvo" se a nuvem devolver igual.
+          const readBack=await adapter.getDoc(path);
+          if(!readBack||readBack.updatedAt!==payload.updatedAt||readBack.contentJson!==payload.contentJson){
+            const mismatch=new Error('firestore/readback-mismatch');throw mismatch;
+          }
           state.cloudSavedAt=payload.updatedAt;state.cloudSnapshot=snapshot();
           try{localStorage.setItem(CLOUD_DRAFT_SAVED_KEY,JSON.stringify({updatedAt:payload.updatedAt,snapshot:state.cloudSnapshot}))}catch{}
           await storageSet(LOCAL_UPDATED_KEY,payload.updatedAt).catch(()=>{});
-          updateCloudUI();
+          setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' e confirmado — limpar o cache não apaga.');
           return payload;
-        }finally{state.cloudSaving=false}
+        }catch(error){
+          setCloudStatus('error',cloudErrorMessage(error,'salvar seu tabuleiro na nuvem'));
+          throw error;
+        }finally{state.cloudSaving=false;updateCloudUI()}
+      }
+      async function saveDraftToCloudNow(){
+        if(!IS_ADMIN||!state.isEditor)return;
+        const ready=await initCloud();
+        if(!ready){openFirebaseConfig();return}
+        if(!state.cloudUser){
+          setCloudStatus('signed-out','Deslogado: não dá para salvar na nuvem ainda. Entre com seu Google primeiro — ao logar, salvo e confirmo na hora.');
+          toast('Entre com seu Google para salvar na nuvem');
+          await toggleGoogleLogin();
+          return;
+        }
+        clearTimeout(state.cloudAutosave);state.cloudAutosave=null;
+        try{
+          await saveDraftToCloud();
+          toast('Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' ✓');
+        }catch(error){
+          console.error('Falha ao salvar tabuleiro na nuvem agora:',error);
+          toast(cloudErrorMessage(error,'salvar seu tabuleiro na nuvem'));
+        }
       }
       async function fetchDraftFromCloud(adapter=cloud){
         if(!adapter||!state.cloudUser)return null;
@@ -2438,27 +2538,32 @@
           if(saved&&saved.snapshot===snapshot()){state.cloudSavedAt=saved.updatedAt;state.cloudSnapshot=saved.snapshot}
         }catch{}
         const draft=await fetchDraftFromCloud(adapter);
-        if(!draft){updateCloudUI();if(!isUntouchedDemo()&&state.nodes.length)scheduleCloudDraftSave();return}
+        if(!draft){
+          if(isUntouchedDemo()){setCloudStatus('pending','Logado como '+cloudUserLabel(state.cloudUser)+'. Ainda não há tabuleiro seu na nuvem: crie/edite o seu (ou toque em Salvar na nuvem agora para testar).');return}
+          await saveDraftToCloud();
+          toast('Tabuleiro salvo na sua conta Google ✓');
+          return;
+        }
         const localUpdatedAt=await storageGet(LOCAL_UPDATED_KEY).catch(()=>null);
         const localIsDemoOrEmpty=isUntouchedDemo()||!state.nodes.length;
         const decision=decideDraftRestore(draft,localUpdatedAt,localIsDemoOrEmpty,snapshot());
-        if(decision==='same'){state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();updateCloudUI();return}
+        if(decision==='same'){state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro já estava salvo na nuvem às '+draftTimeLabel(draft.updatedAt)+' — limpar o cache não apaga.');return}
         if(decision==='restore'){
           await applyDraft(draft);
-          state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();updateCloudUI();
+          state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro restaurado da nuvem (salvo às '+draftTimeLabel(draft.updatedAt)+').');
           toast('Seu tabuleiro voltou da sua conta Google');
           $('sideMessage').textContent='Seu tabuleiro voltou da nuvem da sua conta Google — limpar o cache não apaga mais o que você criou.';
           return;
         }
         if(decision==='ask'){
-          updateCloudUI('Há um tabuleiro mais novo na sua conta Google do que o deste aparelho.');
+          setCloudStatus('pending','Logado como '+cloudUserLabel(state.cloudUser)+'. Há um tabuleiro mais novo na nuvem: escolha na janela qual versão abrir. Nada foi sobrescrito.');
           showModal('Tabuleiro mais novo na nuvem','Escolha qual versão abrir',`<p class="preview-copy">O tabuleiro salvo na sua conta Google (${escapeHtml(draft.title||'tabuleiro')}, ${escapeHtml(new Date(draft.updatedAt).toLocaleString('pt-BR'))}) é mais novo que o deste aparelho. Restaurar substitui o aberto aqui; manter continua com o deste aparelho e salva ele na nuvem em seguida.</p>`,[
-            {label:'Manter o deste aparelho',run:()=>{$('modal').close();scheduleCloudDraftSave()}},
-            {label:'Restaurar da nuvem',primary:true,run:async()=>{$('modal').close();await applyDraft(draft);state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();updateCloudUI();toast('Seu tabuleiro voltou da sua conta Google')}}
+            {label:'Manter o deste aparelho',run:async()=>{$('modal').close();try{await saveDraftToCloud();toast('Tabuleiro deste aparelho salvo na nuvem ✓')}catch(error){toast(cloudErrorMessage(error,'salvar seu tabuleiro na nuvem'))}}},
+            {label:'Restaurar da nuvem',primary:true,run:async()=>{$('modal').close();await applyDraft(draft);state.cloudSavedAt=draft.updatedAt;state.cloudSnapshot=snapshot();setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro restaurado da nuvem (salvo às '+draftTimeLabel(draft.updatedAt)+').');toast('Seu tabuleiro voltou da sua conta Google')}}
           ]);
           return;
         }
-        updateCloudUI();scheduleCloudDraftSave();
+        await saveDraftToCloud();
       }
       function cloudPublishedPayload(now=new Date()){
         return{version:now.toISOString(),title:state.boardTitle||'Rastro',contentJson:snapshot(),ownerUid:state.cloudUser?.uid||'',ownerEmail:state.cloudUser?.email||'',updatedAt:now.toISOString()};
@@ -2477,10 +2582,23 @@
         return cloudPublishedFromDoc(await ready.getDoc(['public','game']));
       }
       async function publishToCloud(adapter=cloud){
-        if(!adapter||!state.cloudUser)throw new Error('Entre com seu Google para publicar na nuvem.');
+        if(!adapter)throw new Error('firestore/unavailable: nuvem não inicializada');
+        if(!state.cloudUser)throw new Error('firestore/unauthenticated: deslogado');
         const payload=cloudPublishedPayload();
-        await adapter.setDoc(['public','game'],payload);
-        return payload;
+        setCloudStatus('publishing','Logado como '+cloudUserLabel(state.cloudUser)+'. Publicando seu tabuleiro na nuvem…');
+        try{
+          await adapter.setDoc(['public','game'],payload);
+          const readBack=await adapter.getDoc(['public','game']);
+          if(!readBack||readBack.ownerUid!==payload.ownerUid||readBack.updatedAt!==payload.updatedAt||readBack.contentJson!==payload.contentJson){
+            throw new Error('firestore/readback-mismatch');
+          }
+          state.cloudPublishSavedAt=payload.updatedAt;
+          setCloudStatus('published','Logado como '+cloudUserLabel(state.cloudUser)+'. Publicado na nuvem às '+draftTimeLabel(payload.updatedAt)+' e confirmado: quem abrir o link do jogo joga este tabuleiro.');
+          return payload;
+        }catch(error){
+          setCloudStatus('error',cloudErrorMessage(error,'publicar seu tabuleiro na nuvem'));
+          throw error;
+        }
       }
       async function openCloudPublish(){
         if(!IS_ADMIN||!state.isEditor)return;
@@ -2499,7 +2617,7 @@
             try{
               await publishToCloud();
               try{localStorage.setItem(PUBLISHED_SNAPSHOT_KEY,snapshot())}catch{}
-              updatePublishState();scheduleCloudDraftSave();
+              updatePublishState();saveDraftToCloud().catch(error=>toast(cloudErrorMessage(error,'salvar seu rascunho na nuvem')));
               const link=gameLink();
               showModal('Publicado!','Quem abrir o link do jogo já joga este tabuleiro',`<p class="preview-copy">${escapeHtml(link)}</p>`,[
                 {label:'Copiar link do jogo',primary:true,run:()=>{navigator.clipboard?.writeText(link).then(()=>toast('Link do jogo copiado')).catch(()=>toast(link))}},
@@ -2507,7 +2625,7 @@
               ]);
             }catch(error){
               console.error('Falha ao publicar na nuvem:',error);
-              status.textContent='Não consegui publicar. Confira as regras do Firestore (só o dono escreve no tabuleiro publicado) e tente de novo.';
+              status.textContent=cloudErrorMessage(error,'publicar seu tabuleiro na nuvem');
             }
           }}
         ]);
@@ -2519,14 +2637,22 @@
       function scheduleCloudProgressSave(){
         if(state.isEditor||!state.cloudUser||!state.gameVersion)return;
         clearTimeout(state.cloudProgressAutosave);
-        state.cloudProgressAutosave=setTimeout(()=>{state.cloudProgressAutosave=null;saveProgressToCloud().catch(error=>console.error('Falha ao salvar progresso na nuvem:',error))},1200);
+        state.cloudProgressAutosave=setTimeout(()=>{state.cloudProgressAutosave=null;saveProgressToCloud().catch(error=>{
+          console.error('Falha ao salvar progresso na nuvem:',error);
+          state.cloudProgressMessage=cloudErrorMessage(error,'salvar seu progresso na nuvem');
+          updateCloudUI();toast(state.cloudProgressMessage);
+        })},1200);
       }
       async function saveProgressToCloud(adapter=cloud){
         if(!adapter||!state.cloudUser||!state.gameVersion||state.cloudProgressSaving)return null;
         state.cloudProgressSaving=true;
         try{
           const payload=cloudProgressPayload();
-          await adapter.setDoc(['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)],payload);
+          const path=['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)];
+          await adapter.setDoc(path,payload);
+          const readBack=await adapter.getDoc(path);
+          if(!readBack||readBack.updatedAt!==payload.updatedAt||readBack.progressJson!==payload.progressJson)throw new Error('firestore/readback-mismatch');
+          state.cloudProgressSavedAt=payload.updatedAt;state.cloudProgressMessage='';updateCloudUI();
           return payload;
         }finally{state.cloudProgressSaving=false}
       }
@@ -2825,12 +2951,12 @@
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
       $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;
-      $('googleBtn').onclick=toggleGoogleLogin;$('panelGoogleBtn').onclick=toggleGoogleLogin;$('playerGoogleBtn').onclick=toggleGoogleLogin;$('cloudPublishBtn').onclick=openCloudPublish;$('firebaseConfigBtn').onclick=openFirebaseConfig;
+      $('googleBtn').onclick=toggleGoogleLogin;$('panelGoogleBtn').onclick=toggleGoogleLogin;$('playerGoogleBtn').onclick=toggleGoogleLogin;$('cloudPublishBtn').onclick=openCloudPublish;$('cloudSaveNowBtn').onclick=saveDraftToCloudNow;$('firebaseConfigBtn').onclick=openFirebaseConfig;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
       $('panelClose').onclick=closePanel;
       $('workspace').addEventListener('click',event=>{if(event.target===$('workspace')&&$('workspace').classList.contains('panel-open'))closePanel()});
-      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};$('mobileDraftBtn').onclick=()=>{closePanel();openDraftSave()};$('mobileGoogleBtn').onclick=()=>{closePanel();toggleGoogleLogin()};$('mobileCloudPublishBtn').onclick=()=>{closePanel();openCloudPublish()};
+      $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};$('mobileDraftBtn').onclick=()=>{closePanel();openDraftSave()};$('mobileGoogleBtn').onclick=()=>{closePanel();toggleGoogleLogin()};$('mobileCloudPublishBtn').onclick=()=>{closePanel();openCloudPublish()};$('mobileCloudSaveBtn').onclick=()=>{closePanel();saveDraftToCloudNow()};
       $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;state.connectArmed=false;render()}});window.addEventListener('resize',()=>applyTransform());
       async function startApp(){
         try{

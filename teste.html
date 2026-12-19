@@ -844,7 +844,13 @@
           if(IS_ADMIN){
             state.isEditor=true;state.mode='editor';
             document.body.classList.remove('player-mode');document.body.classList.add('editor-mode');
-            if(!await restoreLocalWorkspace()){state.mode='editor';render()}
+            if(!await restoreLocalWorkspace()){
+              state.mode='editor';
+              let jogo=window.RASTRO_JOGO||null;
+              if(!jogo){try{const response=await fetch('./jogo.json',{cache:'no-cache'});if(response.ok)jogo=await response.json()}catch{}}
+              if(jogo&&jogo.content&&Array.isArray(jogo.content.nodes)&&jogo.content.nodes.length){restore(jogo.content,false);state.boardTitle=jogo.title||state.boardTitle;state.mode='editor'}
+              render();
+            }
             fit();
           }else{
             document.body.classList.add('player-mode');

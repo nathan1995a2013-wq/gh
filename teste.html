@@ -1022,7 +1022,7 @@
       function rollDice(){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||state.dice)return;
         if(state.wait>0){state.wait--;toast(`Turno de espera: restam ${state.wait}`);$('gameLog').textContent='Você perdeu este turno esperando. Agora é a vez da horda.';endPlayerTurn();return}
-        state.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();
+        $('toast').classList.remove('show');clearTimeout(toast.timer);state.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();
         const destinations=[findNode(state.pawn),...[...state.moveTarget.reachable.keys()].map(findNode)];
         if(findNode(state.horde)&&hordeDistance()!=null&&hordeDistance()<=8)destinations.push(findNode(state.horde));
         framePoints(destinations,{pad:90,maxZoom:1.05,onlyIfNeeded:true});
@@ -1043,7 +1043,7 @@
       function openChallengePreview(node,kind){const c=node.challenge||{};$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · ${kind==='inspect'?'fora do alcance':'casa alcançável'} · jogo pausado`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);if(kind!=='inspect'){const confirm=document.createElement('button');confirm.className='quiet-btn primary';confirm.textContent='Confirmar movimento';confirm.onclick=()=>{$('modal').close();confirmMove(node.id)};$('modalFoot').append(confirm)}$('modal').showModal()}
       function finishDie(){
         if(state.used.length<2){
-          const next=state.used.includes(0)?1:0;state.chosenDie=next;state.moveTarget=getReachable(state.dice[next]);render();scheduleGameProgressSave();return;
+          const next=state.used.includes(0)?1:0;state.chosenDie=next;state.moveTarget=getReachable(state.dice[next]);render();toast(`Resta ${2-state.used.length} dado · escolha o movimento`);scheduleGameProgressSave();return;
         }
         state.faith+=25;state.sword+=25;state.shoes+=25;state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;
         toast('Seu turno terminou · +25 em cada especial');

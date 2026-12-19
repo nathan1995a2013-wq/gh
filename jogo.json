@@ -1,8 +1,195 @@
 {
-  "version": "demo-3",
+  "version": "demo-4",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
+      {
+        "id": -10,
+        "label": "-10",
+        "x": 90,
+        "y": 850,
+        "edges": [
+          -9
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -9,
+        "label": "-9",
+        "x": 200,
+        "y": 890,
+        "edges": [
+          -8
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -8,
+        "label": "-8",
+        "x": 330,
+        "y": 850,
+        "edges": [
+          -7
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -7,
+        "label": "-7",
+        "x": 450,
+        "y": 890,
+        "edges": [
+          -6
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -6,
+        "label": "-6",
+        "x": 570,
+        "y": 850,
+        "edges": [
+          -5
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -5,
+        "label": "-5",
+        "x": 680,
+        "y": 780,
+        "edges": [
+          -4
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -4,
+        "label": "-4",
+        "x": 720,
+        "y": 680,
+        "edges": [
+          -3
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -3,
+        "label": "-3",
+        "x": 620,
+        "y": 610,
+        "edges": [
+          -2
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -2,
+        "label": "-2",
+        "x": 480,
+        "y": 640,
+        "edges": [
+          -1
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": -1,
+        "label": "-1",
+        "x": 340,
+        "y": 610,
+        "edges": [
+          0
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
+      {
+        "id": 0,
+        "label": "0",
+        "x": 230,
+        "y": 580,
+        "edges": [
+          1
+        ],
+        "opening": true,
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "rewards": {}
+        }
+      },
       {
         "id": 1,
         "label": "1",
@@ -472,8 +659,8 @@
       }
     ],
     "tileSize": 256,
-    "hordeEntryTurns": 2,
     "hordeStepsPerTurn": 4,
-    "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)"
+    "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)",
+    "openingVersion": 1
   }
 }

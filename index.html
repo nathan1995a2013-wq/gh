@@ -18,8 +18,8 @@
     .app{height:100dvh;min-height:440px;display:grid;grid-template-rows:58px 1fr 76px;background:radial-gradient(ellipse at 48% 42%,#233333 0,#152222 47%,#101a1b 100%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
     header{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #293737;background:#111c1d;z-index:5}.brand{font:700 19px var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:9px;color:#f1f3e9}.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--lime);color:#15201b;border-radius:6px;font:700 13px var(--mono)}.header-divider{height:22px;border-left:1px solid #344344}.board-name{font:500 13px var(--mono);color:#d8dfd3;min-width:80px}.save-state{font:11px var(--mono);color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:#7d9a8b}.save-state.saving .save-dot{background:#ffbf69;animation:pulse .8s infinite alternate}.save-state.saved .save-dot{background:var(--lime)}.save-state.error{color:#ffad9a}.save-state.error .save-dot{background:#ff875d}@keyframes pulse{to{opacity:.35}}
     .header-actions{display:flex;gap:7px}.quiet-btn,.icon-btn,.tool-btn{border:1px solid #344344;background:#1a2929;border-radius:6px;min-height:34px;padding:0 11px;font-size:12px;color:#d9e0d7;transition:background .16s,border-color .16s}.quiet-btn:hover,.icon-btn:hover,.tool-btn:hover{background:#273a39;border-color:#536561}.quiet-btn.primary{background:var(--lime);border-color:var(--lime);color:#18211c;font-weight:700}.icon-btn{width:35px;padding:0;display:grid;place-items:center;font-size:16px}.workspace{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) 286px;position:relative}.rail{border-right:1px solid #293737;background:#121e1e;display:flex;flex-direction:column;align-items:center;padding:11px 7px;gap:8px;z-index:4}.tool-btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:17px;color:#aab8af}.tool-btn.active{background:#d8f36a;color:#18211c;border-color:#d8f36a}.rail-spacer{flex:1}.rail .tool-btn:disabled{opacity:.35;cursor:not-allowed}
-    .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;inset:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;inset:0;width:1600px;height:1000px;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}
-    .horde-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:none;place-items:center;font-size:24px;z-index:3000;pointer-events:none;box-shadow:0 0 0 8px #ff875d2e,0 8px 24px #07101099;transition:left .38s ease,top .38s ease}.horde-marker.show{display:grid}.empty-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#b1beb2}.empty-note strong{display:block;font:600 19px var(--display);color:#edf0e5;margin-bottom:7px}.empty-note span{font-size:12px}.floating{position:absolute;z-index:6;display:flex;gap:6px;pointer-events:auto}.zoom-tools{right:14px;bottom:14px}.floating .icon-btn{width:44px;height:44px;min-height:44px;background:#111c1de8;pointer-events:auto;touch-action:manipulation}.fit-tools{left:14px;top:14px}.phase-tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#b9c6ba;background:#101a1bdc;border:1px solid #344344;border-radius:5px;padding:8px 11px;white-space:nowrap;z-index:3}.hint{position:absolute;bottom:17px;left:18px;font:10px var(--mono);color:#91a09c;background:#101a1bdc;padding:7px 9px;border-radius:4px;pointer-events:none;z-index:2}
+    .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;inset:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;inset:0;width:1600px;height:1000px;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.opening-edge{stroke:#7d94a8;stroke-dasharray:7 6;opacity:.65}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.opening{width:38px;height:38px;border-style:dashed;border-color:#7d94a8;background:#1d2c33;color:#b9cddd;font-size:11px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}
+    .pawn-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #f6ffba;border-radius:50%;background:#d8f36ad9;color:#18211c;display:none;place-items:center;font-size:24px;z-index:3001;pointer-events:none;box-shadow:0 0 0 8px #d8f36a2e,0 8px 24px #07101099}.pawn-marker.show{display:grid}.mini-marker{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:grid;place-items:center;font-size:15px;z-index:2999;pointer-events:none;box-shadow:0 4px 14px #07101099}.horde-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:none;place-items:center;font-size:24px;z-index:3000;pointer-events:none;box-shadow:0 0 0 8px #ff875d2e,0 8px 24px #07101099;}.horde-marker.show{display:grid}.empty-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#b1beb2}.empty-note strong{display:block;font:600 19px var(--display);color:#edf0e5;margin-bottom:7px}.empty-note span{font-size:12px}.floating{position:absolute;z-index:6;display:flex;gap:6px;pointer-events:auto}.zoom-tools{right:14px;bottom:14px}.floating .icon-btn{width:44px;height:44px;min-height:44px;background:#111c1de8;pointer-events:auto;touch-action:manipulation}.fit-tools{left:14px;top:14px}.phase-tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#b9c6ba;background:#101a1bdc;border:1px solid #344344;border-radius:5px;padding:8px 11px;white-space:nowrap;z-index:3}.hint{position:absolute;bottom:17px;left:18px;font:10px var(--mono);color:#91a09c;background:#101a1bdc;padding:7px 9px;border-radius:4px;pointer-events:none;z-index:2}
     aside{border-left:1px solid #293737;background:#152222;overflow:auto;z-index:4;padding:18px 17px 26px}.panel-heading{font:600 15px var(--display);color:#edf0e5;margin:0 0 5px}.panel-sub{font-size:11px;color:var(--muted);margin:0 0 18px}.section-title{font:500 10px var(--mono);text-transform:uppercase;color:#9daaa0;letter-spacing:.05em;margin:19px 0 9px;display:flex;align-items:center;justify-content:space-between}.field{display:grid;gap:6px;margin:0 0 12px}.field label{font-size:11px;color:#b7c3b9}.field input,.field textarea,.field select{background:#101b1c;border:1px solid #344344;border-radius:5px;color:#edf0e5;padding:9px 10px;font-size:12px;width:100%}.field textarea{resize:vertical;min-height:96px;line-height:1.45}.field input[type=file]{padding:7px;font-size:10px}.field input::placeholder,.field textarea::placeholder{color:#6e7c77}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #293737;font-size:11px;color:#c7d0c6}.toggle-row input{accent-color:var(--lime);width:15px;height:15px}.empty-panel{padding:18px 13px;border:1px dashed #3c4c49;border-radius:5px;color:#91a09c;font-size:11px;line-height:1.5;text-align:center}.node-summary{font:11px var(--mono);color:var(--lime);margin-bottom:13px}.panel-actions{display:flex;gap:7px;margin-top:12px}.panel-actions button{flex:1}.danger{color:#ff9a87;border-color:#70473d}
     footer{background:#111c1d;border-top:1px solid #293737;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;gap:12px;z-index:5}.mode-switch{display:inline-flex;background:#1a2929;border:1px solid #344344;border-radius:6px;padding:3px;gap:3px;width:max-content}.mode-switch button{border:0;background:transparent;color:#9eaca3;border-radius:4px;padding:7px 13px;font-size:11px}.mode-switch button.active{background:#d8f36a;color:#18211c;font-weight:700}.game-controls{display:flex;align-items:center;gap:9px}.roll-btn{background:var(--lime);color:#17211b;border:0;border-radius:6px;padding:10px 15px;font-weight:700;font-size:12px}.roll-btn:disabled{opacity:.5;cursor:default}.dice{display:flex;gap:5px}.die{width:37px;height:37px;border:1px solid #445552;background:#1b2b2a;border-radius:7px;display:grid;place-items:center;font:700 16px var(--display);cursor:pointer}.die.selected{border-color:var(--lime);background:var(--lime);color:#17211b;box-shadow:0 0 0 3px #d8f36a55;transform:scale(1.12)}.die{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}.node.forward,.node.backward{animation:reachablePulse 1s ease-in-out infinite alternate}@keyframes reachablePulse{from{box-shadow:0 0 0 4px #d8f36a33}to{box-shadow:0 0 0 10px #d8f36a66}}.die.used{opacity:.35;text-decoration:line-through}.turn-note{font:10px var(--mono);color:#91a09c;white-space:nowrap}.hud{justify-self:end;display:flex;align-items:center;gap:12px}.health{display:flex;align-items:center;gap:7px;font:10px var(--mono);white-space:nowrap}.health-track{width:80px;height:7px;border-radius:9px;background:#344344;overflow:hidden}.health-fill{height:100%;width:100%;background:#b4db73;transition:width .25s,background .25s}.inventory{display:flex;gap:7px}.inventory span{border:1px solid #344344;border-radius:4px;padding:6px 7px;font:10px var(--mono);color:#cad2c8;white-space:nowrap}
     dialog{border:1px solid #465752;border-radius:8px;padding:0;background:#172324;color:#e8ece2;max-width:min(520px,calc(100vw - 28px));width:100%;box-shadow:0 22px 90px #0009}dialog::backdrop{background:#071010bd;backdrop-filter:blur(3px)}.modal-head{padding:18px 20px 14px;border-bottom:1px solid #344344;display:flex;align-items:start;gap:14px}.modal-head h2{font:600 17px var(--display);margin:0}.modal-head p{font-size:11px;color:#91a09c;margin:5px 0 0}.modal-body{padding:16px 20px;max-height:min(65vh,520px);overflow:auto}.modal-foot{position:sticky;bottom:0;padding:12px 20px;border-top:1px solid #344344;background:#172324;display:flex;justify-content:flex-end;gap:8px}.close-x{margin-left:auto;background:transparent;border:0;color:#9eaca3;font-size:19px}.preview-image{width:100%;max-height:210px;object-fit:cover;border-radius:5px;margin:5px 0 12px}.preview-copy{font-size:13px;line-height:1.55;color:#d5ddd3;white-space:pre-wrap}.saved-list{display:grid;gap:8px}.saved-entry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #344344;border-radius:5px;padding:10px;gap:8px}.saved-entry strong{font:500 12px var(--mono)}.saved-entry small{display:block;color:#91a09c;font-size:10px;margin-top:4px}.entry-actions{display:flex;gap:5px}.backup-entry{padding:9px 0;border-bottom:1px solid #344344;display:flex;align-items:center;justify-content:space-between;font-size:11px}.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-10px);opacity:0;pointer-events:none;z-index:20;background:#e8eddf;color:#15201b;border-radius:5px;padding:10px 14px;font-size:12px;box-shadow:0 9px 24px #0005;transition:.2s}.toast.show{transform:translate(-50%,0);opacity:1}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status-message{color:#c6d6bc;font-size:11px;line-height:1.5;min-height:16px}
@@ -118,7 +118,7 @@
           <div class="map-tiles" id="mapTiles"></div>
           <div class="tile-hover" id="tileHover"></div>
           <svg class="edges" id="edges" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
-          <div id="nodes"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div>
+          <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><div class="pawn-marker" id="pawnMarker" aria-hidden="true">♟</div>
         </div>
         <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
         <div class="phase-tag" id="phaseTag">JOGO · aguardando os dados</div>
@@ -139,23 +139,23 @@
             </div>
             <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
             <button class="quiet-btn" id="mobileExportJogoBtn">Exportar jogo.json</button>
-            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
+            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Os nós -10 até 0 são a abertura: o jogo já começa correndo por eles até o nó 1. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
           </div>
           <h1 class="panel-heading">Percurso</h1>
           <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
-          <p class="test-board-note">▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
+          <p class="test-board-note">Os nós <strong>-10 até 0</strong> são a abertura: o jogador já começa correndo por eles, com a horda atrás, e para no nó 1 para o primeiro movimento. Você pode arrastar esses nós como os outros. ▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
           <p class="publish-state" id="publishState"></p>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Desafio</div>
           <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
           <button class="quiet-btn" id="copyModelBtn" style="width:100%;margin-top:7px">Copiar modelo JSON</button>
           <div class="section-title">Partida</div>
-          <div class="field"><label for="hordeEntryTurns">Horda entra após (turnos)</label><input id="hordeEntryTurns" type="number" min="0" max="20" step="1" value="2"></div><div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><p class="panel-sub">Turnos alternados: o jogador planeja com o jogo pausado; depois a horda avança esses passos pela rota mais curta, sem jogar dados. Mini-hordas andam metade dos passos (arredondando para cima).</p>
+          <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><p class="panel-sub">A horda já nasce visível atrás do jogador e nunca joga dados: ela é a morte, constante. A cada turno o jogo pausa para o jogador rolar e escolher; ao decidir, os dois correm ao mesmo tempo e ela avança esses passos pela rota mais curta (metade em cada dado). Mini-hordas andam metade dos passos (arredondando para cima).</p>
           <div class="status-message" id="sideMessage"></div>
         </div>
         <div id="gamePanel">
           <h1 class="panel-heading">Estado da partida</h1>
-          <p class="panel-sub">Turnos alternados: planeje com o jogo pausado; no turno dela, a horda avança pela rota mais curta.</p>
+          <p class="panel-sub">O jogo pausa para você rolar e escolher; ao decidir, você e a horda correm ao mesmo tempo.</p>
           <div class="section-title">Objetivo</div>
           <div class="empty-panel" id="gameObjective">Avance pelo percurso e alcance os checkpoints ⚑.</div>
           <div class="section-title">Especiais</div>
@@ -171,7 +171,7 @@
     <footer>
       <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode" title="Testar o tabuleiro atual">▶ Testar</button></div>
       <div class="game-controls"><button class="roll-btn" id="rollBtn">Rolar dados</button><div class="dice"><button type="button" class="die" id="die1" title="Selecionar dado 1" aria-label="Selecionar dado 1" aria-pressed="false">·</button><button type="button" class="die" id="die2" title="Selecionar dado 2" aria-label="Selecionar dado 2" aria-pressed="false">·</button></div><button class="quiet-btn" id="passDieBtn" title="Passar o dado selecionado" disabled>Passar dado</button><span class="turn-note" id="turnNote">Crie uma trilha para jogar</span></div>
-      <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda em 2 turnos</span></div></div>
+      <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
     </footer>
   </div>
   <dialog id="modal">
@@ -236,7 +236,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:1,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:2,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
+      const state={nodes:[],nextId:1,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -244,12 +244,52 @@
         const entry=obj.hordeEntryTurns!==undefined?clampHordeEntryTurns(obj.hordeEntryTurns):(obj.hordeDelay!==undefined?clampHordeEntryTurns(Math.round((Number(obj.hordeDelay)||0)/15)):2);
         return{hordeEntryTurns:entry,hordeStepsPerTurn:clampHordeSteps(obj.hordeStepsPerTurn)};
       }
-      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:state.nextId,background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeEntryTurns:state.hordeEntryTurns,hordeStepsPerTurn:state.hordeStepsPerTurn,boardTitle:state.boardTitle,demoVersion:state.demoVersion})}
+
+      const OPENING_FIRST=-10,OPENING_LAST=0,RUN_SPEED=380;
+      function isOpeningNode(node){return !!node&&(node.opening===true||(Number(node.id)>=OPENING_FIRST&&Number(node.id)<=OPENING_LAST))}
+      function openingNodes(){const wave=[0,-34,-48,-34,0,34,48,34,0,-20,0];const nodes=[];for(let id=OPENING_FIRST;id<=OPENING_LAST;id++){nodes.push({id,label:String(id),x:110+(id-OPENING_FIRST)*105,y:600+wave[id-OPENING_FIRST],edges:id<OPENING_LAST?[id+1]:[],opening:true,challenge:{type:'none',title:'',text:'',image:'',rewards:{}}})}return nodes}
+      function ensureOpeningNodes(board){
+        if(!board||!Array.isArray(board.nodes)||!board.nodes.length||board.openingVersion)return false;
+        const byId=new Map(board.nodes.map(n=>[Number(n.id),n]));
+        const anchor=byId.get(1)||board.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id)[0]||board.nodes.slice().sort((a,b)=>a.id-b.id)[0];
+        if(!anchor)return false;
+        // Direção de volta: do nó seguinte para a âncora, para a abertura
+        // nascer atrás do início da pista que ele já desenhou.
+        const next=(anchor.edges||[]).map(id=>byId.get(Number(id))).find(Boolean)||board.nodes.filter(n=>Number(n.id)>Number(anchor.id)).sort((a,b)=>a.id-b.id)[0];
+        let dirX=-1,dirY=.25;
+        if(next){dirX=anchor.x-next.x;dirY=anchor.y-next.y;const len=Math.hypot(dirX,dirY)||1;dirX/=len;dirY/=len}
+        let point={x:anchor.x,y:anchor.y};
+        const placed=new Map();
+        for(let id=OPENING_LAST;id>=OPENING_FIRST;id--){
+          if(byId.has(id)){point={x:byId.get(id).x,y:byId.get(id).y};continue}
+          let candidate=null;
+          for(let attempt=0;attempt<8&&!candidate;attempt++){
+            const x=point.x+dirX*95,y=point.y+dirY*95;
+            if(x>=70&&x<=1530&&y>=70&&y<=930)candidate={x:Math.round(x),y:Math.round(y)};
+            else{if(x<70||x>1530)dirX=-dirX;if(y<70||y>930)dirY=-dirY;const len=Math.hypot(dirX,dirY)||1;dirX/=len;dirY/=len}
+          }
+          if(!candidate)candidate={x:Math.max(70,Math.min(1530,Math.round(point.x+dirX*95))),y:Math.max(70,Math.min(930,Math.round(point.y+dirY*95)))};
+          placed.set(id,candidate);point=candidate;
+          // Curva leve para a abertura não retraçar a pista ao rebater na borda.
+          const angle=.16,cos=Math.cos(angle),sin=Math.sin(angle);const rx=dirX*cos-dirY*sin,ry=dirX*sin+dirY*cos;dirX=rx;dirY=ry;
+        }
+        for(let id=OPENING_FIRST;id<=OPENING_LAST;id++){
+          let node=byId.get(id);
+          if(!node){const pos=placed.get(id);node={id,label:String(id),x:pos.x,y:pos.y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};board.nodes.push(node);byId.set(id,node)}
+          node.opening=true;if(node.label==null||node.label==='')node.label=String(id);
+          const target=id<OPENING_LAST?id+1:Number(anchor.id);
+          if(target!==id){node.edges=[...new Set([...(node.edges||[]).map(Number),target])]}
+        }
+        board.nodes.sort((a,b)=>a.id-b.id);
+        board.openingVersion=1;
+        return true;
+      }
+      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:state.nextId,background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeStepsPerTurn:state.hordeStepsPerTurn,boardTitle:state.boardTitle,demoVersion:state.demoVersion,openingVersion:state.openingVersion||1})}
       function setSaveStatus(status,label){state.saveStatus=status;$('saveState').className=`save-state ${status}`;$('saveLabel').textContent=label}
       function reportSaveError(error){console.error('Falha ao salvar o tabuleiro:',error);setSaveStatus('error','falha ao salvar');toast(error?.name==='QuotaExceededError'?'Falha ao salvar. Verifique o espaço disponível no navegador.':'Falha ao acessar o armazenamento do navegador. Seus dados não foram confirmados como salvos.')}
       function pushHistorySnapshot(value){if(state.history[state.history.length-1]!==value)state.history.push(value);if(state.history.length>60)state.history.shift();state.future=[];updateHistoryButtons()}
       function pushHistory(){pushHistorySnapshot(snapshot())}
-      function restore(data,save=true){const obj=typeof data==='string'?JSON.parse(data):data;state.nodes=obj.nodes||[];state.nextId=Math.max(Number(obj.nextId)||1,state.nodes.reduce((n,x)=>Math.max(n,(Number(x.id)||0)+1),1));state.background=obj.background||'';state.tiles=obj.tiles||[];state.tileCells=obj.tileCells||[];state.tileSize=[64,128,256,512].includes(Number(obj.tileSize))?Number(obj.tileSize):256;Object.assign(state,migrateHordeSettings(obj));state.boardTitle=obj.boardTitle||'Novo tabuleiro';state.demoVersion=obj.demoVersion||null;state.demoSnapshot=null;const lastNode=state.nodes[state.nodes.length-1];state.origin=lastNode?lastNode.id:null;state.selected=state.origin;state.connectArmed=false;if(state.selectedTile!=null&&state.selectedTile!=='eraser'&&!state.tiles.some(t=>t.id===state.selectedTile))state.selectedTile=null;if(save&&state.isEditor){render();scheduleSave()}else render()}
+      function restore(data,save=true){const obj=typeof data==='string'?JSON.parse(data):data;ensureOpeningNodes(obj);state.nodes=obj.nodes||[];state.openingVersion=obj.openingVersion||1;state.nextId=Math.max(1,Number(obj.nextId)||1,state.nodes.reduce((n,x)=>Math.max(n,(Number(x.id)||0)+1),1));state.background=obj.background||'';state.tiles=obj.tiles||[];state.tileCells=obj.tileCells||[];state.tileSize=[64,128,256,512].includes(Number(obj.tileSize))?Number(obj.tileSize):256;Object.assign(state,migrateHordeSettings(obj));state.boardTitle=obj.boardTitle||'Novo tabuleiro';state.demoVersion=obj.demoVersion||null;state.demoSnapshot=null;const lastNode=state.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id).pop()||state.nodes[state.nodes.length-1];state.origin=lastNode?lastNode.id:null;state.selected=state.origin;state.connectArmed=false;if(state.selectedTile!=null&&state.selectedTile!=='eraser'&&!state.tiles.some(t=>t.id===state.selectedTile))state.selectedTile=null;if(save&&state.isEditor){render();scheduleSave()}else render()}
       function updateHistoryButtons(){$('undoBtn').disabled=!state.history.length;$('redoBtn').disabled=!state.future.length;$('deleteBtn').disabled=state.selected==null}
       function undo(){if(!state.history.length)return;state.future.push(snapshot());restore(state.history.pop());updateHistoryButtons()}
       function redo(){if(!state.future.length)return;state.history.push(snapshot());restore(state.future.pop());updateHistoryButtons()}
@@ -290,14 +330,28 @@
       function saveSavedBoards(boards){return storageSet(SAVED_KEY,JSON.stringify(boards))}
       function toast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
       function findNode(id){return state.nodes.find(n=>n.id===Number(id))}
+
+      function nodePos(id){const node=findNode(id);return node?{x:node.x,y:node.y}:null}
+      function updateMarkers(){
+        const inGame=state.mode==='game';
+        const pawnPoint=inGame?(state.pawnPos||nodePos(state.pawn)):null;
+        const hordePoint=inGame?(state.hordePos||nodePos(state.horde)):null;
+        const pawnMarker=$('pawnMarker'),hordeMarker=$('hordeMarker');
+        pawnMarker.classList.toggle('show',!!pawnPoint);
+        if(pawnPoint){pawnMarker.style.left=pawnPoint.x+'px';pawnMarker.style.top=pawnPoint.y+'px'}
+        hordeMarker.classList.toggle('show',!!hordePoint);
+        if(hordePoint){hordeMarker.style.left=hordePoint.x+'px';hordeMarker.style.top=hordePoint.y+'px'}
+        const minis=$('miniMarkers');minis.replaceChildren();
+        if(inGame)state.miniHordes.forEach((id,i)=>{const point=state.miniHordePos[i]===false?null:(state.miniHordePos[i]||nodePos(id));if(!point)return;const el=document.createElement('div');el.className='mini-marker';el.textContent='☠';el.style.left=point.x+'px';el.style.top=point.y+'px';minis.append(el)});
+      }
       function render(){
-        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');renderTiles();if(document.activeElement!==$('hordeEntryTurns'))$('hordeEntryTurns').value=state.hordeEntryTurns;if(document.activeElement!==$('hordeStepsPerTurn'))$('hordeStepsPerTurn').value=state.hordeStepsPerTurn;const hordeNode=state.mode==='game'?findNode(state.horde):null,marker=$('hordeMarker');marker.classList.toggle('show',!!hordeNode);if(hordeNode){marker.style.left=hordeNode.x+'px';marker.style.top=hordeNode.y+'px'}
+        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');renderTiles();if(document.activeElement!==$('hordeStepsPerTurn'))$('hordeStepsPerTurn').value=state.hordeStepsPerTurn;updateMarkers();
         const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Clique no tabuleiro para criar o primeiro nó':'Volte mais tarde.';
-        state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
-        state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(1000+Math.round(node.y));el.title=`Nó ${node.label||node.id}`;if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind)el.classList.add(kind);else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&state.pawn===node.id)el.classList.add('pawn');if(state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
-        const hordeDist=state.mode==='game'?hordeDistance():null,hordeStatus=state.horde!=null?(hordeDist===0?'a horda alcançou você':hordeDist==null?'horda sem rota até você':`horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):(state.hordeTurnsLeft<=0?'a horda está entrando':`a horda entra em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}`);
-        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · clique para criar o primeiro nó'):(state.turnPhase==='horde'?'TURNO DA HORDA · ela está avançando':state.dice?'SEU TURNO · PAUSADO — escolha o movimento':'SEU TURNO · PAUSADO — role os dados');
-        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o próximo nó nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o primeiro nó'):(state.turnPhase==='horde'?`A horda avança pela rota mais curta · ${hordeStatus}`:`Jogo pausado para planejar · ${hordeStatus}`);
+        state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
+        state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(1000+Math.round(node.y));el.title=`Nó ${node.label||node.id}`;if(isOpeningNode(node))el.classList.add('opening');if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind)el.classList.add(kind);else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&!state.hordeAnimating&&state.pawn===node.id)el.classList.add('pawn');if(!state.hordeAnimating&&state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
+        const hordeDist=state.mode==='game'?hordeDistance():null,hordeStatus=state.horde!=null?(hordeDist===0?'a horda alcançou você':hordeDist==null?'horda sem rota até você':`horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'a horda está atrás de você';
+        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · clique para criar o primeiro nó'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.dice?'SEU TURNO · PAUSADO — escolha o movimento':'SEU TURNO · PAUSADO — faça seu movimento');
+        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o próximo nó nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o primeiro nó'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`Jogo pausado para planejar · ${hordeStatus}`);
         $('mobileDrawerTitle').textContent=state.mode==='editor'?'Ferramentas do editor':'Estado da partida';
         $('editorPanel').hidden=state.mode!=='editor';$('gamePanel').hidden=state.mode!=='game';$('editorMode').classList.toggle('active',state.mode==='editor');$('gameMode').classList.toggle('active',state.mode==='game');
         const playerTurn=state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating;
@@ -305,13 +359,13 @@
         $('die1').disabled=$('die2').disabled=!playerTurn||!state.dice;
         $('die1').textContent=state.dice?state.dice[0]:'·';$('die2').textContent=state.dice?state.dice[1]:'·';$('die1').classList.toggle('selected',state.chosenDie===0&&!!state.dice&&!state.used.includes(0));$('die2').classList.toggle('selected',state.chosenDie===1&&!!state.dice&&!state.used.includes(1));$('die1').classList.toggle('used',state.used.includes(0));$('die2').classList.toggle('used',state.used.includes(1));$('die1').setAttribute('aria-pressed',String(state.chosenDie===0&&!!state.dice&&!state.used.includes(0)));$('die2').setAttribute('aria-pressed',String(state.chosenDie===1&&!!state.dice&&!state.used.includes(1)));
         ['shieldSpecial','swordSpecial','shoeSpecial'].forEach(id=>$(id).disabled=!playerTurn);
-        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='horde'?'Turno da horda':state.wait>0?`Espera: ${state.wait} turno${state.wait===1?'':'s'} · role para passar`:state.dice?(state.moveTarget&&state.moveTarget.reachable.size===0?`Dado ${state.dice[state.chosenDie]} sem casas · passe ou troque de dado`:`Dado ${state.dice[state.chosenDie]} selecionado · toque numa casa destacada`):'Seu turno · pausado';
-        $('healthValue').textContent=state.health;$('healthFill').style.width=Math.max(0,state.health)+'%';$('healthFill').style.background=state.health<35?'#ff875d':'#b4db73';$('keysHud').textContent=`Chaves ${state.keys}`;$('shieldHud').textContent=`Fé ${state.faith}`;$('swordHud').textContent=`Espada ${state.sword}`;$('shoesHud').textContent=`Calçado ${state.shoes}`;$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):state.hordeTurnsLeft<=0?'Horda entrando':`Horda em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}`;$('faithValue').textContent=state.faith;$('swordValue').textContent=state.sword;$('shoeValue').textContent=state.shoes;$('inventoryDetail').textContent=`Chaves: ${state.keys} · Fé/escudo: ${state.faith} · Espada: ${state.sword} · Calçado: ${state.shoes}`;$('gameObjective').textContent=state.pawn?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
+        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.wait>0?`Espera: ${state.wait} turno${state.wait===1?'':'s'} · role para passar`:state.dice?(state.moveTarget&&state.moveTarget.reachable.size===0?`Dado ${state.dice[state.chosenDie]} sem casas · passe ou troque de dado`:`Dado ${state.dice[state.chosenDie]} selecionado · toque numa casa destacada`):'Faça seu movimento · pausado';
+        $('healthValue').textContent=state.health;$('healthFill').style.width=Math.max(0,state.health)+'%';$('healthFill').style.background=state.health<35?'#ff875d':'#b4db73';$('keysHud').textContent=`Chaves ${state.keys}`;$('shieldHud').textContent=`Fé ${state.faith}`;$('swordHud').textContent=`Espada ${state.sword}`;$('shoesHud').textContent=`Calçado ${state.shoes}`;$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('faithValue').textContent=state.faith;$('swordValue').textContent=state.sword;$('shoeValue').textContent=state.shoes;$('inventoryDetail').textContent=`Chaves: ${state.keys} · Fé/escudo: ${state.faith} · Espada: ${state.sword} · Calçado: ${state.shoes}`;$('gameObjective').textContent=state.pawn?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
         updateHistoryButtons();renderNodeEditor();
       }
       function renderNodeEditor(){const node=findNode(state.selected);const root=$('nodeEditor');if(!node){root.innerHTML='<div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div>';return}
         const challenge=node.challenge||{type:'none',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{}};
-        root.innerHTML=`<div class="node-summary">NÓ ${node.label||node.id} · ${node.edges?.length||0} SAÍDAS</div><div class="row"><div class="field"><label>Número</label><input id="nodeLabel" value="${escapeHtml(node.label||node.id)}"></div><div class="field"><label>Tipo de desafio</label><select id="challengeType"><option value="none">Nenhum</option><option value="event">Evento</option><option value="wait">Espera</option><option value="block">Bloqueio</option><option value="ambush">Emboscada</option><option value="supplies">Suprimentos</option></select></div></div><div class="field"><label>Título</label><input id="challengeTitle" maxlength="80" placeholder="Ex.: O portão enferrujado" value="${escapeHtml(challenge.title||'')}"></div><div class="field"><label>Texto (até 6 linhas)</label><textarea id="challengeText" rows="4" placeholder="Descreva o que acontece...">${escapeHtml(challenge.text||'')}</textarea></div><div class="field"><label>Imagem do desafio</label><input id="challengeImage" type="file" accept="image/*"></div><div class="row"><div class="field"><label>Chave exigida</label><input id="keyRequired" type="number" min="0" value="${Number(challenge.keyRequired)||0}"></div><div class="field"><label>Atalho: calçado nível</label><input id="shortcutLevel" type="number" min="0" value="${Number(challenge.shortcutLevel)||0}"></div></div><div class="section-title">Recompensas e estados</div><div class="row"><div class="field"><label>Chaves</label><input id="rewardKeys" type="number" min="0" value="${Number(challenge.rewards?.keys)||0}"></div><div class="field"><label>Turnos de espera</label><input id="rewardWait" type="number" min="0" value="${Number(challenge.rewards?.wait)||0}"></div></div><div class="row"><div class="field"><label>Fé / escudo</label><input id="rewardFaith" type="number" min="0" value="${Number(challenge.rewards?.faith)||0}"></div><div class="field"><label>Espada</label><input id="rewardSword" type="number" min="0" value="${Number(challenge.rewards?.sword)||0}"></div></div><div class="row"><div class="field"><label>Calçado</label><input id="rewardShoes" type="number" min="0" value="${Number(challenge.rewards?.shoes)||0}"></div><div class="field"><label>Dano de vida</label><input id="rewardDamage" type="number" min="0" value="${Number(challenge.rewards?.damage)||0}"></div></div><label class="toggle-row">Checkpoint ⚑<input id="nodeCheckpoint" type="checkbox" ${node.checkpoint?'checked':''}></label><label class="toggle-row">Casa de horda<input id="nodeHorde" type="checkbox" ${node.horde?'checked':''}></label><label class="toggle-row">Casa bloqueada<input id="nodeBlocked" type="checkbox" ${node.blocked?'checked':''}></label><label class="toggle-row">Atalho oculto<input id="nodeShortcut" type="checkbox" ${node.hiddenShortcut?'checked':''}></label><div class="panel-actions"><button class="quiet-btn danger" id="removeEdgeBtn">Remover conexões</button><button class="quiet-btn danger" id="removeNodeBtn">Excluir nó</button></div>`;
+        root.innerHTML=`<div class="node-summary">NÓ ${node.label||node.id}${isOpeningNode(node)?' · ABERTURA':''} · ${node.edges?.length||0} SAÍDAS</div><div class="row"><div class="field"><label>Número</label><input id="nodeLabel" value="${escapeHtml(node.label||node.id)}"></div><div class="field"><label>Tipo de desafio</label><select id="challengeType"><option value="none">Nenhum</option><option value="event">Evento</option><option value="wait">Espera</option><option value="block">Bloqueio</option><option value="ambush">Emboscada</option><option value="supplies">Suprimentos</option></select></div></div><div class="field"><label>Título</label><input id="challengeTitle" maxlength="80" placeholder="Ex.: O portão enferrujado" value="${escapeHtml(challenge.title||'')}"></div><div class="field"><label>Texto (até 6 linhas)</label><textarea id="challengeText" rows="4" placeholder="Descreva o que acontece...">${escapeHtml(challenge.text||'')}</textarea></div><div class="field"><label>Imagem do desafio</label><input id="challengeImage" type="file" accept="image/*"></div><div class="row"><div class="field"><label>Chave exigida</label><input id="keyRequired" type="number" min="0" value="${Number(challenge.keyRequired)||0}"></div><div class="field"><label>Atalho: calçado nível</label><input id="shortcutLevel" type="number" min="0" value="${Number(challenge.shortcutLevel)||0}"></div></div><div class="section-title">Recompensas e estados</div><div class="row"><div class="field"><label>Chaves</label><input id="rewardKeys" type="number" min="0" value="${Number(challenge.rewards?.keys)||0}"></div><div class="field"><label>Turnos de espera</label><input id="rewardWait" type="number" min="0" value="${Number(challenge.rewards?.wait)||0}"></div></div><div class="row"><div class="field"><label>Fé / escudo</label><input id="rewardFaith" type="number" min="0" value="${Number(challenge.rewards?.faith)||0}"></div><div class="field"><label>Espada</label><input id="rewardSword" type="number" min="0" value="${Number(challenge.rewards?.sword)||0}"></div></div><div class="row"><div class="field"><label>Calçado</label><input id="rewardShoes" type="number" min="0" value="${Number(challenge.rewards?.shoes)||0}"></div><div class="field"><label>Dano de vida</label><input id="rewardDamage" type="number" min="0" value="${Number(challenge.rewards?.damage)||0}"></div></div><label class="toggle-row">Checkpoint ⚑<input id="nodeCheckpoint" type="checkbox" ${node.checkpoint?'checked':''}></label><label class="toggle-row">Casa de horda<input id="nodeHorde" type="checkbox" ${node.horde?'checked':''}></label><label class="toggle-row">Casa bloqueada<input id="nodeBlocked" type="checkbox" ${node.blocked?'checked':''}></label><label class="toggle-row">Atalho oculto<input id="nodeShortcut" type="checkbox" ${node.hiddenShortcut?'checked':''}></label><div class="panel-actions"><button class="quiet-btn danger" id="removeEdgeBtn">Remover conexões</button><button class="quiet-btn danger" id="removeNodeBtn">Excluir nó</button></div>`;
         $('challengeType').value=challenge.type||'none';$('challengeText').addEventListener('input',e=>{if(e.target.value.split('\n').length>6)e.target.value=e.target.value.split('\n').slice(0,6).join('\n')});
         const save=()=>{pushHistory();node.label=$('nodeLabel').value.trim()||String(node.id);node.challenge={type:$('challengeType').value,title:$('challengeTitle').value,text:$('challengeText').value,image:challenge.image||'',keyRequired:Number($('keyRequired').value)||0,shortcutLevel:Number($('shortcutLevel').value)||0,rewards:{keys:Number($('rewardKeys').value)||0,wait:Number($('rewardWait').value)||0,faith:Number($('rewardFaith').value)||0,sword:Number($('rewardSword').value)||0,shoes:Number($('rewardShoes').value)||0,damage:Number($('rewardDamage').value)||0}};node.checkpoint=$('nodeCheckpoint').checked;node.horde=$('nodeHorde').checked;node.blocked=$('nodeBlocked').checked;node.hiddenShortcut=$('nodeShortcut').checked;render();scheduleSave()};
         root.querySelectorAll('input:not([type=file]),textarea,select').forEach(el=>el.addEventListener('change',save));$('nodeCheckpoint').addEventListener('change',save);$('nodeHorde').addEventListener('change',save);$('nodeBlocked').addEventListener('change',save);$('nodeShortcut').addEventListener('change',save);
@@ -396,7 +450,7 @@
         $('tileHover').style.top=(70+(cell.gx+cell.gy)*size/4-size/4)+'px';
       });
       function escapeHtml(text){return String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-      function addNode(x,y){pushHistory();while(findNode(state.nextId))state.nextId++;x=Math.max(20,Math.min(1580,x));y=Math.max(20,Math.min(980,y));const node={id:state.nextId++,label:String(state.nextId-1),x,y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};const fromId=state.origin!=null?state.origin:state.selected;const fromNode=fromId!=null?findNode(fromId):null;state.nodes.push(node);if(fromNode&&fromNode.id!==node.id)fromNode.edges=[...new Set([...(fromNode.edges||[]),node.id])];state.selected=node.id;state.origin=node.id;state.connectArmed=false;render();scheduleSave()}
+      function addNode(x,y){pushHistory();if(!findNode(1))state.nextId=1;while(findNode(state.nextId))state.nextId++;x=Math.max(20,Math.min(1580,x));y=Math.max(20,Math.min(980,y));const node={id:state.nextId++,label:String(state.nextId-1),x,y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};const fromId=state.origin!=null?state.origin:state.selected;const fromNode=fromId!=null?findNode(fromId):null;state.nodes.push(node);if(fromNode&&fromNode.id!==node.id)fromNode.edges=[...new Set([...(fromNode.edges||[]),node.id])];state.selected=node.id;state.origin=node.id;state.connectArmed=false;render();scheduleSave()}
       function connectNodes(source,target){state.selected=target;state.origin=target;state.connectArmed=false;if(source===target){render();return}const node=findNode(source);if(node&&!(node.edges||[]).includes(target)){pushHistory();node.edges=[...(node.edges||[]),target];scheduleSave();toast(`Conectado: ${source} → ${target}`)}render()}
       function deleteNode(id){pushHistory();state.nodes=state.nodes.filter(n=>n.id!==id);state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(x=>x!==id));const lastLeft=state.nodes[state.nodes.length-1];if(state.selected===id)state.selected=lastLeft?lastLeft.id:null;if(state.origin===id)state.origin=lastLeft?lastLeft.id:null;render();scheduleSave()}
 
@@ -441,7 +495,7 @@
       function zoomBy(factor){zoomAt(state.zoom*factor,null,null)}
       function mapPoint(clientX,clientY){const rect=area.getBoundingClientRect();return{x:(clientX-rect.left-state.pan.x)/state.zoom,y:(clientY-rect.top-state.pan.y)/state.zoom}}
       let pointer=null;const pointers=new Map();let pinchStart=null;
-      area.addEventListener('pointerdown',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null&&!pointer.painting)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
+      area.addEventListener('pointerdown',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();state.cameraFollow=false;if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null&&!pointer.painting)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
       area.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinchStart){const [a,b]=[...pointers.values()],dist=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2,ratio=Math.pow(dist/pinchStart.distance,.65);zoomAt(pinchStart.zoom*ratio,midX,midY);return}if(!pointer||pointer.id!==e.pointerId)return;if(pointer.painting){paintTile(mapPoint(e.clientX,e.clientY));pointer.lastX=e.clientX;pointer.lastY=e.clientY;return}const dx=e.clientX-pointer.startX,dy=e.clientY-pointer.startY;if(Math.hypot(dx,dy)>(pointer.pointerType==='mouse'?6:16)){pointer.moved=true;if(pointer.timer){clearTimeout(pointer.timer);pointer.timer=null}if(pointer.nodeId==null)pointer.pan=true;else if(!pointer.dragging)pointer.pan=true}if(pointer.dragging){const pt=mapPoint(e.clientX,e.clientY),node=findNode(pointer.nodeId);node.x=Math.max(20,Math.min(1580,pt.x));node.y=Math.max(20,Math.min(980,pt.y));render()}else if(pointer.pan){const speed=pointer.pointerType==='mouse'?1:.85;state.pan.x+=(e.clientX-pointer.lastX)*speed;state.pan.y+=(e.clientY-pointer.lastY)*speed;applyTransform()}pointer.lastX=e.clientX;pointer.lastY=e.clientY});
       area.addEventListener('pointerup',e=>{
         if(e.target.closest('.floating'))return;
@@ -484,7 +538,7 @@
         }else if(target!=null)handleGameNode(target);
       });
       area.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);if(pointer?.timer)clearTimeout(pointer.timer);pointer=null;pinchStart=null;area.classList.remove('grabbing','dragging-node')});
-      area.addEventListener('wheel',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();e.preventDefault();const rect=area.getBoundingClientRect(),unit=e.deltaMode===1?16:e.deltaMode===2?rect.height:1,delta=Math.max(-160,Math.min(160,e.deltaY*unit));zoomAt(state.zoom*Math.exp(-delta*.0007),e.clientX,e.clientY)},{passive:false});
+      area.addEventListener('wheel',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();state.cameraFollow=false;e.preventDefault();const rect=area.getBoundingClientRect(),unit=e.deltaMode===1?16:e.deltaMode===2?rect.height:1,delta=Math.max(-160,Math.min(160,e.deltaY*unit));zoomAt(state.zoom*Math.exp(-delta*.0007),e.clientX,e.clientY)},{passive:false});
       function fit(){const rect=area.getBoundingClientRect();if(!state.nodes.length&&!state.tileCells.length&&!state.background){state.zoom=clampZoomValue(Math.min(.75,rect.width/WORLD_WIDTH,rect.height/WORLD_HEIGHT)||.75);state.pan.x=(rect.width-WORLD_WIDTH*state.zoom)/2;state.pan.y=(rect.height-WORLD_HEIGHT*state.zoom)/2;render();return}const b=contentBounds(),minX=b.minX,maxX=b.maxX,minY=b.minY,maxY=b.maxY;state.zoom=Math.max(ZOOM_MIN,Math.min(1.35,Math.min(rect.width/(maxX-minX),rect.height/(maxY-minY))));state.pan.x=(rect.width-(maxX-minX)*state.zoom)/2-minX*state.zoom;state.pan.y=(rect.height-(maxY-minY)*state.zoom)/2-minY*state.zoom;render()}
       function cameraForPoints(points,rect,pad=90,maxZoom=1){
         const clean=(points||[]).filter(Boolean);if(!clean.length||!rect.width||!rect.height)return null;
@@ -511,80 +565,243 @@
         if(animate)animateCameraTo(target);else{cancelCameraAnimation();state.zoom=target.zoom;state.pan={...target.pan};applyTransform()}
       }
       function frameHordeAndPlayer(onlyIfNeeded=false){
-        const pawn=findNode(state.pawn),horde=findNode(state.horde);
+        const pawn=state.pawnPos||findNode(state.pawn),horde=state.hordePos||findNode(state.horde);
         if(pawn&&horde)framePoints([pawn,horde],{pad:100,maxZoom:.95,onlyIfNeeded});
         else if(pawn)framePoints([pawn],{pad:180,maxZoom:.95,onlyIfNeeded});
       }
       function framePlayerPlanning(){
         const pawn=findNode(state.pawn);if(!pawn)return;
-        const horde=findNode(state.horde),dist=hordeDistance();
+        const horde=state.hordePos||findNode(state.horde),dist=hordeDistance();
         if(horde&&(dist==null||dist<=8))frameHordeAndPlayer();
         else{const nearby=state.nodes.filter(n=>Math.hypot(n.x-pawn.x,n.y-pawn.y)<=430);framePoints([pawn,...nearby],{pad:90,maxZoom:.95,onlyIfNeeded:true})}
       }
       function neighbors(id,reverse=false){const node=findNode(id);if(!node)return[];return reverse?state.nodes.filter(n=>(n.edges||[]).includes(id)).map(n=>n.id):node.edges||[]}
       function bfs(start,reverse=false){const distance=new Map([[start,0]]),previous=new Map(),queue=[start];while(queue.length){const id=queue.shift();for(const next of neighbors(id,reverse)){if(distance.has(next))continue;distance.set(next,distance.get(id)+1);previous.set(next,id);queue.push(next)}}return{distance,previous}}
-      function startNode(){return state.nodes.slice().sort((a,b)=>a.id-b.id)[0]||null}
-      function cancelHordeTurn(){state.hordeTurnToken++;if(state.hordeTurnTimer!=null)clearTimeout(state.hordeTurnTimer);state.hordeTurnTimer=null;state.hordeAnimating=false}
-      function hordeSpawnNode(){
-        const marked=state.nodes.filter(n=>n.horde).sort((a,b)=>a.id-b.id)[0];
-        return marked||startNode();
+      function startNode(){return findNode(1)||state.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id)[0]||state.nodes.slice().sort((a,b)=>a.id-b.id)[0]||null}
+      function openingRoute(){
+        const start=startNode();if(!start)return[];
+        const route=[start.id];let cursor=start.id;
+        while(true){
+          const preds=state.nodes.filter(n=>isOpeningNode(n)&&(n.edges||[]).map(Number).includes(cursor)&&!route.includes(n.id)).sort((a,b)=>b.id-a.id);
+          if(!preds.length)break;
+          cursor=preds[0].id;route.unshift(cursor);
+        }
+        return route;
+      }
+      function nodeBehind(targetId,steps=3){
+        if(targetId==null)return null;
+        const {distance}=bfs(targetId,true);
+        let best=null,bestDist=-1;
+        for(const [id,dist]of distance){
+          if(id===targetId||dist>steps)continue;
+          if(dist>bestDist||(dist===bestDist&&id<best)){best=id;bestDist=dist}
+        }
+        return best;
+      }
+      function placeHordeBehind(pawnId){
+        let spawn=nodeBehind(pawnId,3);
+        if(spawn==null){const marked=state.nodes.filter(n=>n.horde&&n.id!==pawnId).sort((a,b)=>a.id-b.id)[0];spawn=marked?marked.id:null}
+        if(spawn==null){
+          const distances=undirectedDistances(pawnId);let bestDist=-1;
+          for(const [id,dist]of distances)if(id!==pawnId&&dist>bestDist){spawn=id;bestDist=dist}
+        }
+        state.horde=spawn;state.hordePos=nodePos(spawn);state.hordeTurnsLeft=0;
+        return spawn;
       }
       function spawnHorde(){
         if(state.mode!=='game'||state.health<=0||state.horde!=null)return false;
-        const spawn=hordeSpawnNode();if(!spawn)return false;
-        state.horde=spawn.id;state.hordeTurnsLeft=0;
-        $('gameLog').textContent='A horda entrou no tabuleiro e vem pela rota mais curta. Fuja!';
-        toast('☠ A horda entrou!');
-        return true;
+        return placeHordeBehind(state.pawn)!=null;
       }
-      function startGame(){
+      function cancelHordeTurn(){
+        state.hordeTurnToken++;
+        if(state.hordeTurnTimer!=null)clearTimeout(state.hordeTurnTimer);
+        state.hordeTurnTimer=null;
+        if(state.runAnimation!=null)cancelAnimationFrame(state.runAnimation);
+        state.runAnimation=null;
+        if(state.runResolve){const resolve=state.runResolve;state.runResolve=null;resolve({cancelled:true})}
+        state.hordeAnimating=false;
+      }
+      function pathPoints(path){return (path||[]).map(id=>nodePos(id)).filter(Boolean)}
+      function pathLength(points){let total=0;for(let i=1;i<points.length;i++)total+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);return total}
+      function pointAlong(points,distance){
+        if(!points.length)return null;
+        if(points.length===1||distance<=0)return{...points[0]};
+        let remaining=distance;
+        for(let i=1;i<points.length;i++){
+          const segment=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+          if(remaining<=segment){const t=segment?remaining/segment:0;return{x:points[i-1].x+(points[i].x-points[i-1].x)*t,y:points[i-1].y+(points[i].y-points[i-1].y)*t}}
+          remaining-=segment;
+        }
+        return{...points[points.length-1]};
+      }
+      function nearestNodeOnPath(path,points,distance){
+        if(!path.length)return null;
+        let travelled=0,best=path[0],bestDiff=Math.abs(distance);
+        for(let i=1;i<points.length;i++){
+          travelled+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+          const diff=Math.abs(travelled-distance);
+          if(diff<bestDiff){bestDiff=diff;best=path[i]}
+        }
+        return best;
+      }
+      function hordePathToward(from,to,steps){
+        if(from==null)return[];
+        const path=[from];let current=from;
+        for(let i=0;i<steps;i++){const next=hordeNextStep(current,to);if(next===current)break;path.push(next);current=next;if(current===to)break}
+        return path;
+      }
+      function splitSteps(total,part){const first=Math.ceil(total/2);return part===0?first:total-first}
+      function animateRun({playerPath,hordeSteps=0,miniSteps=0,phase='running',collide=true,hordePathOverride=null}){
+        return new Promise(resolve=>{
+          const token=++state.hordeTurnToken;
+          state.runResolve=resolve;
+          state.hordeAnimating=true;state.turnPhase=phase;state.cameraFollow=true;
+          const destination=playerPath[playerPath.length-1];
+          const playerPoints=pathPoints(playerPath);
+          const hordePath=hordePathOverride||(state.horde!=null?hordePathToward(state.horde,destination,hordeSteps):[]);
+          const hordePoints=pathPoints(hordePath);
+          const miniPaths=state.miniHordes.map(id=>hordePathToward(id,destination,miniSteps));
+          const miniPoints=miniPaths.map(pathPoints);
+          const playerLen=pathLength(playerPoints),hordeLen=pathLength(hordePoints);
+          const miniLens=miniPoints.map(pathLength);
+          const maxLen=Math.max(playerLen,hordeLen,...miniLens,0);
+          const duration=maxLen?Math.max(500,maxLen/RUN_SPEED*1000):0;
+          let hordeFrozenAt=null;const miniGone=new Set();let died=false;
+          // Já estar na mesma casa no início não bate de novo ao fugir:
+          // só conta se ela alcançar de novo ou terminar na sua casa.
+          let hordeWasOutside=!(state.hordePos&&state.pawnPos)||Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y)>=44;
+          const miniWasOutside=state.miniHordes.map((id,i)=>{const pos=state.miniHordePos[i]||nodePos(id);return !pos||!state.pawnPos||Math.hypot(pos.x-state.pawnPos.x,pos.y-state.pawnPos.y)>=40});
+          const finish=(result)=>{
+            if(state.runResolve===resolve)state.runResolve=null;
+            state.runAnimation=null;state.hordeAnimating=false;
+            resolve(result);
+          };
+          const settle=()=>{
+            state.pawn=destination;state.pawnPos=nodePos(destination);
+            if(hordePath.length){
+              state.horde=hordeFrozenAt!=null?nearestNodeOnPath(hordePath,hordePoints,hordeFrozenAt):hordePath[hordePath.length-1];
+              state.hordePos=nodePos(state.horde);
+            }
+            const keptMinis=[],keptPos=[];
+            state.miniHordes.forEach((id,i)=>{
+              if(miniGone.has(i))return;
+              const finalId=miniPaths[i].length?miniPaths[i][miniPaths[i].length-1]:id;
+              keptMinis.push(finalId);keptPos.push(nodePos(finalId));
+            });
+            state.miniHordes=keptMinis;state.miniHordePos=keptPos;
+          };
+          render();
+          if(!duration){settle();finish({cancelled:false,died:false});return}
+          const started=performance.now();
+          const frame=now=>{
+            if(token!==state.hordeTurnToken||state.mode!=='game'){finish({cancelled:true});return}
+            const t=Math.min(1,(now-started)/duration);
+            state.pawnPos=pointAlong(playerPoints,playerLen*t);
+            if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*t);
+            miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*t)});
+            if(collide&&state.pawnPos){
+              const hordeGap=state.hordePos?Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y):Infinity;
+              if(hordeGap>=44)hordeWasOutside=true;
+              if(state.hordePos&&hordeFrozenAt==null&&!state.hordeHitThisTurn&&hordeGap<44&&(hordeWasOutside||t>=1)){
+                state.hordeHitThisTurn=true;hordeFrozenAt=hordeLen*t;
+                if(damagePlayer(25))died=true;
+                render();
+              }
+              if(!died)miniPoints.forEach((points,i)=>{
+                if(miniGone.has(i)||!state.miniHordePos[i])return;
+                const miniGap=Math.hypot(state.miniHordePos[i].x-state.pawnPos.x,state.miniHordePos[i].y-state.pawnPos.y);
+                if(miniGap>=40)miniWasOutside[i]=true;
+                if(miniGap<40&&(miniWasOutside[i]||t>=1)){
+                  miniGone.add(i);state.miniHordePos[i]=false;
+                  if(damagePlayer(10))died=true;
+                  render();
+                }
+              });
+            }
+            updateMarkers();
+            if(state.cameraFollow){
+              const points=[state.pawnPos,state.hordePos,...state.miniHordePos.filter(Boolean)].filter(Boolean);
+              const target=cameraForPoints(points,area.getBoundingClientRect(),100,.95);
+              if(target){state.zoom+=(target.zoom-state.zoom)*.12;state.pan.x+=(target.pan.x-state.pan.x)*.12;state.pan.y+=(target.pan.y-state.pan.y)*.12;applyTransform()}
+            }
+            if(died){settle();finish({cancelled:false,died:true});return}
+            if(t<1){state.runAnimation=requestAnimationFrame(frame);return}
+            settle();finish({cancelled:false,died:false});
+          };
+          state.runAnimation=requestAnimationFrame(frame);
+        });
+      }
+      async function startGame(){
         if(!state.nodes.length){toast(state.isEditor?'Crie pelo menos um nó primeiro':'Jogo em construção');return}
         if(state.isEditor&&state.mode==='editor')state.testBoardSnapshot=snapshot();
         cancelHordeTurn();cancelCameraAnimation();
-        state.mode='game';state.origin=null;state.pawn=startNode().id;state.health=100;state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.wait=0;
-        state.horde=null;state.miniHordes=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
-        state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=state.hordeEntryTurns;
-        if(state.hordeTurnsLeft<=0)spawnHorde();
+        const start=startNode(),route=openingRoute();
+        state.mode='game';state.origin=null;state.pawn=start.id;state.health=100;state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.wait=0;
+        state.miniHordes=[];state.miniHordePos=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
+        state.turnNumber=1;state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
         state.checkpoint=checkpointSnapshot();
-        $('gameLog').textContent=state.horde!=null?'Seu turno, com o jogo pausado. A horda já está no tabuleiro: role os dados e fuja.':`Seu turno, com o jogo pausado. A horda entra em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}; alcance os checkpoints ⚑.`;
-        render();if(state.horde!=null)frameHordeAndPlayer();else fit();scheduleGameProgressSave();
+        const hordeEndIndex=Math.max(0,route.length-1-3);
+        const travel=Math.min(8,hordeEndIndex);
+        const playerStartIndex=route.length-1-travel,hordeStartIndex=hordeEndIndex-travel;
+        state.pawn=route[playerStartIndex];state.pawnPos=nodePos(state.pawn);
+        state.horde=route[hordeStartIndex];state.hordePos=nodePos(state.horde);
+        if(route.length<2||state.horde===state.pawn){state.pawn=start.id;state.pawnPos=nodePos(start.id);placeHordeBehind(start.id)}
+        $('gameLog').textContent='Abertura: você já está correndo, e a horda vem atrás. Fuja para o nó 1!';
+        render();frameHordeAndPlayer();scheduleGameProgressSave();
+        if(travel>0){
+          const result=await animateRun({playerPath:route.slice(playerStartIndex),hordePathOverride:route.slice(hordeStartIndex,hordeEndIndex+1),phase:'intro',collide:false});
+          if(result.cancelled||state.mode!=='game')return;
+        }
+        state.pawn=start.id;state.pawnPos=nodePos(start.id);
+        if(route.length>=2){state.horde=route[hordeEndIndex];state.hordePos=nodePos(state.horde)}
+        state.turnPhase='player';state.hordeAnimating=false;
+        $('gameLog').textContent='Faça seu movimento — comece o jogo. Role os dados e fuja: a horda está 3 casas atrás.';
+        toast('Faça seu movimento — comece o jogo');
+        render();framePlayerPlanning();scheduleGameProgressSave();
       }
       function checkpointSnapshot(){return{nodeId:state.pawn,health:state.health,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,openedBlocks:[...state.openedBlocks]}}
       function saveCheckpoint(node){state.checkpoint=checkpointSnapshot();$('gameLog').textContent=`Checkpoint alcançado no nó ${node.label||node.id} ⚑ Progresso salvo.`;toast('⚑ Checkpoint salvo')}
       function respawnAtCheckpoint(manual=false){
         const cp=state.checkpoint&&findNode(state.checkpoint.nodeId)?state.checkpoint:{nodeId:startNode()?.id,health:100,keys:0,faith:0,sword:0,shoes:0,openedBlocks:[]};
         if(cp.nodeId==null)return;
-        cancelHordeTurn();
-        state.pawn=cp.nodeId;state.health=Math.max(50,Number(cp.health)||50);state.keys=cp.keys||0;state.faith=cp.faith||0;state.sword=cp.sword||0;state.shoes=cp.shoes||0;state.wait=0;
+        cancelHordeTurn();cancelCameraAnimation();
+        state.pawn=cp.nodeId;state.pawnPos=nodePos(cp.nodeId);state.health=Math.max(50,Number(cp.health)||50);state.keys=cp.keys||0;state.faith=cp.faith||0;state.sword=cp.sword||0;state.shoes=cp.shoes||0;state.wait=0;
         state.openedBlocks=Array.isArray(cp.openedBlocks)?[...cp.openedBlocks]:[];
         state.nodes.forEach(node=>{if(state.openedBlocks.includes(node.id))node.blocked=false});
-        state.horde=null;state.miniHordes=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
-        state.turnPhase='player';state.hordeTurnsLeft=state.hordeEntryTurns;
-        if(state.hordeTurnsLeft<=0)spawnHorde();
+        state.miniHordes=[];state.miniHordePos=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
+        state.turnPhase='player';state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
+        placeHordeBehind(cp.nodeId);
         state.checkpoint={...cp,health:state.health,openedBlocks:[...state.openedBlocks]};
         const label=findNode(cp.nodeId)?.label||cp.nodeId;
-        $('gameLog').textContent=manual?`Você voltou ao checkpoint do nó ${label} ⚑ Seu turno, pausado.`:`Sua vida chegou a zero. Você renasceu no checkpoint do nó ${label} ⚑ Seu turno, pausado.`;
+        $('gameLog').textContent=manual?`Você voltou ao checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`:`Sua vida chegou a zero. Você renasceu no checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`;
         toast(manual?'⚑ Checkpoint restaurado':'⚑ Você renasceu no checkpoint');
         render();framePlayerPlanning();scheduleGameProgressSave();
       }
       function handleDeath(){if(state.mode!=='game'||state.health>0)return false;respawnAtCheckpoint(false);return true}
       function stopGame(){
-        cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];
+        cancelHordeTurn();cancelCameraAnimation();state.mode='editor';state.turnPhase='player';state.dice=null;state.moveTarget=null;state.used=[];state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];
         // Voltar do teste restaura o tabuleiro exatamente como estava no editor.
         if(state.testBoardSnapshot){const data=state.testBoardSnapshot;state.testBoardSnapshot=null;restore(data,false);state.mode='editor'}
         render();
       }
       async function testCurrentBoard(){
         if(!state.isEditor)return;
-        if(!state.nodes.length){toast('Crie pelo menos um nó primeiro para testar');return}
+        if(!findNode(1)){toast('Crie o nó 1 (conectado ao nó 0) para testar: é onde o jogo começa');return}
         try{await flushPendingSave()}catch(error){reportSaveError(error);return}
         $('workspace').classList.remove('panel-open');
         startGame();
         toast(`Testando "${state.boardTitle}" · volte em Editor para continuar criando`);
       }
-      function rollDice(){
+      async function rollDice(){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||state.dice)return;
-        if(state.wait>0){state.wait--;toast(`Turno de espera: restam ${state.wait}`);$('gameLog').textContent='Você perdeu este turno esperando. Agora é a vez da horda.';endPlayerTurn();return}
+        if(state.wait>0){
+          state.wait--;toast(`Turno de espera: restam ${state.wait}`);
+          $('gameLog').textContent='Você perdeu este turno esperando — e a horda não parou.';
+          const result=await animateRun({playerPath:[state.pawn],hordeSteps:state.hordeStepsPerTurn,miniSteps:Math.ceil(state.hordeStepsPerTurn/2)});
+          if(result.cancelled)return;
+          if(result.died||handleDeath())return;
+          beginPlayerTurn();return;
+        }
         $('toast').classList.remove('show');clearTimeout(toast.timer);state.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();
         const destinations=[findNode(state.pawn),...[...state.moveTarget.reachable.keys()].map(findNode)];
         if(findNode(state.horde)&&hordeDistance()!=null&&hordeDistance()<=8)destinations.push(findNode(state.horde));
@@ -606,19 +823,34 @@
       function openChallengePreview(node,kind){const c=node.challenge||{};$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · ${kind==='inspect'?'fora do alcance':'casa alcançável'} · jogo pausado`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);if(kind!=='inspect'){const confirm=document.createElement('button');confirm.className='quiet-btn primary';confirm.textContent='Confirmar movimento';confirm.onclick=()=>{$('modal').close();confirmMove(node.id)};$('modalFoot').append(confirm)}$('modal').showModal()}
       function finishDie(){
         if(state.used.length<2){
-          const next=state.used.includes(0)?1:0;state.chosenDie=next;state.moveTarget=getReachable(state.dice[next]);render();toast(`Resta ${2-state.used.length} dado · escolha o movimento`);scheduleGameProgressSave();return;
+          const next=state.used.includes(0)?1:0;state.chosenDie=next;state.moveTarget=getReachable(state.dice[next]);state.turnPhase='player';render();toast(`Resta ${2-state.used.length} dado · escolha o movimento`);scheduleGameProgressSave();return;
         }
-        state.faith+=25;state.sword+=25;state.shoes+=25;state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;
-        toast('Seu turno terminou · +25 em cada especial');
-        endPlayerTurn();
+        state.faith+=25;state.sword+=25;state.shoes+=25;
+        toast('Turno encerrado · +25 em cada especial');
+        beginPlayerTurn();
       }
-      function passDie(){if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!state.dice||state.used.includes(state.chosenDie))return;const value=state.dice[state.chosenDie];state.used.push(state.chosenDie);state.moveTarget=null;state.pendingMove=null;$('gameLog').textContent=`Você passou o dado ${value}.`;finishDie()}
-      function confirmMove(id){
+      async function passDie(){
+        if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!state.dice||state.used.includes(state.chosenDie))return;
+        const value=state.dice[state.chosenDie],part=state.used.length;
+        state.used.push(state.chosenDie);state.moveTarget=null;state.pendingMove=null;
+        $('gameLog').textContent=`Você passou o dado ${value} — mas a horda continuou correndo.`;
+        const result=await animateRun({playerPath:[state.pawn],hordeSteps:splitSteps(state.hordeStepsPerTurn,part),miniSteps:splitSteps(Math.ceil(state.hordeStepsPerTurn/2),part)});
+        if(result.cancelled)return;
+        if(result.died||handleDeath())return;
+        finishDie();
+      }
+      async function confirmMove(id){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating)return;
-        const dieIndex=state.chosenDie;state.pawn=id;state.used.push(dieIndex);state.moveTarget=null;state.pendingMove=null;
+        const entry=state.moveTarget?.parents.get(id);
+        const path=entry?pathTo(id,entry):[state.pawn,id];
+        const dieIndex=state.chosenDie,part=state.used.length;
+        state.used.push(dieIndex);state.moveTarget=null;state.pendingMove=null;
+        const result=await animateRun({playerPath:path,hordeSteps:splitSteps(state.hordeStepsPerTurn,part),miniSteps:splitSteps(Math.ceil(state.hordeStepsPerTurn/2),part)});
+        if(result.cancelled)return;
+        if(result.died||handleDeath())return;
         const node=findNode(id);resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);finishDie();
       }
-      function resolveChallenge(node){if(!node)return;const c=node.challenge||{},r=c.rewards||{};state.keys+=Number(r.keys)||0;state.wait+=Number(r.wait)||0;state.faith+=Number(r.faith)||0;state.sword+=Number(r.sword)||0;state.shoes+=Number(r.shoes)||0;state.health=Math.max(0,Math.min(100,state.health-(Number(r.damage)||0)));if(c.type==='ambush'){state.miniHordes.push(node.id);if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);$('gameLog').textContent='Emboscada! Uma mini-horda surgiu e a horda principal foi empurrada para longe.'}}if(c.type==='wait'&&!r.wait)state.wait+=1;if(c.type==='supplies'&&!r.keys&&!r.faith&&!r.sword&&!r.shoes){state.health=Math.min(100,state.health+15)}if(c.type==='block'&&node.blocked)state.blocked=true;if(state.health>0&&(!node.challenge?.type||node.challenge.type==='none'))$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`}
+      function resolveChallenge(node){if(!node)return;const c=node.challenge||{},r=c.rewards||{};state.keys+=Number(r.keys)||0;state.wait+=Number(r.wait)||0;state.faith+=Number(r.faith)||0;state.sword+=Number(r.sword)||0;state.shoes+=Number(r.shoes)||0;state.health=Math.max(0,Math.min(100,state.health-(Number(r.damage)||0)));if(c.type==='ambush'){state.miniHordes.push(node.id);state.miniHordePos.push(nodePos(node.id));if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);$('gameLog').textContent='Emboscada! Uma mini-horda surgiu e a horda principal foi empurrada para longe.'}}if(c.type==='wait'&&!r.wait)state.wait+=1;if(c.type==='supplies'&&!r.keys&&!r.faith&&!r.sword&&!r.shoes){state.health=Math.min(100,state.health+15)}if(c.type==='block'&&node.blocked)state.blocked=true;if(state.health>0&&(!node.challenge?.type||node.challenge.type==='none'))$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`}
       function undirectedNeighbors(id){return [...new Set([...neighbors(id),...neighbors(id,true)])]}
       function undirectedDistances(start){const distance=new Map([[start,0]]),queue=[start];while(queue.length){const id=queue.shift();for(const next of undirectedNeighbors(id)){if(distance.has(next))continue;distance.set(next,distance.get(id)+1);queue.push(next)}}return distance}
       function hordeDistance(from=state.horde,to=state.pawn){
@@ -649,77 +881,11 @@
         else{state.health=Math.max(0,state.health-amount);$('gameLog').textContent=`A horda alcançou você: −${amount} de vida.`}
         return state.health<=0;
       }
-      function endPlayerTurn(){
-        if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating)return;
-        state.turnPhase='horde';state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
-        if(state.horde!=null)frameHordeAndPlayer();
-        render();scheduleGameProgressSave();
-        const token=++state.hordeTurnToken;state.hordeAnimating=true;
-        state.hordeTurnTimer=setTimeout(()=>{state.hordeTurnTimer=null;runHordeTurn(token)},state.horde!=null?700:450);
-      }
-      function waitHordeStep(ms,token){return new Promise(resolve=>{state.hordeTurnTimer=setTimeout(()=>{state.hordeTurnTimer=null;resolve(token===state.hordeTurnToken&&state.mode==='game'&&state.turnPhase==='horde')},ms)})}
-      async function runHordeTurn(token){
-        const alive=()=>token===state.hordeTurnToken&&state.mode==='game'&&state.turnPhase==='horde';
-        if(!alive())return;
-        if(state.horde==null){
-          state.hordeTurnsLeft=Math.max(0,state.hordeTurnsLeft-1);
-          if(state.hordeTurnsLeft>0){
-            $('gameLog').textContent=`A horda ainda não entrou. Ela entra em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}.`;
-            render();scheduleGameProgressSave();
-            if(await waitHordeStep(650,token))beginPlayerTurn();
-            return;
-          }
-          spawnHorde();render();frameHordeAndPlayer();scheduleGameProgressSave();
-          if(!await waitHordeStep(800,token))return;
-        }
-        let mainRemaining=state.hordeStepsPerTurn,mainHit=false;
-        const miniSteps=Math.ceil(state.hordeStepsPerTurn/2);
-        let miniRemaining=state.miniHordes.map(()=>miniSteps);
-        const hitMain=()=>{
-          if(mainHit||state.horde!==state.pawn)return false;
-          mainHit=true;mainRemaining=0;const died=damagePlayer(25);render();scheduleGameProgressSave();
-          if(died)handleDeath();
-          return true;
-        };
-        const hitMinis=()=>{
-          let died=false;
-          for(let i=state.miniHordes.length-1;i>=0;i--){
-            if(state.miniHordes[i]!==state.pawn)continue;
-            state.miniHordes.splice(i,1);miniRemaining.splice(i,1);
-            if(damagePlayer(10))died=true;
-          }
-          if(died){render();scheduleGameProgressSave();handleDeath()}
-          return died;
-        };
-        if(hitMinis())return;
-        if(state.horde===state.pawn){if(hitMain()&&state.health<=0)return}
-        const totalSteps=Math.max(mainRemaining,miniSteps);
-        for(let step=0;step<totalSteps&&alive();step++){
-          let moved=false;
-          if(mainRemaining>0&&state.horde!=null&&state.horde!==state.pawn){
-            const next=hordeNextStep(state.horde,state.pawn);
-            if(next!==state.horde){state.horde=next;moved=true}
-            mainRemaining--;
-          }
-          state.miniHordes=state.miniHordes.map((id,i)=>{
-            if(miniRemaining[i]<=0||id===state.pawn)return id;
-            miniRemaining[i]--;const next=hordeNextStep(id,state.pawn);if(next!==id)moved=true;return next;
-          });
-          render();frameHordeAndPlayer(true);scheduleGameProgressSave();
-          if(!await waitHordeStep(460,token))return;
-          if(hitMinis())return;
-          if(state.horde===state.pawn){hitMain();if(state.health<=0||!alive())return}
-          if(!moved)break;
-        }
-        if(alive())beginPlayerTurn();
-      }
       function beginPlayerTurn(){
         if(state.mode!=='game')return;
-        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;
+        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.hordeHitThisTurn=false;
         const dist=hordeDistance();
-        $('gameLog').textContent=state.horde!=null
-          ?`Seu turno, pausado. ${dist===0?'A horda está na sua casa: fuja!':dist==null?'A horda não tem rota até você.':`A horda está a ${dist} casa${dist===1?'':'s'}.`} Role os dados.`
-          :`Seu turno, pausado. A horda entra em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}. Role os dados.`;
+        $('gameLog').textContent=`Faça seu movimento — jogo pausado. ${dist===0?'A horda está na sua casa: fuja!':dist==null?'A horda não tem rota até você.':`A horda está a ${dist} casa${dist===1?'':'s'}.`} Role os dados.`;
         render();framePlayerPlanning();scheduleGameProgressSave();
       }
       function activateSpecial(type){
@@ -728,10 +894,10 @@
         if(state[key]<100){toast('Especial disponível ao chegar a 100');return}
         if(type==='faith'&&state.health>=100){toast('Sua vida já está cheia');return}
         let swordTarget=null;
-        if(type==='sword'){if(state.horde==null){toast('A horda ainda não entrou no tabuleiro');return}swordTarget=stepAway(state.horde,state.pawn,2);if(swordTarget===state.horde){toast('A horda não tem para onde recuar');return}}
+        if(type==='sword'){if(state.horde==null){toast('A horda não está no tabuleiro');return}swordTarget=stepAway(state.horde,state.pawn,2);if(swordTarget===state.horde){toast('A horda não tem para onde recuar');return}}
         state[key]-=100;
         if(type==='faith'){state.health=Math.min(100,state.health+25);toast('Fé ativada: +25 de vida')}
-        if(type==='sword'){state.horde=swordTarget;toast('Espada ativada: horda recuada');frameHordeAndPlayer(true)}
+        if(type==='sword'){state.horde=swordTarget;state.hordePos=nodePos(swordTarget);toast('Espada ativada: horda recuada');frameHordeAndPlayer(true)}
         if(type==='shoes'){state.shoes+=1;toast('Calçado ativado: nível aumentado')}
         render();scheduleGameProgressSave();
       }
@@ -763,11 +929,11 @@
       async function savedBoards(){const raw=await storageGet(SAVED_KEY);if(!raw)return[];const boards=JSON.parse(raw);if(!Array.isArray(boards))throw new Error('A lista de tabuleiros salvos está inválida.');return boards}
       function resetGameState(){
         cancelHordeTurn();cancelCameraAnimation();
-        state.pawn=null;state.health=100;
+        state.pawn=null;state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];state.hordeHitThisTurn=false;state.health=100;
         state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.wait=0;
         state.horde=null;state.miniHordes=[];state.openedBlocks=[];state.dice=null;
         state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;state.gameProgressKey=null;state.checkpoint=null;
-        state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=state.hordeEntryTurns;
+        state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=0;
       }
       async function fetchPublishedJogo(fetchFn=fetch){
         try{
@@ -823,7 +989,8 @@
       }
       function validateBoardForPublish(){
         const errors=[],ids=new Set(state.nodes.map(n=>Number(n.id)));
-        if(state.nodes.length<2)errors.push('Crie pelo menos 2 nós antes de publicar.');
+        if(!findNode(1))errors.push('Crie o nó 1, conectado ao nó 0: é onde o jogo começa depois da abertura.');
+        if(!state.nodes.some(n=>Number(n.id)>1))errors.push('Crie pelo menos o nó 2 depois do nó 1 para o jogador avançar.');
         if(boardSummary().edges<1)errors.push('Conecte os nós: o tabuleiro precisa de pelo menos uma ligação.');
         if(state.nodes.some(n=>(n.edges||[]).some(target=>!ids.has(Number(target)))))errors.push('Há ligações apontando para nós que não existem.');
         return errors;
@@ -901,7 +1068,8 @@
         if(!obj||!Array.isArray(obj.nodes)||obj.background)return false;
         const core=jogo.content.nodes,byId=new Map(obj.nodes.map(n=>[Number(n.id),n]));
         for(const demoNode of core){
-          const node=byId.get(Number(demoNode.id));if(!node)return false;
+          const node=byId.get(Number(demoNode.id));
+          if(!node){if(Number(demoNode.id)<=0)continue;return false}
           if(Number(node.x)!==Number(demoNode.x)||Number(node.y)!==Number(demoNode.y))return false;
           const edges=(node.edges||[]).map(Number).sort((a,b)=>a-b),demoEdges=(demoNode.edges||[]).map(Number).sort((a,b)=>a-b);
           if(JSON.stringify(edges)!==JSON.stringify(demoEdges))return false;
@@ -912,9 +1080,11 @@
           if((Number(challenge.keyRequired)||0)!==(Number(demoChallenge.keyRequired)||0)||(Number(challenge.shortcutLevel)||0)!==(Number(demoChallenge.shortcutLevel)||0))return false;
           if(JSON.stringify(challenge.rewards||{})!==JSON.stringify(demoChallenge.rewards||{}))return false;
         }
-        // Qualquer nó a mais já é edição dele: nunca migrar/apagar.
-        if(obj.nodes.length!==core.length)return false;
-        return true;
+        // Qualquer nó a mais já é edição dele: nunca migrar/apagar. Faltar
+        // só os nós de abertura é o demo antigo (antes da abertura existir).
+        if(obj.nodes.length>core.length)return false;
+        const present=new Set(obj.nodes.map(n=>Number(n.id)));
+        return core.every(n=>present.has(Number(n.id))||Number(n.id)<=0);
       }
       function demoTilesOnly(obj){
         const tiles=Array.isArray(obj.tiles)?obj.tiles:[],cells=Array.isArray(obj.tileCells)?obj.tileCells:[];
@@ -962,7 +1132,7 @@
         return true;
       }
       function gameProgressSnapshot(){
-        return{pawn:state.pawn,health:state.health,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,wait:state.wait,horde:state.horde,miniHordes:state.miniHordes,openedBlocks:state.openedBlocks,dice:state.dice,used:state.used,chosenDie:state.chosenDie,checkpoint:state.checkpoint,turnPhase:state.turnPhase,turnNumber:state.turnNumber,hordeTurnsLeft:state.hordeTurnsLeft};
+        return{pawn:state.pawn,health:state.health,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,wait:state.wait,horde:state.horde,miniHordes:state.miniHordes,openedBlocks:state.openedBlocks,dice:state.dice,used:state.used,chosenDie:state.chosenDie,checkpoint:state.checkpoint,turnPhase:state.turnPhase,turnNumber:state.turnNumber,hordeTurnsLeft:0,hordeHitThisTurn:state.hordeHitThisTurn};
       }
       function scheduleGameProgressSave(){
         if(state.isEditor||!state.gameProgressKey)return;
@@ -987,14 +1157,17 @@
         state.horde=findNode(state.horde)?state.horde:null;
         state.miniHordes=state.miniHordes.filter(id=>findNode(id));
         state.turnNumber=Math.max(1,Math.round(Number(progress.turnNumber)||1));
-        state.hordeTurnsLeft=progress.hordeTurnsLeft!==undefined?clampHordeEntryTurns(progress.hordeTurnsLeft):(state.horde!=null?0:state.hordeEntryTurns);
-        // Retomar sempre pausado no turno do jogador: nunca religa relógio antigo nem duplica o avanço da horda.
+        state.hordeTurnsLeft=0;state.hordeHitThisTurn=!!progress.hordeHitThisTurn;
+        // Retomar sempre pausado no turno do jogador, sem repetir a abertura
+        // e sem duplicar o avanço da horda.
         state.turnPhase='player';
-        if(state.horde==null&&state.hordeTurnsLeft<=0)spawnHorde();
+        state.pawnPos=nodePos(state.pawn);state.hordePos=nodePos(state.horde);
+        state.miniHordePos=state.miniHordes.map(id=>nodePos(id));
+        if(state.horde==null)placeHordeBehind(state.pawn);
         if(state.dice?.length)state.moveTarget=getReachable(state.dice[state.chosenDie]||state.dice[0]);
         else{state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null}
         const dist=hordeDistance();
-        $('gameLog').textContent=state.horde!=null?`Progresso restaurado e pausado no seu turno. A horda está a ${dist==null?'—':dist} casa${dist===1?'':'s'}.`:`Progresso restaurado e pausado no seu turno. A horda entra em ${state.hordeTurnsLeft} turno${state.hordeTurnsLeft===1?'':'s'}.`;
+        $('gameLog').textContent=state.horde!=null?`Progresso restaurado e pausado no seu turno. A horda está a ${dist==null?'—':dist} casa${dist===1?'':'s'}. Faça seu movimento.`:`Progresso restaurado e pausado no seu turno. Faça seu movimento.`;
         return true;
       }
 
@@ -1029,11 +1202,11 @@
         const name=uniqueBoardName(base,boards);
         clearTimeout(state.autosave);state.autosave=null;
         resetGameState();
-        state.mode='editor';state.nodes=[];state.nextId=1;state.background='';
+        state.mode='editor';state.nodes=openingNodes();state.nextId=1;state.openingVersion=1;state.background='';
         state.tiles=[];state.tileCells=[];state.selectedTile=null;
         state.tileRotation=0;state.tileFlipX=false;state.tileFlipY=false;
-        state.hordeEntryTurns=2;state.hordeStepsPerTurn=4;state.hordeTurnsLeft=2;state.turnPhase='player';state.turnNumber=1;state.boardTitle=name;state.demoVersion=null;state.demoSnapshot=null;
-        state.origin=null;state.selected=null;state.tool='select';syncToolButtons();
+        state.hordeStepsPerTurn=4;state.hordeTurnsLeft=0;state.turnPhase='player';state.turnNumber=1;state.boardTitle=name;state.demoVersion=null;state.demoSnapshot=null;
+        state.origin=0;state.selected=0;state.tool='select';syncToolButtons();
         state.history=[];state.future=[];updateHistoryButtons();
         $('sideMessage').textContent='';
         $('workspace').classList.remove('panel-open');
@@ -1047,7 +1220,7 @@
         const note=untouchedDemo
           ?'Você está na demonstração: ela não será guardada nos tabuleiros salvos.'
           :`O tabuleiro atual ("${escapeHtml(state.boardTitle)}") fica guardado em Tabuleiros salvos, sem apagar nada.`;
-        const html=`<div class="field"><label for="newBoardTitle">Nome do novo tabuleiro</label><input id="newBoardTitle" value="Novo tabuleiro" maxlength="80"></div><p class="panel-sub">${note} O novo tabuleiro começa vazio, sem nós, tiles assentados ou fundo.</p>`;
+        const html=`<div class="field"><label for="newBoardTitle">Nome do novo tabuleiro</label><input id="newBoardTitle" value="Novo tabuleiro" maxlength="80"></div><p class="panel-sub">${note} O novo tabuleiro já nasce com os nós de abertura -10 até 0 em cadeia; o próximo nó que você criar é o 1, onde o jogo começa.</p>`;
         showModal('Novo tabuleiro','Começar um tabuleiro do zero',html,[
           {label:'Cancelar',run:()=>$('modal').close()},
           {label:'Criar novo tabuleiro',primary:true,run:async()=>{if(await createNewBoard($('newBoardTitle').value))$('modal').close()}}
@@ -1111,7 +1284,7 @@
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
-      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeEntryTurns').onchange=()=>{state.hordeEntryTurns=clampHordeEntryTurns($('hordeEntryTurns').value);if(state.mode!=='game'||state.horde==null)state.hordeTurnsLeft=state.hordeEntryTurns;render();scheduleSave()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=()=>{if(window.confirm('Começar de novo? Seu progresso e checkpoint atuais serão apagados.'))startGame()};$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=()=>{if(window.confirm('Começar de novo? Seu progresso e checkpoint atuais serão apagados.'))startGame()};$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
@@ -1148,7 +1321,8 @@
                 $('sideMessage').textContent='Este é o tabuleiro de demonstração, com tiles de exemplo para testar. Nenhum rascunho seu foi encontrado neste navegador: o tabuleiro que você já criou abre sozinho no endereço oficial do admin, no mesmo aparelho e navegador de antes. Para trazer um tabuleiro de outro lugar, use Importar.';
                 toast('Tabuleiro de demonstração carregado');
               }else{
-                $('sideMessage').textContent='Nenhum rascunho encontrado neste navegador. Clique no tabuleiro para criar o primeiro nó ou use Importar para abrir um tabuleiro seu.';
+                state.nodes=openingNodes();state.nextId=1;state.openingVersion=1;state.origin=0;state.selected=0;state.boardTitle='Novo tabuleiro';
+                $('sideMessage').textContent='Nenhum rascunho encontrado neste navegador. O tabuleiro já nasceu com os nós de abertura -10 até 0: clique para criar o nó 1, onde o jogo começa, ou use Importar para abrir um tabuleiro seu.';
               }
               render();
             }

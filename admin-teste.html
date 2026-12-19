@@ -221,8 +221,7 @@
     <div class="modal-foot" id="modalFoot"></div>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script>window.RASTRO_ADMIN=true;window.RASTRO_JOGO=
-{
+    <script>window.RASTRO_ADMIN=true;window.RASTRO_JOGO={
   "version": "demo-4",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
@@ -898,8 +897,7 @@
       "splitPercent": 25
     }
   }
-}
-;</script>
+};</script>
   <script>
     (()=>{
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
@@ -2234,9 +2232,9 @@
         "    }",
         "    // Tabuleiro publicado: qualquer pessoa lê; só o dono escreve.",
         "    // O primeiro a publicar vira o dono; depois, só ele altera.",
-        "    match /public/game {",
-        "      allow read: if true;",
-        "      allow write: if request.auth != null &&",
+        "    match /public/{document} {",
+        "      allow read: if document.matches('game(-chunk-[0-9]+)?');",
+        "      allow write: if document.matches('game(-chunk-[0-9]+)?') && request.auth != null &&",
         "        (resource == null",
         "          ? request.resource.data.ownerUid == request.auth.uid",
         "          : resource.data.ownerUid == request.auth.uid &&",
@@ -2359,7 +2357,7 @@
         if(code.includes('resource-exhausted'))return 'A cota gratuita do Firebase acabou por hoje, então não consegui '+what+'. Tente amanhã. ('+code+')';
         if(code.includes('unavailable')||code.includes('network')||code.includes('deadline-exceeded'))return 'Sem conexão com o Firebase para '+what+' (rede lenta ou bloqueada). Confira a internet e toque em Salvar na nuvem agora. ('+code+')';
         if(code.includes('not-found')||code.includes('failed-precondition'))return 'O banco Firestore não respondeu para '+what+'. Confira no console do Firebase se o Firestore Database foi criado. ('+code+')';
-        if(code.includes('invalid-argument'))return 'O Firebase recusou os dados ao '+what+' (tabuleiro grande demais para um documento? imagens/tiles muito pesados). ('+code+')';
+        if(code.includes('invalid-argument'))return 'O Firebase recusou os dados ao '+what+(error&&error.cloudBytes?' ('+formatCloudBytes(error.cloudBytes)+(error.cloudChunks?' em '+error.cloudChunks+' parte(s)':'')+')':'')+': '+(error&&error.message?error.message:code)+'. O tabuleiro continua neste aparelho.';
         if(code.includes('readback-mismatch'))return 'Escrevi na nuvem, mas ao ler de volta o conteúdo não conferiu — não considere salvo. Toque em Salvar na nuvem agora para tentar de novo.';
         return 'Não consegui '+what+'. Erro do Firebase: '+code;
       }
@@ -2453,10 +2451,137 @@
         }
         updateCloudUI();
       }
-      function cloudDraftPayload(now=new Date(),boards=[]){
+
+      // Firestore: cada documento tem limite de 1 MiB. O tabuleiro (com
+      // imagens/tiles em base64) e os tabuleiros salvos (com backups) podem
+      // passar disso e voltar como invalid-argument. Por isso tudo é
+      // serializado como JSON limpo (sem undefined/NaN/funções), medido e,
+      // se for grande, dividido em documentos-pedaço com um manifesto no
+      // documento principal, remontado na leitura. Formato antigo (um
+      // documento só) continua sendo lido.
+      const CLOUD_DOC_LIMIT_BYTES=1048576;
+      const CLOUD_SINGLE_DOC_BYTES=700000;
+      const CLOUD_CHUNK_BYTES=300000;
+      function utf8ByteLength(text){return new TextEncoder().encode(String(text)).length}
+      function formatCloudBytes(bytes){
+        const n=Number(bytes)||0;
+        if(n<1024)return n+' B';
+        if(n<1048576)return (n/1024).toFixed(0).replace('.',',')+' KB';
+        return (n/1048576).toFixed(2).replace('.',',')+' MB';
+      }
+      function cleanJsonValue(value){
+        // JSON.stringify já omite undefined/funções em objetos e vira
+        // NaN/Infinity em null; o vai-e-volta garante um valor limpo.
+        const text=JSON.stringify(value,(key,val)=>{
+          if(typeof val==='number'&&!Number.isFinite(val))return null;
+          if(typeof val==='bigint')return String(val);
+          return val;
+        });
+        return text===undefined?null:JSON.parse(text);
+      }
+      function cleanJsonText(value){
+        if(typeof value==='string'){
+          try{return JSON.stringify(cleanJsonValue(JSON.parse(value)))}catch{return JSON.stringify(String(value))}
+        }
+        return JSON.stringify(cleanJsonValue(value));
+      }
+      function splitCloudText(text,maxBytes=CLOUD_CHUNK_BYTES){
+        const chunks=[];let current='',currentBytes=0;
+        for(const ch of String(text)){
+          const cp=ch.codePointAt(0),b=cp<128?1:cp<2048?2:cp<65536?3:4;
+          if(current&&currentBytes+b>maxBytes){chunks.push(current);current='';currentBytes=0}
+          current+=ch;currentBytes+=b;
+        }
+        if(current||!chunks.length)chunks.push(current);
+        return chunks;
+      }
+      function cloudChunkPath(path,index){
+        return[...path.slice(0,-1),String(path[path.length-1])+'-chunk-'+index];
+      }
+      async function readCloudDocument(adapter,path){
+        const data=await adapter.getDoc(path);
+        if(!data)return null;
+        if(!data.chunked)return data;
+        const count=Math.max(0,Math.floor(Number(data.chunkCount)||0));
+        if(!count)throw new Error('firestore/readback-mismatch: manifesto da nuvem sem pedaços');
+        const parts=await Promise.all(Array.from({length:count},(_,i)=>adapter.getDoc(cloudChunkPath(path,i))));
+        let text='';
+        for(let i=0;i<count;i++){
+          const part=parts[i];
+          if(!part||typeof part.data!=='string'||Number(part.index)!==i||part.updatedAt!==data.updatedAt){
+            throw new Error('firestore/readback-mismatch: pedaço '+(i+1)+' de '+count+' da nuvem faltando ou de outra versão');
+          }
+          text+=part.data;
+        }
+        if(data.totalBytes&&utf8ByteLength(text)!==Number(data.totalBytes)){
+          throw new Error('firestore/readback-mismatch: tamanho remontado da nuvem não confere');
+        }
+        try{return JSON.parse(text)}catch{throw new Error('firestore/readback-mismatch: conteúdo da nuvem ilegível')}
+      }
+      async function writeCloudDocument(adapter,path,payload){
+        const clean=cleanJsonValue(payload);
+        const text=JSON.stringify(clean);
+        const bytes=utf8ByteLength(text);
+        let chunkTotal=1;
+        try{
+          if(bytes<=CLOUD_SINGLE_DOC_BYTES){
+            let previousCount=0;
+            try{const prev=await adapter.getDoc(path);if(prev&&prev.chunked)previousCount=Math.floor(Number(prev.chunkCount)||0)}catch{}
+            await adapter.setDoc(path,clean);
+            const readBack=await readCloudDocument(adapter,path);
+            if(!readBack||JSON.stringify(cleanJsonValue(readBack))!==text)throw new Error('firestore/readback-mismatch');
+            if(previousCount&&adapter.deleteDoc){
+              for(let i=0;i<previousCount;i++){try{await adapter.deleteDoc(cloudChunkPath(path,i))}catch{}}
+            }
+            return{payload:clean,bytes,chunks:1};
+          }
+          const pieces=splitCloudText(text);chunkTotal=pieces.length;
+          // Pedaços primeiro, manifesto por último: quem lê nunca vê uma
+          // versão pela metade. Cada pedaço fica bem abaixo de 1 MiB.
+          let previousCount=0;
+          try{const prev=await adapter.getDoc(path);if(prev&&prev.chunked)previousCount=Math.floor(Number(prev.chunkCount)||0)}catch{}
+          for(let i=0;i<pieces.length;i++){
+            await adapter.setDoc(cloudChunkPath(path,i),{
+              version:2,index:i,total:pieces.length,updatedAt:clean.updatedAt||'',
+              ownerUid:clean.ownerUid||'',ownerEmail:clean.ownerEmail||'',data:pieces[i]
+            });
+          }
+          const manifest={
+            version:2,chunked:true,encoding:'json-chunks-v1',
+            chunkCount:pieces.length,totalBytes:bytes,
+            updatedAt:clean.updatedAt||'',title:clean.title||'',
+            ownerUid:clean.ownerUid||'',ownerEmail:clean.ownerEmail||''
+          };
+          await adapter.setDoc(path,manifest);
+          const readBack=await readCloudDocument(adapter,path);
+          if(!readBack||JSON.stringify(cleanJsonValue(readBack))!==text)throw new Error('firestore/readback-mismatch');
+          // Limpa pedaços de uma versão anterior maior (best effort).
+          if(previousCount>pieces.length&&adapter.deleteDoc){
+            for(let i=pieces.length;i<previousCount;i++){
+              try{await adapter.deleteDoc(cloudChunkPath(path,i))}catch{}
+            }
+          }
+          return{payload:clean,bytes,chunks:pieces.length};
+        }catch(error){
+          if(error&&typeof error==='object'){error.cloudBytes=bytes;error.cloudChunks=chunkTotal}
+          throw error;
+        }
+      }
+      async function deleteCloudDocument(adapter,path){
+        let count=0;
+        try{const data=await adapter.getDoc(path);if(data&&data.chunked)count=Math.floor(Number(data.chunkCount)||0)}catch{}
+        await adapter.deleteDoc(path);
+        for(let i=0;i<count;i++){try{await adapter.deleteDoc(cloudChunkPath(path,i))}catch{}}
+      }
+      function cloudDraftPayload(now=new Date()){
         // Firestore não aceita arrays dentro de arrays: o tabuleiro vai como
-        // texto JSON dentro do documento, sem perder nada.
-        return{version:1,updatedAt:now.toISOString(),title:state.boardTitle||'Novo tabuleiro',contentJson:snapshot(),savedBoardsJson:JSON.stringify(boards||[]),ownerEmail:state.cloudUser?.email||''};
+        // texto JSON limpo. Só o tabuleiro ATUAL aqui; os tabuleiros salvos
+        // (com backups e imagens) vão num documento separado, para um não
+        // estourar o limite de 1 MiB do outro.
+        return{version:2,updatedAt:now.toISOString(),title:state.boardTitle||'Novo tabuleiro',contentJson:cleanJsonText(snapshot()),ownerUid:state.cloudUser?.uid||'',ownerEmail:state.cloudUser?.email||''};
+      }
+      function cloudSavedBoardsPayload(now,boards){
+        return{version:2,updatedAt:now.toISOString(),savedBoardsJson:cleanJsonText(boards||[]),ownerUid:state.cloudUser?.uid||'',ownerEmail:state.cloudUser?.email||''};
       }
       function cloudDraftFromDoc(data){
         if(!data||!data.contentJson)return null;
@@ -2490,18 +2615,22 @@
         try{
           await flushPendingSave();
           let boards=[];try{boards=await savedBoards()}catch{boards=[]}
-          const payload=cloudDraftPayload(new Date(),boards);
-          const path=['users',state.cloudUser.uid,'editor','draft'];
-          await adapter.setDoc(path,payload);
-          // Confirma lendo de volta: só diz "salvo" se a nuvem devolver igual.
-          const readBack=await adapter.getDoc(path);
-          if(!readBack||readBack.updatedAt!==payload.updatedAt||readBack.contentJson!==payload.contentJson){
-            const mismatch=new Error('firestore/readback-mismatch');throw mismatch;
-          }
+          const now=new Date(),payload=cloudDraftPayload(now);
+          const base=['users',state.cloudUser.uid,'editor'];
+          // Atual e salvos separados; cada um dividido em pedaços se passar
+          // do limite, e confirmado lendo de volta dentro de writeCloudDocument.
+          const written=await writeCloudDocument(adapter,[...base,'draft'],payload);
+          const boardsPayload=cloudSavedBoardsPayload(now,boards);
+          const boardsKey=state.cloudUser.uid+'|'+boardsPayload.savedBoardsJson;
+          const writtenBoards=state.cloudSavedBoardsKey===boardsKey
+            ?{bytes:0,chunks:0}
+            :await writeCloudDocument(adapter,[...base,'savedBoards'],boardsPayload);
+          state.cloudSavedBoardsKey=boardsKey;
+          state.cloudLastSaveInfo={bytes:written.bytes+writtenBoards.bytes,chunks:written.chunks+writtenBoards.chunks};
           state.cloudSavedAt=payload.updatedAt;state.cloudSnapshot=snapshot();
           try{localStorage.setItem(CLOUD_DRAFT_SAVED_KEY,JSON.stringify({updatedAt:payload.updatedAt,snapshot:state.cloudSnapshot}))}catch{}
           await storageSet(LOCAL_UPDATED_KEY,payload.updatedAt).catch(()=>{});
-          setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' e confirmado — limpar o cache não apaga.');
+          setCloudStatus('saved','Logado como '+cloudUserLabel(state.cloudUser)+'. Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' e confirmado ('+formatCloudBytes(state.cloudLastSaveInfo?.bytes||0)+(state.cloudLastSaveInfo?.chunks>1?' em '+state.cloudLastSaveInfo.chunks+' partes':'')+') — limpar o cache não apaga.');
           return payload;
         }catch(error){
           setCloudStatus('error',cloudErrorMessage(error,'salvar seu tabuleiro na nuvem'));
@@ -2529,7 +2658,19 @@
       }
       async function fetchDraftFromCloud(adapter=cloud){
         if(!adapter||!state.cloudUser)return null;
-        return cloudDraftFromDoc(await adapter.getDoc(['users',state.cloudUser.uid,'editor','draft']));
+        const base=['users',state.cloudUser.uid,'editor'];
+        const draft=cloudDraftFromDoc(await readCloudDocument(adapter,[...base,'draft']));
+        if(!draft)return null;
+        // Formato novo: salvos em documento separado. Formato antigo já
+        // trazia savedBoardsJson junto e continua valendo.
+        if(!draft.savedBoards.length){
+          try{
+            const boardsDoc=await readCloudDocument(adapter,[...base,'savedBoards']);
+            const boards=boardsDoc?JSON.parse(boardsDoc.savedBoardsJson||'[]'):[];
+            if(Array.isArray(boards))draft.savedBoards=boards;
+          }catch(error){console.warn('Não consegui ler os tabuleiros salvos da nuvem:',error)}
+        }
+        return draft;
       }
       async function checkCloudDraft(adapter=cloud){
         if(!adapter||!state.cloudUser)return;
@@ -2566,7 +2707,7 @@
         await saveDraftToCloud();
       }
       function cloudPublishedPayload(now=new Date()){
-        return{version:now.toISOString(),title:state.boardTitle||'Rastro',contentJson:snapshot(),ownerUid:state.cloudUser?.uid||'',ownerEmail:state.cloudUser?.email||'',updatedAt:now.toISOString()};
+        return{version:now.toISOString(),title:state.boardTitle||'Rastro',contentJson:cleanJsonText(snapshot()),ownerUid:state.cloudUser?.uid||'',ownerEmail:state.cloudUser?.email||'',updatedAt:now.toISOString()};
       }
       function cloudPublishedFromDoc(data){
         if(!data||!data.contentJson)return null;
@@ -2579,7 +2720,7 @@
       async function fetchCloudPublishedGame(adapter){
         const ready=adapter||cloud||await initCloud();
         if(!ready)return null;
-        return cloudPublishedFromDoc(await ready.getDoc(['public','game']));
+        return cloudPublishedFromDoc(await readCloudDocument(ready,['public','game']));
       }
       async function publishToCloud(adapter=cloud){
         if(!adapter)throw new Error('firestore/unavailable: nuvem não inicializada');
@@ -2587,11 +2728,8 @@
         const payload=cloudPublishedPayload();
         setCloudStatus('publishing','Logado como '+cloudUserLabel(state.cloudUser)+'. Publicando seu tabuleiro na nuvem…');
         try{
-          await adapter.setDoc(['public','game'],payload);
-          const readBack=await adapter.getDoc(['public','game']);
-          if(!readBack||readBack.ownerUid!==payload.ownerUid||readBack.updatedAt!==payload.updatedAt||readBack.contentJson!==payload.contentJson){
-            throw new Error('firestore/readback-mismatch');
-          }
+          const written=await writeCloudDocument(adapter,['public','game'],payload);
+          state.cloudLastSaveInfo={bytes:written.bytes,chunks:written.chunks};
           state.cloudPublishSavedAt=payload.updatedAt;
           setCloudStatus('published','Logado como '+cloudUserLabel(state.cloudUser)+'. Publicado na nuvem às '+draftTimeLabel(payload.updatedAt)+' e confirmado: quem abrir o link do jogo joga este tabuleiro.');
           return payload;
@@ -2632,7 +2770,7 @@
       }
       function cloudProgressDocId(version){return String(version||'local').replace(/[\/]/g,'_').slice(0,200)||'local'}
       function cloudProgressPayload(now=new Date()){
-        return{version:state.gameVersion||'local',updatedAt:now.toISOString(),progressJson:JSON.stringify(gameProgressSnapshot())};
+        return{version:state.gameVersion||'local',updatedAt:now.toISOString(),ownerUid:state.cloudUser?.uid||'',progressJson:cleanJsonText(gameProgressSnapshot())};
       }
       function scheduleCloudProgressSave(){
         if(state.isEditor||!state.cloudUser||!state.gameVersion)return;
@@ -2649,16 +2787,14 @@
         try{
           const payload=cloudProgressPayload();
           const path=['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)];
-          await adapter.setDoc(path,payload);
-          const readBack=await adapter.getDoc(path);
-          if(!readBack||readBack.updatedAt!==payload.updatedAt||readBack.progressJson!==payload.progressJson)throw new Error('firestore/readback-mismatch');
+          await writeCloudDocument(adapter,path,payload);
           state.cloudProgressSavedAt=payload.updatedAt;state.cloudProgressMessage='';updateCloudUI();
           return payload;
         }finally{state.cloudProgressSaving=false}
       }
       async function restoreCloudProgress(adapter=cloud){
         if(!adapter||!state.cloudUser||!state.gameVersion)return false;
-        const data=await adapter.getDoc(['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)]);
+        const data=await readCloudDocument(adapter,['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)]);
         if(!data||!data.progressJson)return false;
         let progress;try{progress=JSON.parse(data.progressJson)}catch{return false}
         return applyGameProgress(progress,'cloud');
@@ -2666,7 +2802,7 @@
       async function deleteCloudProgress(adapter=cloud){
         if(!adapter||!state.cloudUser||!state.gameVersion)return;
         clearTimeout(state.cloudProgressAutosave);
-        await adapter.deleteDoc(['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)]);
+        await deleteCloudDocument(adapter,['users',state.cloudUser.uid,'progress',cloudProgressDocId(state.gameVersion)]);
       }
       function openFirebaseConfig(){
         const current=savedFirebaseConfig();

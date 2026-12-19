@@ -1,0 +1,241 @@
+{
+  "version": "demo-1",
+  "title": "Rastro — demonstração (substitua pelo seu jogo)",
+  "content": {
+    "nodes": [
+      {
+        "id": 1,
+        "label": "1",
+        "x": 180,
+        "y": 520,
+        "edges": [
+          2
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        }
+      },
+      {
+        "id": 2,
+        "label": "2",
+        "x": 330,
+        "y": 430,
+        "edges": [
+          3
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        }
+      },
+      {
+        "id": 3,
+        "label": "3",
+        "x": 480,
+        "y": 520,
+        "edges": [
+          4
+        ],
+        "challenge": {
+          "type": "supplies",
+          "title": "Mochila abandonada",
+          "text": "Entre os escombros há uma mochila intacta.\nVocê encontra uma chave.",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {
+            "keys": 1,
+            "faith": 25
+          }
+        }
+      },
+      {
+        "id": 4,
+        "label": "4",
+        "x": 630,
+        "y": 430,
+        "edges": [
+          5,
+          8
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        }
+      },
+      {
+        "id": 5,
+        "label": "5",
+        "x": 780,
+        "y": 520,
+        "edges": [
+          6
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        },
+        "checkpoint": true
+      },
+      {
+        "id": 6,
+        "label": "6",
+        "x": 930,
+        "y": 430,
+        "edges": [
+          7
+        ],
+        "challenge": {
+          "type": "event",
+          "title": "Sinais na parede",
+          "text": "Alguém riscou uma seta e a palavra CORRA.\nA horda está perto.",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {
+            "sword": 25
+          }
+        }
+      },
+      {
+        "id": 7,
+        "label": "7",
+        "x": 1080,
+        "y": 520,
+        "edges": [
+          9
+        ],
+        "challenge": {
+          "type": "block",
+          "title": "Portão enferrujado",
+          "text": "Um portão trancado bloqueia a trilha.\nUse a chave para abrir.",
+          "image": "",
+          "keyRequired": 1,
+          "shortcutLevel": 0,
+          "rewards": {}
+        },
+        "blocked": true
+      },
+      {
+        "id": 8,
+        "label": "8",
+        "x": 780,
+        "y": 300,
+        "edges": [
+          9
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        }
+      },
+      {
+        "id": 9,
+        "label": "9",
+        "x": 1230,
+        "y": 430,
+        "edges": [
+          10
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        },
+        "checkpoint": true
+      },
+      {
+        "id": 10,
+        "label": "10",
+        "x": 1360,
+        "y": 520,
+        "edges": [
+          11
+        ],
+        "challenge": {
+          "type": "supplies",
+          "title": "Fonte limpa",
+          "text": "Água limpa e um canto seguro para respirar.",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {
+            "faith": 25
+          }
+        }
+      },
+      {
+        "id": 11,
+        "label": "11",
+        "x": 1470,
+        "y": 400,
+        "edges": [
+          12
+        ],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        }
+      },
+      {
+        "id": 12,
+        "label": "12",
+        "x": 1520,
+        "y": 240,
+        "edges": [],
+        "challenge": {
+          "type": "none",
+          "title": "",
+          "text": "",
+          "image": "",
+          "keyRequired": 0,
+          "shortcutLevel": 0,
+          "rewards": {}
+        },
+        "horde": true
+      }
+    ],
+    "nextId": 13,
+    "background": "",
+    "tiles": [],
+    "tileCells": [],
+    "tileSize": 256,
+    "hordeDelay": 45,
+    "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)"
+  }
+}

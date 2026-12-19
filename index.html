@@ -22,7 +22,7 @@
     header{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #293737;background:#111c1d;z-index:5}.brand{font:700 19px var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:9px;color:#f1f3e9}.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--lime);color:#15201b;border-radius:6px;font:700 13px var(--mono)}.header-divider{height:22px;border-left:1px solid #344344}.board-name{font:500 13px var(--mono);color:#d8dfd3;min-width:80px}.save-state{font:11px var(--mono);color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:#7d9a8b}.save-state.saving .save-dot{background:#ffbf69;animation:pulse .8s infinite alternate}.save-state.saved .save-dot{background:var(--lime)}.save-state.error{color:#ffad9a}.save-state.error .save-dot{background:#ff875d}@keyframes pulse{to{opacity:.35}}
     .header-actions{display:flex;gap:7px}.quiet-btn,.icon-btn,.tool-btn{border:1px solid #344344;background:#1a2929;border-radius:6px;min-height:34px;padding:0 11px;font-size:12px;color:#d9e0d7;transition:background .16s,border-color .16s}.quiet-btn:hover,.icon-btn:hover,.tool-btn:hover{background:#273a39;border-color:#536561}.quiet-btn.primary{background:var(--lime);border-color:var(--lime);color:#18211c;font-weight:700}.icon-btn{width:35px;padding:0;display:grid;place-items:center;font-size:16px}.workspace{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) 286px;position:relative}.rail{border-right:1px solid #293737;background:#121e1e;display:flex;flex-direction:column;align-items:center;padding:11px 7px;gap:8px;z-index:4}.tool-btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:17px;color:#aab8af}.tool-btn.active{background:#d8f36a;color:#18211c;border-color:#d8f36a}.rail-spacer{flex:1}.rail .tool-btn:disabled{opacity:.35;cursor:not-allowed}
     .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;left:0;top:0;width:1600px;height:1000px;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.opening-edge{stroke:#7d94a8;stroke-dasharray:7 6;opacity:.65}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.opening{width:38px;height:38px;border-style:dashed;border-color:#7d94a8;background:#1d2c33;color:#b9cddd;font-size:11px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}
-    .pawn-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #f6ffba;border-radius:50%;background:#d8f36ad9;color:#18211c;display:none;place-items:center;font-size:24px;z-index:3001;pointer-events:none;box-shadow:0 0 0 8px #d8f36a2e,0 8px 24px #07101099}.pawn-marker.show{display:grid}.mini-marker{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:grid;place-items:center;font-size:15px;z-index:2999;pointer-events:none;box-shadow:0 4px 14px #07101099}.horde-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:none;place-items:center;font-size:24px;z-index:3000;pointer-events:none;box-shadow:0 0 0 8px #ff875d2e,0 8px 24px #07101099;}.horde-marker.show{display:grid}.empty-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#b1beb2}.empty-note strong{display:block;font:600 19px var(--display);color:#edf0e5;margin-bottom:7px}.empty-note span{font-size:12px}.floating{position:absolute;z-index:6;display:flex;gap:6px;pointer-events:auto}.zoom-tools{right:14px;bottom:14px}.floating .icon-btn{width:44px;height:44px;min-height:44px;background:#111c1de8;pointer-events:auto;touch-action:manipulation}.fit-tools{left:14px;top:14px}.phase-tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#b9c6ba;background:#101a1bdc;border:1px solid #344344;border-radius:5px;padding:8px 11px;white-space:nowrap;z-index:3}.hint{position:absolute;bottom:17px;left:18px;font:10px var(--mono);color:#91a09c;background:#101a1bdc;padding:7px 9px;border-radius:4px;pointer-events:none;z-index:2}
+    .pawn-marker{position:absolute;width:76px;height:76px;transform:translate(-50%,-50%);display:none;z-index:3001;pointer-events:none;filter:drop-shadow(0 7px 12px #07101099)}.pawn-marker.show{display:block}.mini-marker{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:grid;place-items:center;font-size:15px;z-index:2999;pointer-events:none;box-shadow:0 4px 14px #07101099}.horde-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:none;place-items:center;font-size:24px;z-index:3000;pointer-events:none;box-shadow:0 0 0 8px #ff875d2e,0 8px 24px #07101099;}.horde-marker.show{display:grid}.empty-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#b1beb2}.empty-note strong{display:block;font:600 19px var(--display);color:#edf0e5;margin-bottom:7px}.empty-note span{font-size:12px}.floating{position:absolute;z-index:6;display:flex;gap:6px;pointer-events:auto}.zoom-tools{right:14px;bottom:14px}.floating .icon-btn{width:44px;height:44px;min-height:44px;background:#111c1de8;pointer-events:auto;touch-action:manipulation}.fit-tools{left:14px;top:14px}.phase-tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#b9c6ba;background:#101a1bdc;border:1px solid #344344;border-radius:5px;padding:8px 11px;white-space:nowrap;z-index:3}.hint{position:absolute;bottom:17px;left:18px;font:10px var(--mono);color:#91a09c;background:#101a1bdc;padding:7px 9px;border-radius:4px;pointer-events:none;z-index:2}
     aside{border-left:1px solid #293737;background:#152222;overflow:auto;z-index:4;padding:18px 17px 26px}.panel-heading{font:600 15px var(--display);color:#edf0e5;margin:0 0 5px}.panel-sub{font-size:11px;color:var(--muted);margin:0 0 18px}.section-title{font:500 10px var(--mono);text-transform:uppercase;color:#9daaa0;letter-spacing:.05em;margin:19px 0 9px;display:flex;align-items:center;justify-content:space-between}.field{display:grid;gap:6px;margin:0 0 12px}.field label{font-size:11px;color:#b7c3b9}.field input,.field textarea,.field select{background:#101b1c;border:1px solid #344344;border-radius:5px;color:#edf0e5;padding:9px 10px;font-size:12px;width:100%}.field textarea{resize:vertical;min-height:96px;line-height:1.45}.field input[type=file]{padding:7px;font-size:10px}.field input::placeholder,.field textarea::placeholder{color:#6e7c77}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #293737;font-size:11px;color:#c7d0c6}.toggle-row input{accent-color:var(--lime);width:15px;height:15px}.empty-panel{padding:18px 13px;border:1px dashed #3c4c49;border-radius:5px;color:#91a09c;font-size:11px;line-height:1.5;text-align:center}.node-summary{font:11px var(--mono);color:var(--lime);margin-bottom:13px}.panel-actions{display:flex;gap:7px;margin-top:12px}.panel-actions button{flex:1}.danger{color:#ff9a87;border-color:#70473d}
     footer{background:#111c1d;border-top:1px solid #293737;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;gap:12px;z-index:5}.mode-switch{display:inline-flex;background:#1a2929;border:1px solid #344344;border-radius:6px;padding:3px;gap:3px;width:max-content}.mode-switch button{border:0;background:transparent;color:#9eaca3;border-radius:4px;padding:7px 13px;font-size:11px}.mode-switch button.active{background:#d8f36a;color:#18211c;font-weight:700}.game-controls{display:flex;align-items:center;gap:9px}.roll-btn{background:var(--lime);color:#17211b;border:0;border-radius:6px;padding:10px 15px;font-weight:700;font-size:12px}.roll-btn:disabled{opacity:.5;cursor:default}.dice{display:flex;gap:5px}.die{width:37px;height:37px;border:1px solid #445552;background:#1b2b2a;border-radius:7px;display:grid;place-items:center;font:700 16px var(--display);cursor:pointer}.die.selected{border-color:var(--lime);background:var(--lime);color:#17211b;box-shadow:0 0 0 3px #d8f36a55;transform:scale(1.12)}.die{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}.node.forward,.node.backward{animation:reachablePulse 1s ease-in-out infinite alternate}@keyframes reachablePulse{from{box-shadow:0 0 0 4px #d8f36a33}to{box-shadow:0 0 0 10px #d8f36a66}}.die.used{opacity:.35;text-decoration:line-through}.turn-note{font:10px var(--mono);color:#91a09c;white-space:nowrap}.hud{justify-self:end;display:flex;align-items:center;gap:12px}.health{display:flex;align-items:center;gap:7px;font:10px var(--mono);white-space:nowrap}.health-track{width:80px;height:7px;border-radius:9px;background:#344344;overflow:hidden}.health-fill{height:100%;width:100%;background:#b4db73;transition:width .25s,background .25s}.inventory{display:flex;gap:7px}.inventory span{border:1px solid #344344;border-radius:4px;padding:6px 7px;font:10px var(--mono);color:#cad2c8;white-space:nowrap}
     dialog{border:1px solid #465752;border-radius:8px;padding:0;background:#172324;color:#e8ece2;max-width:min(520px,calc(100vw - 28px));width:100%;box-shadow:0 22px 90px #0009}dialog::backdrop{background:#071010bd;backdrop-filter:blur(3px)}.modal-head{padding:18px 20px 14px;border-bottom:1px solid #344344;display:flex;align-items:start;gap:14px}.modal-head h2{font:600 17px var(--display);margin:0}.modal-head p{font-size:11px;color:#91a09c;margin:5px 0 0}.modal-body{padding:16px 20px;max-height:min(65vh,520px);overflow:auto}.modal-foot{position:sticky;bottom:0;padding:12px 20px;border-top:1px solid #344344;background:#172324;display:flex;justify-content:flex-end;gap:8px}.close-x{margin-left:auto;background:transparent;border:0;color:#9eaca3;font-size:19px}.preview-image{width:100%;max-height:210px;object-fit:cover;border-radius:5px;margin:5px 0 12px}.preview-copy{font-size:13px;line-height:1.55;color:#d5ddd3;white-space:pre-wrap}.saved-list{display:grid;gap:8px}.saved-entry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #344344;border-radius:5px;padding:10px;gap:8px}.saved-entry strong{font:500 12px var(--mono)}.saved-entry small{display:block;color:#91a09c;font-size:10px;margin-top:4px}.entry-actions{display:flex;gap:5px}.backup-entry{padding:9px 0;border-bottom:1px solid #344344;display:flex;align-items:center;justify-content:space-between;font-size:11px}.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-10px);opacity:0;pointer-events:none;z-index:20;background:#e8eddf;color:#15201b;border-radius:5px;padding:10px 14px;font-size:12px;box-shadow:0 9px 24px #0005;transition:.2s}.toast.show{transform:translate(-50%,0);opacity:1}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status-message{color:#c6d6bc;font-size:11px;line-height:1.5;min-height:16px}
@@ -128,7 +128,7 @@
           <div class="tile-hover" id="tileHover"></div>
           <svg class="edges" id="edges" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
           <canvas id="hordeCanvas" width="1600" height="1000" aria-hidden="true"></canvas>
-          <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><div class="pawn-marker" id="pawnMarker" aria-hidden="true">♟</div>
+          <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><canvas class="pawn-marker" id="pawnMarker" width="152" height="152" aria-hidden="true"></canvas>
         </div>
         <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
         <div class="phase-tag" id="phaseTag">JOGO · aguardando os dados</div>
@@ -273,7 +273,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -354,13 +354,46 @@
       function findNode(id){return state.nodes.find(n=>n.id===Number(id))}
 
       function nodePos(id){const node=findNode(id);return node?{x:node.x,y:node.y}:null}
+      // Jogador com skin procedural top-down: corredor de cores vivas, distinto
+      // da massa. Correndo, braços e pernas balançam em oposição e o corpo
+      // inclina; parado, só uma respiração leve desenhada na fase atual.
+      // Na pausa cinzenta nada avança: a fase fica congelada onde parou.
+      function drawPlayerSkin(){
+        const canvas=$('pawnMarker');if(!canvas||!canvas.getContext)return;
+        const ctx=canvas.getContext('2d'),running=!!state.hordeAnimating;
+        const phase=state.playerAnimPhase||0,swing=running?Math.sin(phase):0;
+        const breath=running?0:Math.sin(phase)*.012;
+        ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.translate(76,76);ctx.scale(2,2);
+        // Halo claro para o jogador nunca se perder no meio da massa.
+        ctx.fillStyle='rgba(216,243,106,.20)';ctx.beginPath();ctx.arc(0,1,24+breath*40,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='rgba(246,255,186,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,1,23,0,Math.PI*2);ctx.stroke();
+        ctx.rotate(state.playerAngle||0);
+        ctx.fillStyle='rgba(0,0,0,.30)';ctx.beginPath();ctx.ellipse(-2,5,17,11,0,0,Math.PI*2);ctx.fill();
+        const limb=(x1,y1,x2,y2,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+        // Pernas alternadas (calça azul, tênis claros) e braços em oposição.
+        limb(-3,-5,-13-swing*7,-10-swing*3,'#2456a6',5.5);
+        limb(-3,5,-13+swing*7,10+swing*3,'#2456a6',5.5);
+        ctx.fillStyle='#f6ffba';
+        ctx.beginPath();ctx.ellipse(-15-swing*7,-10-swing*3,4.4,3,swing*.5,0,Math.PI*2);ctx.fill();
+        ctx.beginPath();ctx.ellipse(-15+swing*7,10+swing*3,4.4,3,-swing*.5,0,Math.PI*2);ctx.fill();
+        limb(2,-8,11+swing*6,-14+swing*2,'#d99a68',4.6);
+        limb(2,8,11-swing*6,14-swing*2,'#d99a68',4.6);
+        // Mochila e tronco vivo (camiseta amarela com faixa), cabeça com cabelo.
+        ctx.fillStyle='#0e7c86';ctx.beginPath();ctx.ellipse(-6,0,7.5,9.5,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.ellipse(1,0,10+breath*30,11,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#ff6b35';ctx.beginPath();ctx.ellipse(0,0,4.5,10.5,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#e8b083';ctx.beginPath();ctx.arc(9,0,7,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#3a2417';ctx.beginPath();ctx.arc(7.5,0,6.4,Math.PI*.55,Math.PI*1.45);ctx.fill();
+        ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(13,-3,1.5,0,Math.PI*2);ctx.arc(13,3,1.5,0,Math.PI*2);ctx.fill();
+      }
       function updateMarkers(){
         const inGame=state.mode==='game';
         const pawnPoint=inGame?(state.pawnPos||nodePos(state.pawn)):null;
         const hordePoint=inGame?(state.hordePos||nodePos(state.horde)):null;
         const pawnMarker=$('pawnMarker'),hordeMarker=$('hordeMarker');
         pawnMarker.classList.toggle('show',!!pawnPoint);
-        if(pawnPoint){pawnMarker.style.left=pawnPoint.x+'px';pawnMarker.style.top=pawnPoint.y+'px'}
+        if(pawnPoint){pawnMarker.style.left=pawnPoint.x+'px';pawnMarker.style.top=pawnPoint.y+'px';drawPlayerSkin()}
         hordeMarker.classList.toggle('show',!!hordePoint&&clampHordeConfig(state.hordeConfig).count<=0);
         if(hordePoint){hordeMarker.style.left=hordePoint.x+'px';hordeMarker.style.top=hordePoint.y+'px'}
         const minis=$('miniMarkers');minis.replaceChildren();
@@ -802,7 +835,7 @@
             lateral:(Math.random()*2-1)*cfg.halfWidth*.92,
             speedMult:.85+Math.random()*.35,
             explorer:Math.random()*100<cfg.splitPercent,
-            skinIndex:Math.random()<.08?3:Math.floor(Math.random()*3),
+            skinIndex:Math.random()<.08?3:Math.floor(Math.random()*3),stopOffset:10+Math.random()*85,
             wobblePhase:Math.random()*Math.PI*2,x:0,y:0,angle:0
           };
           placeZombie(z);zombies.push(z);
@@ -810,7 +843,7 @@
         zombiePoolKey=`${cfg.count}|${state.horde}`;
         drawHordeMass();
       }
-      function updateHordeMass(dt,targetId,speedFactor=1,gate={}){
+      function updateHordeMass(dt,targetId,speedFactor=1){
         const cfg=clampHordeConfig(state.hordeConfig);
         if(!zombies.length||dt<=0)return;
         const step=Math.min(dt,.05);
@@ -846,21 +879,14 @@
           if(z.lateral<-maxLat)z.lateral=-maxLat-(z.lateral+maxLat)*cfg.wallBounce*.2;
           z.lateral=Math.max(-maxLat,Math.min(maxLat,z.lateral));
           // Casa bloqueada à frente: represado antes de entrar, esperando abrir.
-          if(!hordePassable(z.to)&&z.to!==targetId)z.dist=Math.min(z.dist,seg.len-Math.min(14,seg.len*.2));
+          if(!hordePassable(z.to)&&z.to!==targetId)z.dist=Math.min(z.dist,Math.max(0,seg.len-(z.stopOffset||24)));
           if(z.dist>=seg.len){
             const arrived=z.to;
             const next=chooseHordeNextNode(arrived,z.from,targetId,z.explorer);
-            // Ninguém ultrapassa a frente lógica pela rota principal; o
-            // explorador só passa pela bifurcação, para o outro caminho.
-            const distToTarget=hordeDistancesTo(targetId);
-            const frontGate=gate.frontNode!=null&&arrived===gate.frontNode&&next!==arrived&&(!z.explorer||(distToTarget.get(next)??Infinity)<(distToTarget.get(arrived)??Infinity));
-            if(arrived===targetId||frontGate){
-              // Frente principal não passa da frente lógica; quem chega ao
-              // jogador represado nele, sem atravessar e se espalhar além.
-              z.dist=seg.len-Math.min(10,seg.len*.15);
-            }else if(next===arrived){
-              // Represado: bloqueio à frente ou beco. Fica encostado, esperando abrir.
-              z.dist=seg.len-Math.min(14,seg.len*.2);
+            if(next===arrived){
+              // Bloqueio ou beco: para espalhado atrás do obstáculo, cada um
+              // no seu ponto — sem empilhar todos no mesmo canto.
+              z.dist=Math.max(0,seg.len-(z.stopOffset||24));
             }else{
               z.prev=z.from;z.from=arrived;z.to=next;z.dist=Math.min(z.dist-seg.len,20);
             }
@@ -955,8 +981,13 @@
             if(token!==state.hordeTurnToken||state.mode!=='game'){finish({cancelled:true});return}
             const t=Math.min(1,(now-started)/duration);
             const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
-            if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor,{frontNode:hordePath.length?hordePath[hordePath.length-1]:null});
+            if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor);
+            const prevPawnPos=state.pawnPos;
             state.pawnPos=pointAlong(playerPoints,playerLen*t);
+            if(prevPawnPos&&state.pawnPos){
+              const dx=state.pawnPos.x-prevPawnPos.x,dy=state.pawnPos.y-prevPawnPos.y,moved=Math.hypot(dx,dy);
+              if(moved>.01){state.playerAngle=Math.atan2(dy,dx);state.playerAnimPhase=(state.playerAnimPhase||0)+moved/9}else state.playerAnimPhase=(state.playerAnimPhase||0)+dt*2.2
+            }
             if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*t);
             miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*t)});
             if(collide&&state.pawnPos){
@@ -1019,9 +1050,10 @@
         state.miniHordes=[];state.miniHordePos=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
         state.turnNumber=1;state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
         state.checkpoint=checkpointSnapshot();
-        const hordeEndIndex=Math.max(0,route.length-1-3);
-        const travel=Math.min(8,hordeEndIndex);
-        const playerStartIndex=route.length-1-travel,hordeStartIndex=hordeEndIndex-travel;
+        const travel=Math.min(8,route.length-1);
+        const playerStartIndex=route.length-1-travel,hordeStartIndex=0;
+        const cfg=clampHordeConfig(state.hordeConfig);
+        const hordeTravel=Math.max(0,Math.min(route.length-1,Math.round(travel*cfg.baseSpeed/Math.max(1,cfg.runSpeed))));
         state.pawn=route[playerStartIndex];state.pawnPos=nodePos(state.pawn);
         state.horde=route[hordeStartIndex];state.hordePos=nodePos(state.horde);
         if(route.length<2||state.horde===state.pawn){state.pawn=start.id;state.pawnPos=nodePos(start.id);placeHordeBehind(start.id)}
@@ -1029,15 +1061,16 @@
         $('gameLog').textContent='Abertura: você já está correndo, e a horda vem atrás. Fuja para o nó 1!';
         render();frameHordeAndPlayer();scheduleGameProgressSave();
         if(travel>0){
-          const result=await animateRun({playerPath:route.slice(playerStartIndex),hordePathOverride:route.slice(hordeStartIndex,hordeEndIndex+1),phase:'intro',collide:false});
+          const result=await animateRun({playerPath:route.slice(playerStartIndex),hordePathOverride:route.slice(hordeStartIndex,hordeStartIndex+hordeTravel+1),phase:'intro',collide:false});
           if(result.cancelled||state.mode!=='game')return;
         }
         state.pawn=start.id;state.pawnPos=nodePos(start.id);
-        if(route.length>=4){state.horde=route[hordeEndIndex];state.hordePos=nodePos(state.horde)}
-        else placeHordeBehind(start.id);
-        resetHordeMass();
+        // Pausou: a massa congela exatamente onde estiver, sem reancorar
+        // nem forçar distância exata atrás do jogador.
+        if(route.length<2)placeHordeBehind(start.id);
         state.turnPhase='player';state.hordeAnimating=false;
-        $('gameLog').textContent='Faça seu movimento — comece o jogo. Role os dados e fuja: a horda está 3 casas atrás.';
+        const openingDist=hordeDistance();
+        $('gameLog').textContent=`Faça seu movimento — comece o jogo. Role os dados e fuja${openingDist==null?'':`: a horda está a ${openingDist} casa${openingDist===1?'':'s'} atrás`}.`;
         toast('Faça seu movimento — comece o jogo');
         render();framePlayerPlanning();scheduleGameProgressSave();
       }

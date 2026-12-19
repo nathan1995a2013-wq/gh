@@ -79,6 +79,107 @@
     }
     @media(max-width:850px) and (max-height:500px){.app{min-height:0;grid-template-rows:48px minmax(0,1fr) 76px}}
   </style>
+</head>
+<body class="player-mode">
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brand-mark">R</span> Rastro</div>
+      <span class="header-divider"></span>
+      <div class="board-name" id="boardName">Rastro</div>
+      <div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveLabel">salvo</span></div>
+      <div class="header-actions">
+        <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
+        <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
+        <button class="quiet-btn primary" id="publishBtn" title="Publicar este tabuleiro no link do jogo">Publicar no link do jogo</button>
+        <button class="quiet-btn wide" id="exportJogoBtn" title="Baixar o jogo.json (alternativa manual)">Exportar jogo.json</button>
+        <button class="quiet-btn wide" id="tilesBtn" title="Construir cenário com tiles PNG">Tiles</button>
+        <button class="quiet-btn wide" id="importBtn" title="Importar tabuleiro JSON">Importar</button>
+        <button class="quiet-btn wide" id="exportBtn" title="Exportar tabuleiro JSON">Exportar</button>
+        <button class="quiet-btn" id="savedBtn" title="Tabuleiros salvos">Tabuleiros</button>
+        <button class="icon-btn" id="panelToggle" title="Abrir painel" aria-label="Abrir painel" aria-expanded="false">☷</button>
+      </div>
+      <input type="file" id="tilesFile" accept="image/png,.png" multiple hidden>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </header>
+    <main class="workspace" id="workspace">
+      <nav class="rail" aria-label="Ferramentas do tabuleiro">
+        <button class="tool-btn active" id="selectTool" title="Selecionar e conectar (V)">⌖</button>
+        <button class="tool-btn" id="tileTool" title="Pintar cenário com tiles">▦</button>
+        <button class="tool-btn" id="challengeTool" title="Desafio do nó selecionado">✦</button>
+        <button class="tool-btn" id="hordeTool" title="Marcar casa de horda">☠</button>
+        <span class="rail-spacer"></span>
+        <button class="tool-btn" id="undoBtn" title="Desfazer (Ctrl+Z)" disabled>↶</button>
+        <button class="tool-btn" id="redoBtn" title="Refazer (Ctrl+Shift+Z)" disabled>↷</button>
+        <button class="tool-btn" id="deleteBtn" title="Excluir nó (Delete)" disabled>⌫</button>
+      </nav>
+      <section class="board-area" id="boardArea" aria-label="Tabuleiro">
+        <div class="map-world" id="mapWorld">
+          <div class="map-bg" id="mapBg"></div>
+          <div class="map-tiles" id="mapTiles"></div>
+          <div class="tile-hover" id="tileHover"></div>
+          <svg class="edges" id="edges" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+          <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><div class="pawn-marker" id="pawnMarker" aria-hidden="true">♟</div>
+        </div>
+        <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
+        <div class="phase-tag" id="phaseTag">JOGO · aguardando os dados</div>
+        <div class="floating zoom-tools"><button class="icon-btn" id="fitBtn" title="Encaixar tabuleiro" aria-label="Encaixar tabuleiro">⤢</button><button class="icon-btn" id="zoomOut" title="Diminuir zoom" aria-label="Diminuir zoom">−</button><button class="icon-btn" id="zoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button></div>
+        <div class="hint" id="boardHint">Selecione uma casa iluminada para mover</div>
+      </section>
+      <aside id="sidePanel">
+        <div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
+        <div id="editorPanel">
+          <div class="mobile-editor-actions" aria-label="Ações do editor">
+            <button class="quiet-btn primary" id="mobileTestBoardBtn">▶ Testar este tabuleiro</button>
+            <button class="quiet-btn" id="mobileNewBoardBtn">＋ Novo tabuleiro</button>
+            <div class="mobile-action-grid">
+              <button class="quiet-btn" id="mobileSavedBtn">Tabuleiros</button>
+              <button class="quiet-btn" id="mobileTilesBtn">Tiles</button>
+              <button class="quiet-btn" id="mobileImportBtn">Importar</button>
+              <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
+            </div>
+            <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
+            <button class="quiet-btn" id="mobileExportJogoBtn">Exportar jogo.json</button>
+            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Você cria os nós de abertura -10 até 0 e depois o 1: o jogo já começa correndo por eles até o nó 1. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
+          </div>
+          <h1 class="panel-heading">Percurso</h1>
+          <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
+          <p class="test-board-note">Você cria os nós de abertura <strong>-10 até 0</strong> e depois o <strong>1</strong>: o jogador já começa correndo por eles, com a horda atrás, e para no nó 1 para o primeiro movimento. Pode arrastar esses nós como os outros. ▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
+          <p class="publish-state" id="publishState"></p>
+          <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
+          <div class="section-title">Desafio</div>
+          <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
+          <button class="quiet-btn" id="copyModelBtn" style="width:100%;margin-top:7px">Copiar modelo JSON</button>
+          <div class="section-title">Partida</div>
+          <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><p class="panel-sub">A horda já nasce visível atrás do jogador e nunca joga dados: ela é a morte, constante. A cada turno o jogo pausa para o jogador rolar e escolher; ao decidir, os dois correm ao mesmo tempo e ela avança esses passos pela rota mais curta (metade em cada dado). Mini-hordas andam metade dos passos (arredondando para cima).</p>
+          <div class="status-message" id="sideMessage"></div>
+        </div>
+        <div id="gamePanel">
+          <h1 class="panel-heading">Estado da partida</h1>
+          <p class="panel-sub">O jogo pausa para você rolar e escolher; ao decidir, você e a horda correm ao mesmo tempo.</p>
+          <div class="section-title">Objetivo</div>
+          <div class="empty-panel" id="gameObjective">Avance pelo percurso e alcance os checkpoints ⚑.</div>
+          <div class="section-title">Especiais</div>
+          <div class="panel-actions"><button class="quiet-btn" id="shieldSpecial">Fé <span id="faithValue">0</span></button><button class="quiet-btn" id="swordSpecial">Espada <span id="swordValue">0</span></button></div>
+          <div class="panel-actions"><button class="quiet-btn" id="shoeSpecial">Calçado <span id="shoeValue">0</span></button><button class="quiet-btn" id="checkpointBtn">⚑ Voltar ao checkpoint</button></div><div class="panel-actions"><button class="quiet-btn danger" id="restartGame">Começar de novo</button></div><div class="status-message" id="checkpointInfo"></div>
+          <div class="section-title">Bolsa</div>
+          <div class="empty-panel" id="inventoryDetail">Nenhum item coletado.</div>
+          <div class="section-title">Registro</div>
+          <div class="status-message" id="gameLog">Aguardando início da partida.</div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode" title="Testar o tabuleiro atual">▶ Testar</button></div>
+      <div class="game-controls"><button class="roll-btn" id="rollBtn">Rolar dados</button><div class="dice"><button type="button" class="die" id="die1" title="Selecionar dado 1" aria-label="Selecionar dado 1" aria-pressed="false">·</button><button type="button" class="die" id="die2" title="Selecionar dado 2" aria-label="Selecionar dado 2" aria-pressed="false">·</button></div><button class="quiet-btn" id="passDieBtn" title="Passar o dado selecionado" disabled>Passar dado</button><span class="turn-note" id="turnNote">Crie uma trilha para jogar</span></div>
+      <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
+    </footer>
+  </div>
+  <dialog id="modal">
+    <div class="modal-head"><div><h2 id="modalTitle">Título</h2><p id="modalSub"></p></div><button class="close-x" id="modalClose" aria-label="Fechar">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
 <script>window.RASTRO_JOGO={
   "version": "demo-4",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
@@ -745,107 +846,6 @@
     "openingVersion": 1
   }
 };window.RASTRO_ADMIN=true;</script>
-</head>
-<body class="player-mode">
-  <div class="app">
-    <header>
-      <div class="brand"><span class="brand-mark">R</span> Rastro</div>
-      <span class="header-divider"></span>
-      <div class="board-name" id="boardName">Rastro</div>
-      <div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveLabel">salvo</span></div>
-      <div class="header-actions">
-        <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
-        <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
-        <button class="quiet-btn primary" id="publishBtn" title="Publicar este tabuleiro no link do jogo">Publicar no link do jogo</button>
-        <button class="quiet-btn wide" id="exportJogoBtn" title="Baixar o jogo.json (alternativa manual)">Exportar jogo.json</button>
-        <button class="quiet-btn wide" id="tilesBtn" title="Construir cenário com tiles PNG">Tiles</button>
-        <button class="quiet-btn wide" id="importBtn" title="Importar tabuleiro JSON">Importar</button>
-        <button class="quiet-btn wide" id="exportBtn" title="Exportar tabuleiro JSON">Exportar</button>
-        <button class="quiet-btn" id="savedBtn" title="Tabuleiros salvos">Tabuleiros</button>
-        <button class="icon-btn" id="panelToggle" title="Abrir painel" aria-label="Abrir painel" aria-expanded="false">☷</button>
-      </div>
-      <input type="file" id="tilesFile" accept="image/png,.png" multiple hidden>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </header>
-    <main class="workspace" id="workspace">
-      <nav class="rail" aria-label="Ferramentas do tabuleiro">
-        <button class="tool-btn active" id="selectTool" title="Selecionar e conectar (V)">⌖</button>
-        <button class="tool-btn" id="tileTool" title="Pintar cenário com tiles">▦</button>
-        <button class="tool-btn" id="challengeTool" title="Desafio do nó selecionado">✦</button>
-        <button class="tool-btn" id="hordeTool" title="Marcar casa de horda">☠</button>
-        <span class="rail-spacer"></span>
-        <button class="tool-btn" id="undoBtn" title="Desfazer (Ctrl+Z)" disabled>↶</button>
-        <button class="tool-btn" id="redoBtn" title="Refazer (Ctrl+Shift+Z)" disabled>↷</button>
-        <button class="tool-btn" id="deleteBtn" title="Excluir nó (Delete)" disabled>⌫</button>
-      </nav>
-      <section class="board-area" id="boardArea" aria-label="Tabuleiro">
-        <div class="map-world" id="mapWorld">
-          <div class="map-bg" id="mapBg"></div>
-          <div class="map-tiles" id="mapTiles"></div>
-          <div class="tile-hover" id="tileHover"></div>
-          <svg class="edges" id="edges" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
-          <div id="nodes"></div><div id="miniMarkers"></div><div class="horde-marker" id="hordeMarker" aria-hidden="true">☠</div><div class="pawn-marker" id="pawnMarker" aria-hidden="true">♟</div>
-        </div>
-        <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
-        <div class="phase-tag" id="phaseTag">JOGO · aguardando os dados</div>
-        <div class="floating zoom-tools"><button class="icon-btn" id="fitBtn" title="Encaixar tabuleiro" aria-label="Encaixar tabuleiro">⤢</button><button class="icon-btn" id="zoomOut" title="Diminuir zoom" aria-label="Diminuir zoom">−</button><button class="icon-btn" id="zoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button></div>
-        <div class="hint" id="boardHint">Selecione uma casa iluminada para mover</div>
-      </section>
-      <aside id="sidePanel">
-        <div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
-        <div id="editorPanel">
-          <div class="mobile-editor-actions" aria-label="Ações do editor">
-            <button class="quiet-btn primary" id="mobileTestBoardBtn">▶ Testar este tabuleiro</button>
-            <button class="quiet-btn" id="mobileNewBoardBtn">＋ Novo tabuleiro</button>
-            <div class="mobile-action-grid">
-              <button class="quiet-btn" id="mobileSavedBtn">Tabuleiros</button>
-              <button class="quiet-btn" id="mobileTilesBtn">Tiles</button>
-              <button class="quiet-btn" id="mobileImportBtn">Importar</button>
-              <button class="quiet-btn" id="mobileExportBtn">Exportar</button>
-            </div>
-            <button class="quiet-btn primary" id="mobilePublishBtn">Publicar no link do jogo</button>
-            <button class="quiet-btn" id="mobileExportJogoBtn">Exportar jogo.json</button>
-            <p class="mobile-editor-hint">Toque no tabuleiro para criar nós; toque em dois nós para conectá-los. Arraste o fundo para mover e use dois dedos ou os botões de zoom. Segure um nó para movê-lo. Os nós -10 até 0 são a abertura: o jogo já começa correndo por eles até o nó 1. Para testar o tabuleiro que você está criando, toque em ▶ Testar este tabuleiro aqui no editor. Para qualquer pessoa jogar pelo link do jogo, toque em Publicar no link do jogo.</p>
-          </div>
-          <h1 class="panel-heading">Percurso</h1>
-          <p class="panel-sub">Construa as trilhas e configure os eventos.</p>
-          <p class="test-board-note">Os nós <strong>-10 até 0</strong> são a abertura: o jogador já começa correndo por eles, com a horda atrás, e para no nó 1 para o primeiro movimento. Você pode arrastar esses nós como os outros. ▶ <strong>Testar este tabuleiro</strong> joga o que você está criando, sem sair do editor. <strong>Publicar no link do jogo</strong> coloca este tabuleiro no link público: qualquer pessoa que abrir o link joga ele.</p>
-          <p class="publish-state" id="publishState"></p>
-          <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
-          <div class="section-title">Desafio</div>
-          <button class="quiet-btn" id="exampleBtn" style="width:100%">Usar exemplo de desafio</button>
-          <button class="quiet-btn" id="copyModelBtn" style="width:100%;margin-top:7px">Copiar modelo JSON</button>
-          <div class="section-title">Partida</div>
-          <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><p class="panel-sub">A horda já nasce visível atrás do jogador e nunca joga dados: ela é a morte, constante. A cada turno o jogo pausa para o jogador rolar e escolher; ao decidir, os dois correm ao mesmo tempo e ela avança esses passos pela rota mais curta (metade em cada dado). Mini-hordas andam metade dos passos (arredondando para cima).</p>
-          <div class="status-message" id="sideMessage"></div>
-        </div>
-        <div id="gamePanel">
-          <h1 class="panel-heading">Estado da partida</h1>
-          <p class="panel-sub">O jogo pausa para você rolar e escolher; ao decidir, você e a horda correm ao mesmo tempo.</p>
-          <div class="section-title">Objetivo</div>
-          <div class="empty-panel" id="gameObjective">Avance pelo percurso e alcance os checkpoints ⚑.</div>
-          <div class="section-title">Especiais</div>
-          <div class="panel-actions"><button class="quiet-btn" id="shieldSpecial">Fé <span id="faithValue">0</span></button><button class="quiet-btn" id="swordSpecial">Espada <span id="swordValue">0</span></button></div>
-          <div class="panel-actions"><button class="quiet-btn" id="shoeSpecial">Calçado <span id="shoeValue">0</span></button><button class="quiet-btn" id="checkpointBtn">⚑ Voltar ao checkpoint</button></div><div class="panel-actions"><button class="quiet-btn danger" id="restartGame">Começar de novo</button></div><div class="status-message" id="checkpointInfo"></div>
-          <div class="section-title">Bolsa</div>
-          <div class="empty-panel" id="inventoryDetail">Nenhum item coletado.</div>
-          <div class="section-title">Registro</div>
-          <div class="status-message" id="gameLog">Aguardando início da partida.</div>
-        </div>
-      </aside>
-    </main>
-    <footer>
-      <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode" title="Testar o tabuleiro atual">▶ Testar</button></div>
-      <div class="game-controls"><button class="roll-btn" id="rollBtn">Rolar dados</button><div class="dice"><button type="button" class="die" id="die1" title="Selecionar dado 1" aria-label="Selecionar dado 1" aria-pressed="false">·</button><button type="button" class="die" id="die2" title="Selecionar dado 2" aria-label="Selecionar dado 2" aria-pressed="false">·</button></div><button class="quiet-btn" id="passDieBtn" title="Passar o dado selecionado" disabled>Passar dado</button><span class="turn-note" id="turnNote">Crie uma trilha para jogar</span></div>
-      <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
-    </footer>
-  </div>
-  <dialog id="modal">
-    <div class="modal-head"><div><h2 id="modalTitle">Título</h2><p id="modalSub"></p></div><button class="close-x" id="modalClose" aria-label="Fechar">×</button></div>
-    <div class="modal-body" id="modalBody"></div>
-    <div class="modal-foot" id="modalFoot"></div>
-  </dialog>
-  <div class="toast" id="toast" role="status"></div>
   <script>
     (()=>{
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
@@ -913,7 +913,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:1,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -922,51 +922,16 @@
         return{hordeEntryTurns:entry,hordeStepsPerTurn:clampHordeSteps(obj.hordeStepsPerTurn)};
       }
 
-      const OPENING_FIRST=-10,OPENING_LAST=0,RUN_SPEED=380;
+      const OPENING_FIRST=-10,OPENING_LAST=0,RUN_SPEED=190;
       function isOpeningNode(node){return !!node&&(node.opening===true||(Number(node.id)>=OPENING_FIRST&&Number(node.id)<=OPENING_LAST))}
-      function openingNodes(){const wave=[0,-34,-48,-34,0,34,48,34,0,-20,0];const nodes=[];for(let id=OPENING_FIRST;id<=OPENING_LAST;id++){nodes.push({id,label:String(id),x:110+(id-OPENING_FIRST)*105,y:600+wave[id-OPENING_FIRST],edges:id<OPENING_LAST?[id+1]:[],opening:true,challenge:{type:'none',title:'',text:'',image:'',rewards:{}}})}return nodes}
-      function ensureOpeningNodes(board){
-        if(!board||!Array.isArray(board.nodes)||!board.nodes.length||board.openingVersion)return false;
-        const byId=new Map(board.nodes.map(n=>[Number(n.id),n]));
-        const anchor=byId.get(1)||board.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id)[0]||board.nodes.slice().sort((a,b)=>a.id-b.id)[0];
-        if(!anchor)return false;
-        // Direção de volta: do nó seguinte para a âncora, para a abertura
-        // nascer atrás do início da pista que ele já desenhou.
-        const next=(anchor.edges||[]).map(id=>byId.get(Number(id))).find(Boolean)||board.nodes.filter(n=>Number(n.id)>Number(anchor.id)).sort((a,b)=>a.id-b.id)[0];
-        let dirX=-1,dirY=.25;
-        if(next){dirX=anchor.x-next.x;dirY=anchor.y-next.y;const len=Math.hypot(dirX,dirY)||1;dirX/=len;dirY/=len}
-        let point={x:anchor.x,y:anchor.y};
-        const placed=new Map();
-        for(let id=OPENING_LAST;id>=OPENING_FIRST;id--){
-          if(byId.has(id)){point={x:byId.get(id).x,y:byId.get(id).y};continue}
-          let candidate=null;
-          for(let attempt=0;attempt<8&&!candidate;attempt++){
-            const x=point.x+dirX*95,y=point.y+dirY*95;
-            if(x>=70&&x<=1530&&y>=70&&y<=930)candidate={x:Math.round(x),y:Math.round(y)};
-            else{if(x<70||x>1530)dirX=-dirX;if(y<70||y>930)dirY=-dirY;const len=Math.hypot(dirX,dirY)||1;dirX/=len;dirY/=len}
-          }
-          if(!candidate)candidate={x:Math.max(70,Math.min(1530,Math.round(point.x+dirX*95))),y:Math.max(70,Math.min(930,Math.round(point.y+dirY*95)))};
-          placed.set(id,candidate);point=candidate;
-          // Curva leve para a abertura não retraçar a pista ao rebater na borda.
-          const angle=.16,cos=Math.cos(angle),sin=Math.sin(angle);const rx=dirX*cos-dirY*sin,ry=dirX*sin+dirY*cos;dirX=rx;dirY=ry;
-        }
-        for(let id=OPENING_FIRST;id<=OPENING_LAST;id++){
-          let node=byId.get(id);
-          if(!node){const pos=placed.get(id);node={id,label:String(id),x:pos.x,y:pos.y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};board.nodes.push(node);byId.set(id,node)}
-          node.opening=true;if(node.label==null||node.label==='')node.label=String(id);
-          const target=id<OPENING_LAST?id+1:Number(anchor.id);
-          if(target!==id){node.edges=[...new Set([...(node.edges||[]).map(Number),target])]}
-        }
-        board.nodes.sort((a,b)=>a.id-b.id);
-        board.openingVersion=1;
-        return true;
-      }
-      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:state.nextId,background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeStepsPerTurn:state.hordeStepsPerTurn,boardTitle:state.boardTitle,demoVersion:state.demoVersion,openingVersion:state.openingVersion||1})}
+      function nextNodeId(nodes=state.nodes){return nodes.length?Math.max(...nodes.map(n=>Number(n.id)||0))+1:OPENING_FIRST}
+      function normalizeOpening(board){if(!board||!Array.isArray(board.nodes))return;board.nodes.forEach(n=>{if(Number(n.id)>=OPENING_FIRST&&Number(n.id)<=OPENING_LAST){n.opening=true;if(n.label==null||n.label==='')n.label=String(n.id)}})}
+      function snapshot(){return JSON.stringify({nodes:state.nodes,nextId:nextNodeId(),background:state.background,tiles:state.tiles,tileCells:state.tileCells,tileSize:state.tileSize,hordeStepsPerTurn:state.hordeStepsPerTurn,boardTitle:state.boardTitle,demoVersion:state.demoVersion,openingVersion:state.openingVersion||1})}
       function setSaveStatus(status,label){state.saveStatus=status;$('saveState').className=`save-state ${status}`;$('saveLabel').textContent=label}
       function reportSaveError(error){console.error('Falha ao salvar o tabuleiro:',error);setSaveStatus('error','falha ao salvar');toast(error?.name==='QuotaExceededError'?'Falha ao salvar. Verifique o espaço disponível no navegador.':'Falha ao acessar o armazenamento do navegador. Seus dados não foram confirmados como salvos.')}
       function pushHistorySnapshot(value){if(state.history[state.history.length-1]!==value)state.history.push(value);if(state.history.length>60)state.history.shift();state.future=[];updateHistoryButtons()}
       function pushHistory(){pushHistorySnapshot(snapshot())}
-      function restore(data,save=true){const obj=typeof data==='string'?JSON.parse(data):data;ensureOpeningNodes(obj);state.nodes=obj.nodes||[];state.openingVersion=obj.openingVersion||1;state.nextId=Math.max(1,Number(obj.nextId)||1,state.nodes.reduce((n,x)=>Math.max(n,(Number(x.id)||0)+1),1));state.background=obj.background||'';state.tiles=obj.tiles||[];state.tileCells=obj.tileCells||[];state.tileSize=[64,128,256,512].includes(Number(obj.tileSize))?Number(obj.tileSize):256;Object.assign(state,migrateHordeSettings(obj));state.boardTitle=obj.boardTitle||'Novo tabuleiro';state.demoVersion=obj.demoVersion||null;state.demoSnapshot=null;const lastNode=state.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id).pop()||state.nodes[state.nodes.length-1];state.origin=lastNode?lastNode.id:null;state.selected=state.origin;state.connectArmed=false;if(state.selectedTile!=null&&state.selectedTile!=='eraser'&&!state.tiles.some(t=>t.id===state.selectedTile))state.selectedTile=null;if(save&&state.isEditor){render();scheduleSave()}else render()}
+      function restore(data,save=true){const obj=typeof data==='string'?JSON.parse(data):data;normalizeOpening(obj);state.nodes=obj.nodes||[];state.openingVersion=obj.openingVersion||1;state.nextId=nextNodeId(state.nodes);state.background=obj.background||'';state.tiles=obj.tiles||[];state.tileCells=obj.tileCells||[];state.tileSize=[64,128,256,512].includes(Number(obj.tileSize))?Number(obj.tileSize):256;Object.assign(state,migrateHordeSettings(obj));state.boardTitle=obj.boardTitle||'Novo tabuleiro';state.demoVersion=obj.demoVersion||null;state.demoSnapshot=null;const lastNode=state.nodes.slice().sort((a,b)=>a.id-b.id).pop();state.origin=lastNode?lastNode.id:null;state.selected=state.origin;state.connectArmed=false;if(state.selectedTile!=null&&state.selectedTile!=='eraser'&&!state.tiles.some(t=>t.id===state.selectedTile))state.selectedTile=null;if(save&&state.isEditor){render();scheduleSave()}else render()}
       function updateHistoryButtons(){$('undoBtn').disabled=!state.history.length;$('redoBtn').disabled=!state.future.length;$('deleteBtn').disabled=state.selected==null}
       function undo(){if(!state.history.length)return;state.future.push(snapshot());restore(state.history.pop());updateHistoryButtons()}
       function redo(){if(!state.future.length)return;state.history.push(snapshot());restore(state.future.pop());updateHistoryButtons()}
@@ -1023,12 +988,12 @@
       }
       function render(){
         applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');renderTiles();if(document.activeElement!==$('hordeStepsPerTurn'))$('hordeStepsPerTurn').value=state.hordeStepsPerTurn;updateMarkers();
-        const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Clique no tabuleiro para criar o primeiro nó':'Volte mais tarde.';
+        const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Toque para criar o nó -10: desenhe a abertura -10 até 0, depois o 1':'Volte mais tarde.';
         state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
         state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(1000+Math.round(node.y));el.title=`Nó ${node.label||node.id}`;if(isOpeningNode(node))el.classList.add('opening');if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind)el.classList.add(kind);else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&!state.hordeAnimating&&state.pawn===node.id)el.classList.add('pawn');if(!state.hordeAnimating&&state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
         const hordeDist=state.mode==='game'?hordeDistance():null,hordeStatus=state.horde!=null?(hordeDist===0?'a horda alcançou você':hordeDist==null?'horda sem rota até você':`horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'a horda está atrás de você';
-        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · clique para criar o primeiro nó'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.dice?'SEU TURNO · PAUSADO — escolha o movimento':'SEU TURNO · PAUSADO — faça seu movimento');
-        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o próximo nó nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o primeiro nó'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`Jogo pausado para planejar · ${hordeStatus}`);
+        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó ${nextNodeId()} conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · crie a abertura -10 até 0'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.dice?'SEU TURNO · PAUSADO — escolha o movimento':'SEU TURNO · PAUSADO — faça seu movimento');
+        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o nó ${nextNodeId()} nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o nó -10: crie a abertura -10 até 0, o 1 é onde o jogador para'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`Jogo pausado para planejar · ${hordeStatus}`);
         $('mobileDrawerTitle').textContent=state.mode==='editor'?'Ferramentas do editor':'Estado da partida';
         $('editorPanel').hidden=state.mode!=='editor';$('gamePanel').hidden=state.mode!=='game';$('editorMode').classList.toggle('active',state.mode==='editor');$('gameMode').classList.toggle('active',state.mode==='game');
         const playerTurn=state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating;
@@ -1127,9 +1092,9 @@
         $('tileHover').style.top=(70+(cell.gx+cell.gy)*size/4-size/4)+'px';
       });
       function escapeHtml(text){return String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-      function addNode(x,y){pushHistory();if(!findNode(1))state.nextId=1;while(findNode(state.nextId))state.nextId++;x=Math.max(20,Math.min(1580,x));y=Math.max(20,Math.min(980,y));const node={id:state.nextId++,label:String(state.nextId-1),x,y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};const fromId=state.origin!=null?state.origin:state.selected;const fromNode=fromId!=null?findNode(fromId):null;state.nodes.push(node);if(fromNode&&fromNode.id!==node.id)fromNode.edges=[...new Set([...(fromNode.edges||[]),node.id])];state.selected=node.id;state.origin=node.id;state.connectArmed=false;render();scheduleSave()}
+      function addNode(x,y){pushHistory();const id=nextNodeId();x=Math.max(20,Math.min(1580,x));y=Math.max(20,Math.min(980,y));const node={id,label:String(id),x,y,edges:[],challenge:{type:'none',title:'',text:'',image:'',rewards:{}}};if(id<=OPENING_LAST)node.opening=true;const fromId=state.origin!=null?state.origin:state.selected;const fromNode=fromId!=null?findNode(fromId):null;state.nodes.push(node);if(fromNode&&fromNode.id!==node.id)fromNode.edges=[...new Set([...(fromNode.edges||[]),node.id])];state.selected=node.id;state.origin=node.id;state.nextId=nextNodeId();state.connectArmed=false;render();scheduleSave()}
       function connectNodes(source,target){state.selected=target;state.origin=target;state.connectArmed=false;if(source===target){render();return}const node=findNode(source);if(node&&!(node.edges||[]).includes(target)){pushHistory();node.edges=[...(node.edges||[]),target];scheduleSave();toast(`Conectado: ${source} → ${target}`)}render()}
-      function deleteNode(id){pushHistory();state.nodes=state.nodes.filter(n=>n.id!==id);state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(x=>x!==id));const lastLeft=state.nodes[state.nodes.length-1];if(state.selected===id)state.selected=lastLeft?lastLeft.id:null;if(state.origin===id)state.origin=lastLeft?lastLeft.id:null;render();scheduleSave()}
+      function deleteNode(id){pushHistory();state.nodes=state.nodes.filter(n=>n.id!==id);state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(x=>x!==id));const lastLeft=state.nodes[state.nodes.length-1];if(state.selected===id)state.selected=lastLeft?lastLeft.id:null;if(state.origin===id)state.origin=lastLeft?lastLeft.id:null;state.nextId=nextNodeId();render();scheduleSave()}
 
       const WORLD_WIDTH=1600,WORLD_HEIGHT=1000,ZOOM_MIN=.25,ZOOM_MAX=2;
       function clampZoomValue(value){return Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,value))}
@@ -1653,7 +1618,7 @@
         if(!jogo){const cached=await storageGet(GAME_CACHE_KEY);if(cached){try{jogo=JSON.parse(cached)}catch{}}}
         resetGameState();
         if(!jogo||!jogo.content||!Array.isArray(jogo.content.nodes)||!jogo.content.nodes.length){
-          state.hasGame=false;restore({nodes:[],nextId:1,boardTitle:'Rastro'},false);state.boardTitle='Rastro';render();return false;
+          state.hasGame=false;restore({nodes:[],nextId:OPENING_FIRST,boardTitle:'Rastro'},false);state.boardTitle='Rastro';render();return false;
         }
         state.hasGame=true;
         restore(jogo.content,false);
@@ -1897,11 +1862,11 @@
         const name=uniqueBoardName(base,boards);
         clearTimeout(state.autosave);state.autosave=null;
         resetGameState();
-        state.mode='editor';state.nodes=openingNodes();state.nextId=1;state.openingVersion=1;state.background='';
+        state.mode='editor';state.nodes=[];state.nextId=OPENING_FIRST;state.openingVersion=1;state.background='';
         state.tiles=[];state.tileCells=[];state.selectedTile=null;
         state.tileRotation=0;state.tileFlipX=false;state.tileFlipY=false;
         state.hordeStepsPerTurn=4;state.hordeTurnsLeft=0;state.turnPhase='player';state.turnNumber=1;state.boardTitle=name;state.demoVersion=null;state.demoSnapshot=null;
-        state.origin=0;state.selected=0;state.tool='select';syncToolButtons();
+        state.origin=null;state.selected=null;state.tool='select';syncToolButtons();
         state.history=[];state.future=[];updateHistoryButtons();
         $('sideMessage').textContent='';
         $('workspace').classList.remove('panel-open');
@@ -1915,7 +1880,7 @@
         const note=untouchedDemo
           ?'Você está na demonstração: ela não será guardada nos tabuleiros salvos.'
           :`O tabuleiro atual ("${escapeHtml(state.boardTitle)}") fica guardado em Tabuleiros salvos, sem apagar nada.`;
-        const html=`<div class="field"><label for="newBoardTitle">Nome do novo tabuleiro</label><input id="newBoardTitle" value="Novo tabuleiro" maxlength="80"></div><p class="panel-sub">${note} O novo tabuleiro já nasce com os nós de abertura -10 até 0 em cadeia; o próximo nó que você criar é o 1, onde o jogo começa.</p>`;
+        const html=`<div class="field"><label for="newBoardTitle">Nome do novo tabuleiro</label><input id="newBoardTitle" value="Novo tabuleiro" maxlength="80"></div><p class="panel-sub">${note} O novo tabuleiro nasce vazio: você cria os nós de abertura -10 até 0 e depois o 1, onde o jogador para para o primeiro movimento, tudo em cadeia automática.</p>`;
         showModal('Novo tabuleiro','Começar um tabuleiro do zero',html,[
           {label:'Cancelar',run:()=>$('modal').close()},
           {label:'Criar novo tabuleiro',primary:true,run:async()=>{if(await createNewBoard($('newBoardTitle').value))$('modal').close()}}
@@ -2016,8 +1981,8 @@
                 $('sideMessage').textContent='Este é o tabuleiro de demonstração, com tiles de exemplo para testar. Nenhum rascunho seu foi encontrado neste navegador: o tabuleiro que você já criou abre sozinho no endereço oficial do admin, no mesmo aparelho e navegador de antes. Para trazer um tabuleiro de outro lugar, use Importar.';
                 toast('Tabuleiro de demonstração carregado');
               }else{
-                state.nodes=openingNodes();state.nextId=1;state.openingVersion=1;state.origin=0;state.selected=0;state.boardTitle='Novo tabuleiro';
-                $('sideMessage').textContent='Nenhum rascunho encontrado neste navegador. O tabuleiro já nasceu com os nós de abertura -10 até 0: clique para criar o nó 1, onde o jogo começa, ou use Importar para abrir um tabuleiro seu.';
+                state.nodes=[];state.nextId=OPENING_FIRST;state.openingVersion=1;state.origin=null;state.selected=null;state.boardTitle='Novo tabuleiro';
+                $('sideMessage').textContent='Nenhum rascunho encontrado neste navegador. O tabuleiro está vazio: toque para criar o nó -10 e desenhe a abertura -10 até 0, depois o 1, onde o jogador para, ou use Importar para abrir um tabuleiro seu.';
               }
               render();
             }

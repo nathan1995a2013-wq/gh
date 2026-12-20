@@ -86,6 +86,50 @@
     .board-area.paused-gray:after{content:'❚❚ JOGO PAUSADO · faça seu movimento';position:absolute;left:50%;bottom:52px;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.05em;color:#d7dcd2;background:#101a1bd9;border:1px solid #4a5552;border-radius:5px;padding:7px 10px;pointer-events:none;z-index:4;white-space:nowrap}
     .horde-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
     .horde-controls .field{margin-bottom:9px}
+
+    /* Pacote interface mobile: barra de polegar, sub-barrinhas, bottom sheet */
+    #googleBtn,#mobileGoogleBtn,#panelGoogleBtn,#playerGoogleBtn{display:none!important}
+    .cloud-pill{display:flex;align-items:center;gap:6px;font:11px var(--mono);color:#c6d6bc;border:1px solid #344344;border-radius:999px;padding:6px 10px;white-space:nowrap;background:#111c1d}
+    .cloud-pill .cloud-dot{width:8px;height:8px;border-radius:50%;background:#7d9a8b;flex:none}
+    .cloud-pill.ok{color:#9fe8a8}.cloud-pill.ok .cloud-dot{background:var(--lime)}
+    .cloud-pill.warn{color:#f2c879}.cloud-pill.warn .cloud-dot{background:#ffbf69}
+    .cloud-pill.error{color:#ff9b8a}.cloud-pill.error .cloud-dot{background:#ff875d}
+    #settingsBtn{width:44px;height:44px;min-height:44px;font-size:19px}
+    body.mode-editor .game-controls,body.mode-editor .hud,body.mode-editor .mode-switch{display:none!important}
+    .editor-bar{display:none}
+    body.mode-editor .editor-bar{display:flex;grid-column:1/-1;align-items:stretch;justify-content:space-around;gap:4px;width:100%}
+    .editor-bar button,.tool-subbar button{border:0;background:transparent;color:#c9d4c7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:52px;padding:5px 6px;border-radius:8px;font-size:11px;line-height:1.1}
+    .editor-bar button .bar-icon,.tool-subbar button .bar-icon{font-size:19px;line-height:1}
+    .editor-bar button.active,.tool-subbar button.active{background:var(--lime);color:#18211c;font-weight:700}
+    .editor-bar button:disabled,.tool-subbar button:disabled{opacity:.35;cursor:not-allowed}
+    .tool-subbar{position:fixed;left:0;right:0;bottom:76px;z-index:7;display:none;gap:2px;padding:6px 8px calc(6px);background:#111c1df2;border-top:1px solid #344344;overflow-x:auto;scrollbar-width:none}
+    .tool-subbar::-webkit-scrollbar{display:none}
+    body.mode-editor .tool-subbar.open{display:flex}
+    .tool-subbar button{flex:1 0 auto;min-width:62px;background:#1a2929;border:1px solid #2c3d3c}
+    .tool-subbar button.danger-tool{color:#ff9a87}
+    .tool-subbar button.danger-tool.active{background:#ff875d;color:#2b1711}
+    body.mode-editor .zoom-tools{bottom:150px}
+    .sheet-handle{display:none}
+    @media(max-width:850px){
+      .rail{display:none!important}
+      body.mode-editor .workspace,body.player-mode .workspace{grid-template-columns:minmax(0,1fr)}
+      .tool-subbar{bottom:84px}
+      body.mode-editor .zoom-tools{bottom:158px;right:10px}
+      .cloud-pill{padding:5px 8px;font-size:10px}
+      .board-name{max-width:56px}
+      /* Painel vira bottom sheet */
+      aside{left:0;right:0;top:auto;bottom:0;width:100%;max-height:74dvh;border-left:0;border-top:1px solid #465752;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .22s;box-shadow:0 -14px 40px #0007;padding:0 16px 26px}
+      .workspace.panel-open aside{transform:translateY(0)}
+      .mobile-drawer-head{border-radius:16px 16px 0 0}
+      .sheet-handle{display:block;width:44px;height:5px;border-radius:99px;background:#536561;margin:8px auto 2px}
+    }
+    @media(max-width:520px){
+      .app{grid-template-rows:48px minmax(0,1fr) 88px}
+      .tool-subbar{bottom:88px}
+      body.mode-editor .zoom-tools{bottom:162px}
+      .editor-bar button{min-width:52px;min-height:56px}
+      .cloud-pill #cloudPillText{max-width:86px;overflow:hidden;text-overflow:ellipsis}
+    }
   </style>
 </head>
 <body class="player-mode">
@@ -95,6 +139,7 @@
       <span class="header-divider"></span>
       <div class="board-name" id="boardName">Rastro</div>
       <div class="save-state" id="saveState"><span class="save-dot"></span><span id="saveLabel">salvo</span></div>
+      <div class="cloud-pill warn" id="cloudPill" role="status" aria-label="Estado da nuvem"><span class="cloud-dot"></span><span id="cloudPillText">☁ deslogado</span></div>
       <div class="header-actions">
         <button class="quiet-btn primary" id="testBoardBtn" title="Jogar agora o tabuleiro que você está criando">▶ Testar este tabuleiro</button>
         <button class="quiet-btn wide" id="newBoardBtn" title="Criar um tabuleiro novo, vazio">＋ Novo tabuleiro</button>
@@ -106,6 +151,7 @@
         <button class="quiet-btn wide" id="importBtn" title="Importar tabuleiro JSON">Importar</button>
         <button class="quiet-btn wide" id="exportBtn" title="Exportar tabuleiro JSON">Exportar</button>
         <button class="quiet-btn" id="savedBtn" title="Tabuleiros salvos">Tabuleiros</button>
+        <button class="icon-btn" id="settingsBtn" title="Configurações" aria-label="Configurações">⚙</button>
         <button class="icon-btn" id="panelToggle" title="Abrir painel" aria-label="Abrir painel" aria-expanded="false">☷</button>
       </div>
       <input type="file" id="tilesFile" accept="image/png,.png" multiple hidden>
@@ -137,7 +183,7 @@
         <div class="hint" id="boardHint">Selecione uma casa iluminada para mover</div>
       </section>
       <aside id="sidePanel">
-        <div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
+        <div class="sheet-handle" aria-hidden="true"></div><div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
         <div id="editorPanel">
           <div class="mobile-editor-actions" aria-label="Ações do editor">
             <button class="quiet-btn primary" id="mobileTestBoardBtn">▶ Testar este tabuleiro</button>
@@ -209,9 +255,37 @@
         </div>
       </aside>
     </main>
+    <nav class="tool-subbar" id="nodeSubbar" aria-label="Ferramentas de nó">
+      <button type="button" data-node-tool="create"><span class="bar-icon">＋</span>Criar</button>
+      <button type="button" data-node-tool="move"><span class="bar-icon">✥</span>Mover</button>
+      <button type="button" data-node-tool="event"><span class="bar-icon">✦</span>Evento</button>
+      <button type="button" data-node-tool="horde"><span class="bar-icon">☠</span>Horda</button>
+      <button type="button" data-node-tool="checkpoint"><span class="bar-icon">⚑</span>Checkpoint</button>
+      <button type="button" data-node-tool="details"><span class="bar-icon">☷</span>Detalhes</button>
+      <button type="button" data-node-tool="delete" class="danger-tool"><span class="bar-icon">⌫</span>Deletar</button>
+    </nav>
+    <nav class="tool-subbar" id="tileSubbar" aria-label="Ferramentas de tiles">
+      <button type="button" data-tile-tool="paint"><span class="bar-icon">▦</span>Pintar</button>
+      <button type="button" data-tile-tool="erase"><span class="bar-icon">⌫</span>Apagar</button>
+      <button type="button" data-tile-tool="picker"><span class="bar-icon">◎</span>Pegar tile</button>
+      <button type="button" data-tile-tool="palette"><span class="bar-icon">▤</span>Paleta</button>
+      <button type="button" data-tile-tool="add"><span class="bar-icon">＋</span>Adicionar</button>
+      <button type="button" data-tile-tool="rotate"><span class="bar-icon">↻</span>Girar</button>
+      <button type="button" data-tile-tool="flip"><span class="bar-icon">↔</span>Espelhar</button>
+      <button type="button" data-tile-tool="size"><span class="bar-icon">⤢</span><span id="tileSizeLabel">Tamanho</span></button>
+      <button type="button" data-tile-tool="delete" class="danger-tool"><span class="bar-icon">🗑</span>Excluir tile</button>
+    </nav>
     <footer>
       <div class="mode-switch" role="tablist" aria-label="Modo"><button class="active" id="editorMode">Editor</button><button id="gameMode" title="Testar o tabuleiro atual">▶ Testar</button></div>
       <div class="game-controls"><button class="roll-btn" id="rollBtn">Rolar dados</button><div class="dice"><button type="button" class="die" id="die1" title="Selecionar dado 1" aria-label="Selecionar dado 1" aria-pressed="false">·</button><button type="button" class="die" id="die2" title="Selecionar dado 2" aria-label="Selecionar dado 2" aria-pressed="false">·</button></div><button class="quiet-btn" id="passDieBtn" title="Passar o dado selecionado" disabled>Passar dado</button><span class="turn-note" id="turnNote">Crie uma trilha para jogar</span></div>
+
+      <nav class="editor-bar" aria-label="Ferramentas do editor">
+        <button type="button" id="barNodeBtn"><span class="bar-icon">⌖</span>Nó</button>
+        <button type="button" id="barTilesBtn"><span class="bar-icon">▦</span>Tiles</button>
+        <button type="button" id="barUndoBtn" disabled><span class="bar-icon">↶</span>Desfazer</button>
+        <button type="button" id="barTestBtn"><span class="bar-icon">▶</span>Testar</button>
+        <button type="button" id="barMoreBtn"><span class="bar-icon">⋯</span>Mais</button>
+      </nav>
       <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="shieldHud">Fé 0</span><span id="swordHud">Espada 0</span><span id="shoesHud">Calçado 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
     </footer>
   </div>
@@ -229,6 +303,7 @@
       const IS_ADMIN=new URLSearchParams(location.search).has('admin')||window.RASTRO_ADMIN===true;
       // Publicação direta no GitHub. Ao publicar a versão oficial, troque branch para 'main'.
       const PUBLISH_CONFIG={owner:'nathan1995a2013-wq',repo:'gh',branch:'feat/admin-separado-checkpoints',path:'jogo.json',draftPath:'rascunho.json'};
+      const LOGIN_PROMPT_KEY='rastro-login-prompt-v1';
       const FIREBASE_CONFIG_KEY='rastro-firebase-config-v1',CLOUD_DRAFT_SAVED_KEY='rastro-cloud-draft-v1',GOOGLE_LOGIN_PENDING_KEY='rastro-google-login-pending-v1';
       // Configuração do Firebase do Nathan (apiKey não é senha; segurança são as regras do Firestore).
       const EMBEDDED_FIREBASE_CONFIG={"apiKey": "AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio", "authDomain": "rastro-1d305.firebaseapp.com", "projectId": "rastro-1d305", "storageBucket": "rastro-1d305.firebasestorage.app", "messagingSenderId": "299950658106", "appId": "1:299950658106:web:6e94b3c25a569a2cd65b03", "measurementId": "G-B11L97PY8K"};
@@ -291,7 +366,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:''};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint'};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -329,7 +404,7 @@
       function pushHistorySnapshot(value){if(state.history[state.history.length-1]!==value)state.history.push(value);if(state.history.length>60)state.history.shift();state.future=[];updateHistoryButtons()}
       function pushHistory(){pushHistorySnapshot(snapshot())}
       function restore(data,save=true){const obj=typeof data==='string'?JSON.parse(data):data;normalizeOpening(obj);state.nodes=obj.nodes||[];state.openingVersion=obj.openingVersion||1;state.nextId=nextNodeId(state.nodes);state.background=obj.background||'';state.tiles=obj.tiles||[];state.tileCells=obj.tileCells||[];state.tileSize=[64,128,256,512].includes(Number(obj.tileSize))?Number(obj.tileSize):256;Object.assign(state,migrateHordeSettings(obj));state.boardTitle=obj.boardTitle||'Novo tabuleiro';state.demoVersion=obj.demoVersion||null;state.demoSnapshot=null;const lastNode=state.nodes.slice().sort((a,b)=>a.id-b.id).pop();state.origin=lastNode?lastNode.id:null;state.selected=state.origin;state.connectArmed=false;if(state.selectedTile!=null&&state.selectedTile!=='eraser'&&!state.tiles.some(t=>t.id===state.selectedTile))state.selectedTile=null;if(save&&state.isEditor){render();scheduleSave()}else render()}
-      function updateHistoryButtons(){$('undoBtn').disabled=!state.history.length;$('redoBtn').disabled=!state.future.length;$('deleteBtn').disabled=state.selected==null}
+      function updateHistoryButtons(){$('undoBtn').disabled=!state.history.length;$('redoBtn').disabled=!state.future.length;$('deleteBtn').disabled=state.selected==null;const bu=$('barUndoBtn');if(bu)bu.disabled=!state.history.length}
       function undo(){if(!state.history.length)return;state.future.push(snapshot());restore(state.history.pop());updateHistoryButtons()}
       function redo(){if(!state.future.length)return;state.history.push(snapshot());restore(state.future.pop());updateHistoryButtons()}
       async function persistSnapshot(){
@@ -418,6 +493,7 @@
         if(inGame)state.miniHordes.forEach((id,i)=>{const point=state.miniHordePos[i]===false?null:(state.miniHordePos[i]||nodePos(id));if(!point)return;const el=document.createElement('div');el.className='mini-marker';el.textContent='☠';el.style.left=point.x+'px';el.style.top=point.y+'px';minis.append(el)});
       }
       function render(){
+        document.body.classList.toggle('mode-editor',state.mode==='editor');document.body.classList.toggle('mode-game',state.mode==='game');
         applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');area.classList.toggle('paused-gray',state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating);renderTiles();syncHordeControls();updateMarkers();if(!state.hordeAnimating)drawHordeMass();
         const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Toque para criar o nó -10: desenhe a abertura -10 até 0, depois o 1':'Volte mais tarde.';
         state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
@@ -509,8 +585,38 @@
           renderTiles();scheduleSave();
         }
       }
+
+      function tileCellAtPoint(point){
+        const cell=tileAtPoint(point);
+        return state.tileCells.find(item=>{
+          const gx=Number(item.gx ?? Math.floor((item.x||0)/state.tileSize));
+          const gy=Number(item.gy ?? Math.floor((item.y||0)/state.tileSize));
+          return gx===cell.gx&&gy===cell.gy;
+        })||null;
+      }
+      function pickTileAtPoint(point){
+        const cell=tileCellAtPoint(point);
+        if(!cell){toast('Nenhum tile assentado aí para pegar');return false}
+        const tile=state.tiles.find(t=>t.id===cell.tileId);
+        if(!tile){toast('Esse tile não está mais na paleta');return false}
+        state.selectedTile=tile.id;
+        state.tileRotation=Number(cell.rotation)||0;
+        state.tileFlipX=!!cell.flipX;state.tileFlipY=!!cell.flipY;
+        state.tileToolMode='paint';state.tool='tile';syncToolButtons();
+        toast('Tile pego: '+String(tile.name||'tile').replace(/\.[^.]+$/,'')+' · toque ou arraste para pintar');
+        return true;
+      }
+      function deleteSelectedTile(){
+        const tile=state.tiles.find(t=>t.id===state.selectedTile);
+        if(!tile){toast('Escolha um tile na paleta para excluir');openTiles();return}
+        const placed=state.tileCells.filter(c=>c.tileId===tile.id).length;
+        showModal('Excluir tile?','Sai da paleta e do tabuleiro',`<p class="preview-copy">Excluir <strong>${escapeHtml(String(tile.name||'tile'))}</strong>?${placed?` Ele está assentado em ${placed} lugar${placed===1?'':'es'}, que também serão apagados.`:''} Dá para desfazer depois.</p>`,[
+          {label:'Cancelar',run:()=>$('modal').close()},
+          {label:'Excluir tile',primary:true,run:()=>{pushHistory();state.tiles=state.tiles.filter(t=>t.id!==tile.id);state.tileCells=state.tileCells.filter(c=>c.tileId!==tile.id);state.selectedTile=null;state.tileToolMode='paint';$('modal').close();render();scheduleSave();toast('Tile excluído')}}
+        ]);
+      }
       area.addEventListener('pointermove',e=>{
-        if(state.mode!=='editor'||state.tool!=='tile'){
+        if(state.mode!=='editor'||state.tool!=='tile'&&state.tool!=='tile-picker'){
           $('tileHover').style.display='none';
           return;
         }
@@ -584,7 +690,7 @@
       function zoomBy(factor){zoomAt(state.zoom*factor,null,null)}
       function mapPoint(clientX,clientY){const rect=area.getBoundingClientRect();return{x:(clientX-rect.left-state.pan.x)/state.zoom,y:(clientY-rect.top-state.pan.y)/state.zoom}}
       let pointer=null;const pointers=new Map();let pinchStart=null;
-      area.addEventListener('pointerdown',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();state.cameraFollow=false;if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null&&!pointer.painting)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
+      area.addEventListener('pointerdown',e=>{if(e.target.closest('.floating'))return;cancelCameraAnimation();state.cameraFollow=false;if(e.button!==0&&e.pointerType==='mouse')return;area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()];pinchStart={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:state.zoom,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};pointer=null;return}const nodeEl=e.target.closest('.node');pointer={id:e.pointerId,pointerType:e.pointerType||'mouse',startTime:Date.now(),startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,panStartX:state.pan.x,panStartY:state.pan.y,nodeId:nodeEl?Number(nodeEl.dataset.id):null,moved:false,dragging:false,pan:false,painting:false,timer:null,beforeSnapshot:null,nodeStart:null};if(state.mode==='editor'&&state.tool==='tile'&&hasValidTile()){pointer.painting=true;pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}if(pointer.nodeId!=null&&state.mode==='editor'&&state.editorSection==='node'&&state.nodeToolMode==='move'){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node')}else if(pointer.nodeId!=null&&!pointer.painting)pointer.timer=setTimeout(()=>{if(pointer&&!pointer.moved){const node=findNode(pointer.nodeId);pointer.beforeSnapshot=snapshot();pointer.nodeStart=node?{x:node.x,y:node.y}:null;pointer.dragging=true;area.classList.add('dragging-node');area.classList.remove('grabbing')}},500);else area.classList.add('grabbing')});
       area.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinchStart){const [a,b]=[...pointers.values()],dist=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2,ratio=Math.pow(dist/pinchStart.distance,.65);zoomAt(pinchStart.zoom*ratio,midX,midY);return}if(!pointer||pointer.id!==e.pointerId)return;if(pointer.painting){paintTile(mapPoint(e.clientX,e.clientY));pointer.lastX=e.clientX;pointer.lastY=e.clientY;return}const dx=e.clientX-pointer.startX,dy=e.clientY-pointer.startY;if(Math.hypot(dx,dy)>(pointer.pointerType==='mouse'?6:16)){pointer.moved=true;if(pointer.timer){clearTimeout(pointer.timer);pointer.timer=null}if(pointer.nodeId==null)pointer.pan=true;else if(!pointer.dragging)pointer.pan=true}if(pointer.dragging){const pt=mapPoint(e.clientX,e.clientY),node=findNode(pointer.nodeId);node.x=pt.x;node.y=pt.y;render()}else if(pointer.pan){const speed=pointer.pointerType==='mouse'?1:.85;state.pan.x+=(e.clientX-pointer.lastX)*speed;state.pan.y+=(e.clientY-pointer.lastY)*speed;applyTransform()}pointer.lastX=e.clientX;pointer.lastY=e.clientY});
       area.addEventListener('pointerup',e=>{
         if(e.target.closest('.floating'))return;
@@ -601,6 +707,10 @@
         const isTap=tapDistance<=(p.pointerType==='mouse'?8:18)&&Date.now()-p.startTime<800;
         if(p.pan&&!isTap)return;
         if(p.pan&&isTap){state.pan.x=p.panStartX;state.pan.y=p.panStartY}
+        if(state.mode==='editor'&&state.tool==='tile-picker'){
+          if(isTap)pickTileAtPoint(mapPoint(e.clientX,e.clientY));
+          return;
+        }
         if(state.mode==='editor'&&state.tool==='tile'){
           if(hasValidTile()){pushHistory();paintTile(mapPoint(e.clientX,e.clientY));render()}
           else if(isTap){toast('Escolha um tile para assentar no tabuleiro');openTiles()}
@@ -614,11 +724,19 @@
               pushHistory();const n=findNode(target);
               if(!n.challenge)n.challenge={type:'event',title:'',text:'',rewards:{}};
               else if(n.challenge.type==='none')n.challenge.type='event';
-              state.tool='select';$('challengeTool').classList.remove('active');scheduleSave();
+              state.tool='select';state.nodeToolMode='create';syncToolButtons();scheduleSave();
             }else if(state.tool==='horde'){
-              pushHistory();const n=findNode(target);n.horde=!n.horde;state.tool='select';$('hordeTool').classList.remove('active');scheduleSave();
+              pushHistory();const n=findNode(target);n.horde=!n.horde;state.tool='select';state.nodeToolMode='create';syncToolButtons();scheduleSave();
+            }else if(state.tool==='checkpoint'){
+              pushHistory();const n=findNode(target);n.checkpoint=!n.checkpoint;toast(n.checkpoint?`Nó ${n.label||n.id} virou checkpoint ⚑`:`Checkpoint removido do nó ${n.label||n.id}`);scheduleSave();
+            }else if(state.editorSection==='node'&&state.nodeToolMode==='delete'){
+              deleteNode(target);toast('Nó deletado · Desfazer volta ele');return;
+            }else if(state.editorSection==='node'&&state.nodeToolMode==='move'){
+              state.origin=target;
             }else if(state.connectArmed&&state.origin!=null&&state.origin!==target)connectNodes(state.origin,target);
             else{state.origin=target;state.connectArmed=true}
+            render();
+          }else if(state.editorSection==='node'&&state.nodeToolMode!=='create'){
             render();
           }else{
             const pt=mapPoint(p.startX,p.startY);
@@ -1241,7 +1359,7 @@
       function openTiles(){
         const choices=state.tiles.map(tile=>`<button class="tile-choice ${state.selectedTile===tile.id?'active':''}" data-tile="${tile.id}" title="${escapeHtml(tile.name)}" style="background-image:url('${tile.image}')"><span class="tile-name">${escapeHtml(String(tile.name||'tile').replace(/\.[^.]+$/,''))}</span></button>`).join('');
         const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="section-title">Transformação do próximo tile</div><div class="tile-transforms"><button class="quiet-btn" id="tileRotateLeft" title="Girar 90 graus para a esquerda">↺ Girar -90°</button><button class="quiet-btn" id="tileRotateRight" title="Girar 90 graus para a direita">↻ Girar +90°</button><button class="quiet-btn ${state.tileFlipX?'primary':''}" id="tileFlipX">↔ Inverter horizontal</button><button class="quiet-btn ${state.tileFlipY?'primary':''}" id="tileFlipY">↕ Inverter vertical</button></div><div class="status-message" id="tileTransformStatus">Rotação: ${state.tileRotation}° · espelhamento: ${state.tileFlipX?'H':''}${state.tileFlipY?'V':''||'nenhum'}</div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar. As transformações são aplicadas apenas ao próximo tile colocado.</p>`;
-        showModal('Tiles do cenário','Monte o fundo a partir de imagens PNG',html,[{label:'Fechar',run:()=>{$('modal').close();state.tool='tile';syncToolButtons()}}]);
+        showModal('Tiles do cenário','Monte o fundo a partir de imagens PNG',html,[{label:'Fechar',run:()=>{$('modal').close();state.tool='tile';if(state.selectedTile&&state.selectedTile!=='eraser')state.tileToolMode='paint';else if(state.selectedTile==='eraser')state.tileToolMode='erase';syncToolButtons()}}]);
         $('tileSize').value=String(state.tileSize);
         $('tileSize').onchange=e=>{pushHistory();state.tileSize=Number(e.target.value);render();scheduleSave()};
         $('addTilesBtn').onclick=()=>$('tilesFile').click();
@@ -1251,14 +1369,58 @@
         $('tileRotateRight').onclick=()=>{state.tileRotation+=90;updateTransform()};
         $('tileFlipX').onclick=()=>{state.tileFlipX=!state.tileFlipX;$('tileFlipX').classList.toggle('primary',state.tileFlipX);updateTransform()};
         $('tileFlipY').onclick=()=>{state.tileFlipY=!state.tileFlipY;$('tileFlipY').classList.toggle('primary',state.tileFlipY);updateTransform()};
-        $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';syncToolButtons();openTiles()});
+        $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';state.tileToolMode=button.dataset.tile==='eraser'?'erase':'paint';syncToolButtons();openTiles()});
       }
       function syncToolButtons(){
         $('selectTool').classList.toggle('active',state.tool==='select');
-        $('tileTool').classList.toggle('active',state.tool==='tile');
+        $('tileTool').classList.toggle('active',state.tool==='tile'||state.tool==='tile-picker');
         $('challengeTool').classList.toggle('active',state.tool==='challenge');
         $('hordeTool').classList.toggle('active',state.tool==='horde');
-        area.classList.toggle('tile-painting',state.tool==='tile');
+        area.classList.toggle('tile-painting',state.tool==='tile'||state.tool==='tile-picker');
+        syncEditorBars();
+      }
+      function syncEditorBars(){
+        const nodeBar=$('nodeSubbar'),tileBar=$('tileSubbar');
+        if(!nodeBar||!tileBar)return;
+        nodeBar.classList.toggle('open',state.mode==='editor'&&state.editorSection==='node');
+        tileBar.classList.toggle('open',state.mode==='editor'&&state.editorSection==='tiles');
+        $('barNodeBtn').classList.toggle('active',state.editorSection==='node');
+        $('barTilesBtn').classList.toggle('active',state.editorSection==='tiles');
+        const nodeActive=state.tool==='challenge'?'event':state.tool==='horde'?'horde':state.tool==='checkpoint'?'checkpoint':state.nodeToolMode;
+        nodeBar.querySelectorAll('[data-node-tool]').forEach(b=>b.classList.toggle('active',b.dataset.nodeTool===nodeActive));
+        tileBar.querySelectorAll('[data-tile-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tileTool===state.tileToolMode));
+        const sizeLabel=$('tileSizeLabel');if(sizeLabel)sizeLabel.textContent='Tam. '+state.tileSize;
+      }
+      function openEditorSection(section){
+        if(state.editorSection===section){state.editorSection=null;syncEditorBars();return}
+        state.editorSection=section;
+        if(section==='node'){state.tool=state.nodeToolMode==='event'?'challenge':state.nodeToolMode==='horde'?'horde':state.nodeToolMode==='checkpoint'?'checkpoint':'select'}
+        if(section==='tiles'){
+          if(state.tileToolMode==='picker')state.tool='tile-picker';
+          else{state.tool='tile';if(state.tileToolMode==='erase')state.selectedTile='eraser';else if(state.selectedTile==='eraser')state.selectedTile=null}
+        }
+        syncToolButtons();
+      }
+      function setNodeTool(mode){
+        state.editorSection='node';
+        if(mode==='details'){state.nodeToolMode='create';state.tool='select';syncToolButtons();$('workspace').classList.add('panel-open');$('panelToggle').setAttribute('aria-expanded','true');return}
+        state.nodeToolMode=mode;
+        state.tool=mode==='event'?'challenge':mode==='horde'?'horde':mode==='checkpoint'?'checkpoint':'select';
+        syncToolButtons();
+        toast({create:'Criar: toque no tabuleiro, o nó nasce conectado em cadeia',move:'Mover: arraste um nó para reposicionar',delete:'Deletar: toque num nó para apagar',event:'Evento: toque num nó para marcar desafio',horde:'Horda: toque num nó para marcar casa de horda',checkpoint:'Checkpoint: toque num nó para marcar ⚑'}[mode]||'');
+      }
+      function setTileTool(mode){
+        state.editorSection='tiles';
+        if(mode==='palette'){state.tileToolMode='paint';state.tool='tile';syncToolButtons();openTiles();return}
+        if(mode==='add'){$('tilesFile').click();return}
+        if(mode==='delete'){deleteSelectedTile();return}
+        if(mode==='rotate'){state.tileRotation=(state.tileRotation+90)%360;toast('Próximo tile girado para '+state.tileRotation+'°');syncEditorBars();return}
+        if(mode==='flip'){state.tileFlipX=!state.tileFlipX;toast(state.tileFlipX?'Próximo tile espelhado na horizontal':'Espelhamento desligado');syncEditorBars();return}
+        if(mode==='size'){const sizes=[64,128,256,512];pushHistory();state.tileSize=sizes[(sizes.indexOf(state.tileSize)+1)%sizes.length];render();scheduleSave();syncEditorBars();toast('Tamanho da célula: '+state.tileSize+' px');return}
+        state.tileToolMode=mode;
+        if(mode==='picker'){state.tool='tile-picker';toast('Pegar tile: toque num tile já assentado')}
+        else{state.tool='tile';if(mode==='erase'){state.selectedTile='eraser';toast('Apagar: toque ou arraste sobre os tiles')}else if(state.selectedTile==='eraser'||!hasValidTile()){state.selectedTile=null;openTiles()}else toast('Pintar: toque ou arraste no tabuleiro')}
+        syncToolButtons();
       }
       async function savedBoards(){const raw=await storageGet(SAVED_KEY);if(!raw)return[];const boards=JSON.parse(raw);if(!Array.isArray(boards))throw new Error('A lista de tabuleiros salvos está inválida.');return boards}
       function resetGameState(){
@@ -1715,11 +1877,27 @@
         const label=user?'Sair do Google':'Entrar com Google';
         ['googleBtn','mobileGoogleBtn','panelGoogleBtn','playerGoogleBtn'].forEach(id=>{const b=$(id);if(b)b.textContent=label});
         ['cloudSaveNowBtn','mobileCloudSaveBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!!state.cloudSaving;b.textContent=state.cloudSaving?'Salvando na nuvem…':'Salvar na nuvem agora'}});
+        updateCloudPill();
+      }
+      function updateCloudPill(){
+        const pill=$('cloudPill'),text=$('cloudPillText');if(!pill||!text)return;
+        const user=state.cloudUser;
+        let label,cls;
+        if(state.cloudStatus==='error'){label='☁ erro na nuvem';cls='error'}
+        else if(!user){label='☁ deslogado';cls='warn'}
+        else if(state.cloudSaving||state.cloudStatus==='saving'||state.cloudStatus==='publishing'||state.cloudStatus==='checking'){label='☁ salvando…';cls='warn'}
+        else if(IS_ADMIN&&state.cloudSavedAt&&state.cloudSnapshot===snapshot()){label='☁ salvo '+draftTimeLabel(state.cloudSavedAt);cls='ok'}
+        else if(!IS_ADMIN&&state.cloudProgressSavedAt){label='☁ progresso salvo';cls='ok'}
+        else{label='☁ logado';cls='ok'}
+        text.textContent=label;
+        pill.classList.remove('ok','warn','error');pill.classList.add(cls);
+        pill.title=state.cloudStatusMessage||label;
       }
       async function handleCloudUser(user){
         const previous=state.cloudUser;
         state.cloudUser=user||null;
         if(!user){state.cloudStatus='signed-out';state.cloudStatusMessage='';updateCloudUI();return}
+        try{localStorage.setItem(LOGIN_PROMPT_KEY,'done')}catch{}
         if(previous&&previous.uid===user.uid){updateCloudUI();return}
         toast('Conectado como '+cloudUserLabel(user));
         if(IS_ADMIN&&state.isEditor){
@@ -1773,6 +1951,40 @@
           toast(message);setCloudStatus('error',message);return;
         }
         updateCloudUI();
+      }
+
+      function openSettings(){
+        const user=state.cloudUser;
+        const account=user
+          ?`<p class="preview-copy">Logado como <strong>${escapeHtml(cloudUserLabel(user))}</strong>. ${IS_ADMIN?'Seu tabuleiro salva sozinho na sua conta.':'Seu progresso dos checkpoints salva na sua conta.'}</p>`
+          :`<p class="preview-copy">Você está deslogado. ${IS_ADMIN?'Entrando com Google, seu tabuleiro salva sozinho na sua conta e sobrevive a limpar o cache.':'Entrando com Google, seu progresso acompanha você em qualquer aparelho. Sem login, ele fica só neste aparelho.'}</p>`;
+        const adminExtra=IS_ADMIN?`<div class="cloud-actions" style="margin-top:14px"><button class="quiet-btn" id="settingsCloudSaveBtn">Salvar na nuvem agora</button><button class="quiet-btn" id="settingsCloudPublishBtn">Publicar na nuvem (Google)</button><button class="quiet-btn" id="settingsFirebaseBtn">Configurar Firebase</button></div>`:'';
+        showModal('Configurações ⚙','Conta e salvamento',account+adminExtra,[
+          {label:'Fechar',run:()=>$('modal').close()},
+          {label:user?'Sair do Google':'Entrar com Google',primary:!user,run:async()=>{$('modal').close();await toggleGoogleLogin()}}
+        ]);
+        if(IS_ADMIN){
+          $('settingsCloudSaveBtn').onclick=()=>{$('modal').close();saveDraftToCloudNow()};
+          $('settingsCloudPublishBtn').onclick=()=>{$('modal').close();openCloudPublish()};
+          $('settingsFirebaseBtn').onclick=()=>{$('modal').close();openFirebaseConfig()};
+        }
+      }
+      let loginPromptShown=false;
+      function maybeShowFirstLoginPrompt(){
+        if(loginPromptShown||state.cloudUser)return;
+        let seen=null;try{seen=localStorage.getItem(LOGIN_PROMPT_KEY)}catch{}
+        if(seen)return;
+        if(!savedFirebaseConfig())return;
+        if($('modal').open){setTimeout(maybeShowFirstLoginPrompt,1200);return}
+        loginPromptShown=true;
+        const markDone=()=>{try{localStorage.setItem(LOGIN_PROMPT_KEY,'done')}catch{}};
+        showModal('Bem-vindo ao Rastro','Salve na sua conta Google',
+          `<p class="preview-copy">${IS_ADMIN?'Entre com seu Google para o seu tabuleiro salvar sozinho na nuvem — limpar o cache não apaga o que você criou.':'Entre com seu Google para o seu progresso dos checkpoints acompanhar você em qualquer aparelho.'}</p><p class="panel-sub">É opcional: dá para ${IS_ADMIN?'criar':'jogar'} sem login, e entrar depois na engrenagem ⚙ de configurações.</p>`,
+          [
+            {label:'Agora não',run:()=>{markDone();$('modal').close()}},
+            {label:'Entrar com Google',primary:true,run:async()=>{markDone();$('modal').close();await toggleGoogleLogin()}}
+          ]);
+        $('modal').addEventListener('close',markDone,{once:true});
       }
 
       // Firestore: cada documento tem limite de 1 MiB. O tabuleiro (com
@@ -2408,7 +2620,7 @@
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
       function useExample(){const n=findNode(state.selected);if(!n){toast('Selecione um nó primeiro');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
-      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>{state.tool=state.tool==='challenge'?'select':'challenge';syncToolButtons()};$('hordeTool').onclick=()=>{state.tool=state.tool==='horde'?'select':'horde';syncToolButtons()};$('tileTool').onclick=()=>{if(state.tool==='tile'){state.tool='select';syncToolButtons();return}state.tool='tile';syncToolButtons();if(!hasValidTile())openTiles();else toast('Toque ou arraste no tabuleiro para assentar o tile')};$('selectTool').onclick=()=>{state.tool='select';syncToolButtons()};$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>setNodeTool(state.tool==='challenge'?'create':'event');$('hordeTool').onclick=()=>setNodeTool(state.tool==='horde'?'create':'horde');$('tileTool').onclick=()=>openEditorSection('tiles');$('selectTool').onclick=()=>openEditorSection('node');$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('shieldSpecial').onclick=()=>activateSpecial('faith');$('swordSpecial').onclick=()=>activateSpecial('sword');$('shoeSpecial').onclick=()=>activateSpecial('shoes');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;
       $('googleBtn').onclick=toggleGoogleLogin;$('panelGoogleBtn').onclick=toggleGoogleLogin;$('playerGoogleBtn').onclick=toggleGoogleLogin;$('cloudPublishBtn').onclick=openCloudPublish;$('cloudSaveNowBtn').onclick=saveDraftToCloudNow;$('firebaseConfigBtn').onclick=openFirebaseConfig;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
@@ -2416,6 +2628,14 @@
       $('panelClose').onclick=closePanel;
       $('workspace').addEventListener('click',event=>{if(event.target===$('workspace')&&$('workspace').classList.contains('panel-open'))closePanel()});
       $('mobileTestBoardBtn').onclick=testCurrentBoard;$('mobileSavedBtn').onclick=openSaved;$('mobileNewBoardBtn').onclick=openNewBoard;$('mobileTilesBtn').onclick=openTiles;$('mobileImportBtn').onclick=()=>$('importFile').click();$('mobileExportBtn').onclick=exportBoard;$('mobileExportJogoBtn').onclick=exportJogo;$('mobilePublishBtn').onclick=()=>{closePanel();openPublish()};$('mobileDraftBtn').onclick=()=>{closePanel();openDraftSave()};$('mobileGoogleBtn').onclick=()=>{closePanel();toggleGoogleLogin()};$('mobileCloudPublishBtn').onclick=()=>{closePanel();openCloudPublish()};$('mobileCloudSaveBtn').onclick=()=>{closePanel();saveDraftToCloudNow()};
+      $('barNodeBtn').onclick=()=>openEditorSection('node');
+      $('barTilesBtn').onclick=()=>openEditorSection('tiles');
+      $('barUndoBtn').onclick=undo;
+      $('barTestBtn').onclick=testCurrentBoard;
+      $('barMoreBtn').onclick=()=>{$('workspace').classList.add('panel-open');$('panelToggle').setAttribute('aria-expanded','true')};
+      document.querySelectorAll('[data-node-tool]').forEach(b=>b.onclick=()=>setNodeTool(b.dataset.nodeTool));
+      document.querySelectorAll('[data-tile-tool]').forEach(b=>b.onclick=()=>setTileTool(b.dataset.tileTool));
+      $('settingsBtn').onclick=openSettings;
       $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;state.connectArmed=false;render()}});window.addEventListener('resize',()=>applyTransform());
       async function startApp(){
         try{
@@ -2454,12 +2674,15 @@
               }
               render();
             }
-            fit();updatePublishState();updateDraftState();updateCloudUI();initCloud().catch(()=>null);
+            fit();updatePublishState();updateDraftState();updateCloudUI();
             state.draftReady=true;
+            await initCloud().catch(()=>null);
             await checkGitHubDraft(localIsDemoOrEmpty||isUntouchedDemo()||!state.nodes.length);
+            setTimeout(maybeShowFirstLoginPrompt,600);
           }else{
             document.body.classList.add('player-mode');
             await loadGame();
+            setTimeout(maybeShowFirstLoginPrompt,600);
           }
         }catch(error){render();reportSaveError(error)}
         state.history=[];updateHistoryButtons();

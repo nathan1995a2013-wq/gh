@@ -37,6 +37,13 @@ O editor fica num endereço separado, que não aparece em nenhum lugar do jogo: 
 - Para **publicar**: clique em **Publicar no link do jogo** no editor. Na primeira vez, cole um token do GitHub criado em *Settings > Developer settings > Fine-grained tokens*, com acesso só a este repositório (`gh`) e permissão **Contents: Read and write** (nunca use sua senha). O token fica guardado só no seu aparelho e pode ser apagado no mesmo diálogo. O editor grava o `jogo.json` neste repositório e, a partir daí, qualquer pessoa que abrir o link do jogo joga o tabuleiro publicado; o progresso dos jogadores recomeça porque a versão do jogo mudou. Se você editar depois, o botão mostra **Publicar alterações ●** até publicar de novo. **Exportar jogo.json** continua como alternativa manual.
 - Mesmo que alguém descubra o endereço do admin, as edições ficam só no aparelho dessa pessoa: publicar exige o token com acesso de escrita a este repositório.
 
+
+## Interface do editor no celular
+
+Pensado para o polegar: barra inferior **Nó · Tiles · Desfazer · Testar · ⋯**. Tocando **Nó** abre a barrinha dele (criar em cadeia, mover arrastando, evento, horda, checkpoint ⚑, detalhes, deletar); tocando **Tiles** abre a dele (pintar, apagar, **pegar tile** já assentado — conta-gotas —, paleta, adicionar PNGs, girar, espelhar, tamanho, excluir tile). No editor não aparecem dados nem vida do jogador. O painel do nó sobe como folha de baixo (bottom sheet) e o estado da nuvem fica sempre visível no topo (☁ deslogado/salvando/salvo/erro).
+
+O login com Google é pedido **na primeira entrada** (jogo e editor), com opção de pular sem bloquear; não repete. Entrar/sair depois fica na engrenagem **⚙ Configurações**.
+
 ## Executar localmente
 
 Sirva a pasta por HTTP, por exemplo `python -m http.server 8000`, e abra `http://localhost:8000` (jogador) ou `http://localhost:8000/admin.html` (editor). Não é necessário instalar dependências. Abrir por `file://` não carrega o `jogo.json` nem instala o PWA.

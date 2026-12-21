@@ -18,7 +18,7 @@
   <style>
     :root{font-family:'Bahnschrift','Segoe UI',sans-serif;color:#e8ece2;background:#101a1b;--panel:#172324;--line:#344344;--muted:#91a09c;--lime:#d8f36a;--blue:#8ebeff;--orange:#ff875d;--cream:#e9eadf;--mono:'Cascadia Mono',Consolas,monospace;--display:'Bahnschrift SemiBold','Bahnschrift','Segoe UI',sans-serif}
     *{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#101a1b}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-    .app{height:100dvh;min-height:440px;display:grid;grid-template-rows:58px 1fr 76px;background:radial-gradient(ellipse at 48% 42%,#233333 0,#152222 47%,#101a1b 100%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    .app{height:100dvh;min-height:0;display:grid;grid-template-rows:58px minmax(0,1fr) 76px;background:radial-gradient(ellipse at 48% 42%,#233333 0,#152222 47%,#101a1b 100%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
     header{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #293737;background:#111c1d;z-index:5}.brand{font:700 19px var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:9px;color:#f1f3e9}.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--lime);color:#15201b;border-radius:6px;font:700 13px var(--mono)}.header-divider{height:22px;border-left:1px solid #344344}.board-name{font:500 13px var(--mono);color:#d8dfd3;min-width:80px}.save-state{font:11px var(--mono);color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:#7d9a8b}.save-state.saving .save-dot{background:#ffbf69;animation:pulse .8s infinite alternate}.save-state.saved .save-dot{background:var(--lime)}.save-state.error{color:#ffad9a}.save-state.error .save-dot{background:#ff875d}@keyframes pulse{to{opacity:.35}}
     .header-actions{display:flex;gap:7px}.quiet-btn,.icon-btn,.tool-btn{border:1px solid #344344;background:#1a2929;border-radius:6px;min-height:34px;padding:0 11px;font-size:12px;color:#d9e0d7;transition:background .16s,border-color .16s}.quiet-btn:hover,.icon-btn:hover,.tool-btn:hover{background:#273a39;border-color:#536561}.quiet-btn.primary{background:var(--lime);border-color:var(--lime);color:#18211c;font-weight:700}.icon-btn{width:35px;padding:0;display:grid;place-items:center;font-size:16px}.workspace{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) 286px;position:relative}.rail{border-right:1px solid #293737;background:#121e1e;display:flex;flex-direction:column;align-items:center;padding:11px 7px;gap:8px;z-index:4}.tool-btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:17px;color:#aab8af}.tool-btn.active{background:#d8f36a;color:#18211c;border-color:#d8f36a}.rail-spacer{flex:1}.rail .tool-btn:disabled{opacity:.35;cursor:not-allowed}
     .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;left:0;top:0;width:1600px;height:1000px;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.opening-edge{stroke:#7d94a8;stroke-dasharray:7 6;opacity:.65}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.opening{width:38px;height:38px;border-style:dashed;border-color:#7d94a8;background:#1d2c33;color:#b9cddd;font-size:11px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}
@@ -113,6 +113,12 @@
     .tool-subbar button.danger-tool{color:#ff9a87}
     .tool-subbar button.danger-tool.active{background:#ff875d;color:#2b1711}
     body.mode-editor .zoom-tools{bottom:96px}
+    /* Testar/jogo: tabuleiro ocupa a área toda, sem coluna fantasma nem corte */
+    body.mode-game .workspace{grid-template-columns:minmax(0,1fr)}
+    body.mode-game .rail,body.mode-game .editor-bar,body.mode-game .tool-subbar{display:none!important}
+    body.mode-game .board-area{min-width:0;min-height:0}
+    body.mode-game .zoom-tools{bottom:12px}
+    .workspace,.board-area{min-height:0;min-width:0}
     .sheet-handle{display:none}
     @media(max-width:850px){
       .rail{display:none!important}
@@ -272,6 +278,7 @@
       <button type="button" data-tile-tool="paint"><span class="bar-icon">▦</span>Pintar</button>
       <button type="button" data-tile-tool="erase"><span class="bar-icon">⌫</span>Apagar</button>
       <button type="button" data-tile-tool="picker"><span class="bar-icon">◎</span>Pegar tile</button>
+      <button type="button" data-tile-tool="invert"><span class="bar-icon">⇄</span>Inverter</button>
       <button type="button" data-tile-tool="palette"><span class="bar-icon">▤</span>Paleta</button>
       <button type="button" data-tile-tool="add"><span class="bar-icon">＋</span>Adicionar</button>
       <button type="button" data-tile-tool="delete" class="danger-tool"><span class="bar-icon">🗑</span>Excluir tile</button>
@@ -367,7 +374,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint'};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:4,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint',savedBoardsSyncAt:0,cloudSaveQueued:false};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):4}
@@ -408,9 +415,13 @@
       function updateHistoryButtons(){$('undoBtn').disabled=!state.history.length;$('redoBtn').disabled=!state.future.length;$('deleteBtn').disabled=state.selected==null;const bu=$('barUndoBtn');if(bu)bu.disabled=!state.history.length}
       function undo(){if(!state.history.length)return;state.future.push(snapshot());restore(state.history.pop());updateHistoryButtons()}
       function redo(){if(!state.future.length)return;state.history.push(snapshot());restore(state.future.pop());updateHistoryButtons()}
-      async function persistSnapshot(){
+      async function persistSnapshot(forceSavedSync=false){
         const data=snapshot();
         await storageSet(STORAGE_KEY,data);
+        // Sincronizar a lista de salvos (com backups/imagens) é o passo pesado:
+        // só a cada 30s no automático; forçado ao sair/testar/publicar/manual.
+        if(!forceSavedSync&&Date.now()-state.savedBoardsSyncAt<30000){state.dirty=false;await storageSet(LOCAL_UPDATED_KEY,new Date().toISOString()).catch(()=>{});setSaveStatus('saved','salvo neste aparelho');return}
+        state.savedBoardsSyncAt=Date.now();
         // O tabuleiro atual também fica em Tabuleiros salvos: fechar e reabrir
         // o editor (ou criar outro) nunca faz o que ele criou sumir.
         const boards=await savedBoards(),board=boards.find(item=>item.name===state.boardTitle);
@@ -433,7 +444,7 @@
         if(!state.isEditor||state.mode!=='editor')return;
         clearTimeout(state.autosave);state.autosave=null;
         if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
-        if(state.dirty)await persistSnapshot();
+        if(state.dirty||Date.now()-state.savedBoardsSyncAt>=30000)await persistSnapshot(true);
       }
       function scheduleSave(){
         // Jogando (inclusive testando pelo editor), nada do tabuleiro é gravado:
@@ -441,7 +452,10 @@
         if(state.mode==='game'){scheduleGameProgressSave();return}
         if(!state.isEditor)return;
         if(state.demoVersion&&state.demoSnapshot&&snapshot()===state.demoSnapshot){state.dirty=false;setSaveStatus('saved','demonstração');return}
-        state.dirty=true;setSaveStatus('saving','salvando');updatePublishState();scheduleDraftSave();scheduleCloudDraftSave();clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},350)
+        // Barato de propósito: nada de serializar o tabuleiro a cada toque.
+        // Local grava após 2,5s sem editar; nuvem/GitHub bem mais espaçados.
+        if(!state.dirty){state.dirty=true;setSaveStatus('saving','alterações pendentes')}
+        scheduleDraftSave();scheduleCloudDraftSave();clearTimeout(state.autosave);state.autosave=setTimeout(()=>{state.autosave=null;persistSnapshot().catch(reportSaveError)},2500)
       }
       function saveSavedBoards(boards){return storageSet(SAVED_KEY,JSON.stringify(boards))}
       function toast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
@@ -767,7 +781,8 @@
         const clean=(points||[]).filter(Boolean);if(!clean.length||!rect.width||!rect.height)return null;
         let minX=Math.min(...clean.map(p=>p.x)),maxX=Math.max(...clean.map(p=>p.x)),minY=Math.min(...clean.map(p=>p.y)),maxY=Math.max(...clean.map(p=>p.y));
         const width=Math.max(160,maxX-minX),height=Math.max(160,maxY-minY);
-        const zoom=clampZoomValue(Math.min(maxZoom,(rect.width-pad*2)/width,(rect.height-pad*2)/height));
+        const safePad=Math.max(24,Math.min(pad,rect.width*.18,rect.height*.18));
+        const zoom=clampZoomValue(Math.min(maxZoom,(rect.width-safePad*2)/width,(rect.height-safePad*2)/height));
         return{zoom,pan:{x:rect.width/2-(minX+maxX)/2*zoom,y:rect.height/2-(minY+maxY)/2*zoom}};
       }
       function pointsVisible(points,margin=70){
@@ -1213,6 +1228,9 @@
         resetHordeMass();
         $('gameLog').textContent='Abertura: você já está correndo, e a horda vem atrás. Fuja para o nó 1!';
         render();frameHordeAndPlayer();scheduleGameProgressSave();
+        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        if(state.mode!=='game')return;
+        frameHordeAndPlayer();
         if(travel>0){
           const result=await animateRun({playerPath:route.slice(playerStartIndex),hordePathOverride:route.slice(hordeStartIndex,hordeStartIndex+hordeTravel+1),phase:'intro',collide:false});
           if(result.cancelled||state.mode!=='game')return;
@@ -1374,10 +1392,9 @@
       function showModal(title,sub,body,actions=[]){$('modalTitle').textContent=title;$('modalSub').textContent=sub||'';$('modalBody').innerHTML=body;$('modalFoot').replaceChildren();actions.forEach(({label,primary,run})=>{const b=document.createElement('button');b.className=`quiet-btn ${primary?'primary':''}`;b.textContent=label;b.onclick=run;$('modalFoot').append(b)});if(!$('modal').open)$('modal').showModal()}
       function openTiles(){
         const choices=state.tiles.map(tile=>`<button class="tile-choice ${state.selectedTile===tile.id?'active':''}" data-tile="${tile.id}" title="${escapeHtml(tile.name)}" style="background-image:url('${tile.image}')"><span class="tile-name">${escapeHtml(String(tile.name||'tile').replace(/\.[^.]+$/,''))}</span></button>`).join('');
-        const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar.</p>`;
+        const html=`<div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar.</p>`;
         showModal('Tiles do cenário','Monte o fundo a partir de imagens PNG',html,[{label:'Fechar',run:()=>{$('modal').close();state.tool='tile';if(state.selectedTile&&state.selectedTile!=='eraser')state.tileToolMode='paint';else if(state.selectedTile==='eraser')state.tileToolMode='erase';syncToolButtons()}}]);
         $('tileSize').value=String(state.tileSize);
-        $('tileSize').onchange=e=>{pushHistory();state.tileSize=Number(e.target.value);render();scheduleSave()};
         $('addTilesBtn').onclick=()=>$('tilesFile').click();
         $('clearTilesBtn').onclick=()=>{if(!state.tileCells.length)return;pushHistory();state.tileCells=[];render();scheduleSave();openTiles()};
         $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';state.tileToolMode=button.dataset.tile==='eraser'?'erase':'paint';syncToolButtons();openTiles()});
@@ -1399,7 +1416,7 @@
         $('barTilesBtn').classList.toggle('active',state.editorSection==='tiles');
         const nodeActive=state.tool==='challenge'?'event':state.tool==='horde'?'horde':state.tool==='checkpoint'?'checkpoint':state.nodeToolMode;
         nodeBar.querySelectorAll('[data-node-tool]').forEach(b=>b.classList.toggle('active',b.dataset.nodeTool===nodeActive));
-        tileBar.querySelectorAll('[data-tile-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tileTool===state.tileToolMode));
+        tileBar.querySelectorAll('[data-tile-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tileTool==='invert'?!!state.tileFlipX:b.dataset.tileTool===state.tileToolMode));
       }
       function openEditorSection(section){
         if(state.editorSection===section){state.editorSection=null;syncEditorBars();return}
@@ -1423,6 +1440,7 @@
         state.editorSection='tiles';
         if(mode==='palette'){state.tileToolMode='paint';state.tool='tile';syncToolButtons();openTiles();return}
         if(mode==='add'){$('tilesFile').click();return}
+        if(mode==='invert'){state.tileFlipX=!state.tileFlipX;state.tileToolMode='paint';state.tool='tile';syncToolButtons();toast(state.tileFlipX?'Inverter ligado: os próximos tiles assentam espelhados':'Inverter desligado');return}
         if(mode==='delete'){state.tileToolMode='delete';state.tool='tile-delete';syncToolButtons();toast('Excluir: toque num tile assentado para apagar ele');return}
         state.tileToolMode=mode;
         if(mode==='picker'){state.tool='tile-picker';toast('Pegar tile: toque num tile já assentado')}
@@ -1579,10 +1597,9 @@
       function scheduleDraftSave(){
         if(!IS_ADMIN||!state.isEditor||state.mode!=='editor'||!state.draftReady)return;
         if(isUntouchedDemo())return;
-        updateDraftState();
         if(!savedGithubToken())return;
         clearTimeout(state.draftAutosave);
-        state.draftAutosave=setTimeout(()=>{state.draftAutosave=null;saveDraftToGitHub().catch(error=>{console.error('Falha ao salvar rascunho no GitHub:',error);updateDraftState('Não consegui salvar o rascunho no GitHub agora — ele continua neste aparelho. Confira a internet/token e toque em Salvar rascunho no GitHub.')})},5000);
+        state.draftAutosave=setTimeout(()=>{state.draftAutosave=null;saveDraftToGitHub().catch(error=>{console.error('Falha ao salvar rascunho no GitHub:',error);updateDraftState('Não consegui salvar o rascunho no GitHub agora — ele continua neste aparelho. Confira a internet/token e toque em Salvar rascunho no GitHub.')})},60000);
       }
       async function buildDraftPayload(now=new Date()){
         await flushPendingSave();
@@ -2139,18 +2156,19 @@
           if(state.cloudStatus!=='error')setCloudStatus('signed-out','Deslogado: suas alterações NÃO estão salvando na nuvem. Toque em Entrar com Google.');
           return;
         }
-        if(state.cloudStatus!=='saving')setCloudStatus('pending','Logado como '+cloudUserLabel(state.cloudUser)+'. Alterações aguardando salvamento na nuvem…');
+        if(state.cloudStatus!=='saving'&&state.cloudStatus!=='pending')setCloudStatus('pending','Logado como '+cloudUserLabel(state.cloudUser)+'. Alterações salvam na nuvem após uma pausa na edição (ou em Salvar na nuvem agora).');
         clearTimeout(state.cloudAutosave);
         state.cloudAutosave=setTimeout(()=>{state.cloudAutosave=null;saveDraftToCloud().catch(error=>{
           console.error('Falha ao salvar tabuleiro na nuvem:',error);
           const message=cloudErrorMessage(error,'salvar seu tabuleiro na nuvem');
           setCloudStatus('error',message);toast(message);
-        })},4000);
+        })},30000);
       }
-      async function saveDraftToCloud(adapter=cloud){
+      async function saveDraftToCloud(adapter=cloud,force=false){
         if(!adapter)throw new Error('firestore/unavailable: nuvem não inicializada');
         if(!state.cloudUser)throw new Error('firestore/unauthenticated: deslogado');
-        if(state.cloudSaving)return null;
+        if(state.cloudSaving){state.cloudSaveQueued=true;return null}
+        if(!force&&state.cloudSnapshot&&state.cloudSnapshot===snapshot())return null;
         state.cloudSaving=true;
         setCloudStatus('saving','Logado como '+cloudUserLabel(state.cloudUser)+'. Salvando seu tabuleiro na nuvem…');
         try{
@@ -2162,7 +2180,7 @@
           // do limite, e confirmado lendo de volta dentro de writeCloudDocument.
           const written=await writeCloudDocument(adapter,[...base,'draft'],payload);
           const boardsPayload=cloudSavedBoardsPayload(now,boards);
-          const boardsKey=state.cloudUser.uid+'|'+boardsPayload.savedBoardsJson;
+          const boardsKey=state.cloudUser.uid+'|'+boards.map(b=>b.name+'@'+(b.updated||'')).join('|');
           const writtenBoards=state.cloudSavedBoardsKey===boardsKey
             ?{bytes:0,chunks:0}
             :await writeCloudDocument(adapter,[...base,'savedBoards'],boardsPayload);
@@ -2176,7 +2194,7 @@
         }catch(error){
           setCloudStatus('error',cloudErrorMessage(error,'salvar seu tabuleiro na nuvem'));
           throw error;
-        }finally{state.cloudSaving=false;updateCloudUI()}
+        }finally{state.cloudSaving=false;updateCloudUI();if(state.cloudSaveQueued){state.cloudSaveQueued=false;scheduleCloudDraftSave()}}
       }
       async function saveDraftToCloudNow(){
         if(!IS_ADMIN||!state.isEditor)return;
@@ -2190,7 +2208,7 @@
         }
         clearTimeout(state.cloudAutosave);state.cloudAutosave=null;
         try{
-          await saveDraftToCloud();
+          await saveDraftToCloud(cloud,true);
           toast('Tabuleiro salvo na nuvem às '+draftTimeLabel(state.cloudSavedAt)+' ✓');
         }catch(error){
           console.error('Falha ao salvar tabuleiro na nuvem agora:',error);
@@ -2320,7 +2338,7 @@
           console.error('Falha ao salvar progresso na nuvem:',error);
           state.cloudProgressMessage=cloudErrorMessage(error,'salvar seu progresso na nuvem');
           updateCloudUI();toast(state.cloudProgressMessage);
-        })},1200);
+        })},8000);
       }
       async function saveProgressToCloud(adapter=cloud){
         if(!adapter||!state.cloudUser||!state.gameVersion||state.cloudProgressSaving)return null;
@@ -2474,7 +2492,7 @@
       function scheduleGameProgressSave(){
         if(state.isEditor||!state.gameProgressKey)return;
         clearTimeout(state.gameAutosave);
-        state.gameAutosave=setTimeout(()=>storageSet(state.gameProgressKey,JSON.stringify(gameProgressSnapshot())).catch(error=>{console.error('Falha ao salvar o progresso local:',error);toast('Não foi possível salvar seu progresso neste aparelho.')}),300);
+        state.gameAutosave=setTimeout(()=>storageSet(state.gameProgressKey,JSON.stringify(gameProgressSnapshot())).catch(error=>{console.error('Falha ao salvar o progresso local:',error);toast('Não foi possível salvar seu progresso neste aparelho.')}),1000);
         scheduleCloudProgressSave();
       }
       async function persistGameProgress(){
@@ -2642,7 +2660,7 @@
       document.querySelectorAll('[data-node-tool]').forEach(b=>b.onclick=()=>setNodeTool(b.dataset.nodeTool));
       document.querySelectorAll('[data-tile-tool]').forEach(b=>b.onclick=()=>setTileTool(b.dataset.tileTool));
       $('settingsBtn').onclick=openSettings;
-      $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;state.connectArmed=false;render()}});window.addEventListener('resize',()=>applyTransform());
+      $('modal').addEventListener('close',()=>{state.pendingMove=null});window.addEventListener('keydown',e=>{const active=document.activeElement,isEditing=active&&(['INPUT','TEXTAREA','SELECT'].includes(active.tagName)||active.isContentEditable);if(isEditing)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Delete'&&state.selected!=null&&state.mode==='editor')deleteNode(state.selected);else if(e.key==='Escape'){state.origin=null;state.connectArmed=false;render()}});let resizeTimer=null;const onViewportResize=()=>{applyTransform();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{applyTransform();if(state.mode==='game'&&state.cameraFollow&&!state.hordeAnimating)frameHordeAndPlayer()},180)};window.addEventListener('resize',onViewportResize);window.addEventListener('orientationchange',onViewportResize);if(window.visualViewport)window.visualViewport.addEventListener('resize',onViewportResize);
       async function startApp(){
         try{
           await initializeStorage();

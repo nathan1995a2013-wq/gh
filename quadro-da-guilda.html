@@ -111,6 +111,27 @@
             to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
+
+        /* Modais sem depender do Tailwind CDN */
+        .hidden { display: none !important; }
+        .flex { display: flex !important; }
+        #prayerModal, #assignModal, #exportModal, #deleteModal {
+            position: fixed; inset: 0; z-index: 50;
+            align-items: flex-end; justify-content: center;
+            background: rgba(0,0,0,.7); padding: 0;
+        }
+        #prayerModal.flex, #assignModal.flex, #exportModal.flex, #deleteModal.flex { display: flex !important; }
+        #prayerModal > div, #assignModal > div, #exportModal > div, #deleteModal > div {
+            width: 100%; max-height: 92vh; overflow-y: auto;
+        }
+        @media (min-width: 640px) {
+            #prayerModal, #assignModal, #exportModal, #deleteModal { align-items: center; padding: 1rem; }
+            #prayerModal > div { max-width: 28rem; }
+            #assignModal > div, #deleteModal > div { max-width: 24rem; }
+            #exportModal > div { max-width: 32rem; }
+        }
+        #emptyState:not(.hidden) { display: flex; }
+
         .animate-fade-in {
             animation: fadeIn 0.2s ease-out forwards;
         }
@@ -595,7 +616,7 @@
                 grid.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
-                lucide.createIcons();
+                if (window.lucide) lucide.createIcons();
                 return;
             }
 
@@ -682,7 +703,7 @@
                 `;
             }).join('');
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         /* Modal Nova / Editar Oração */
@@ -711,7 +732,7 @@
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             document.getElementById('prayerAuthor').focus();
         }
 
@@ -771,7 +792,7 @@
             const modal = document.getElementById('assignModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             document.getElementById('assignNameInput').focus();
         }
 
@@ -830,7 +851,7 @@
             const modal = document.getElementById('deleteModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeDeleteModal() {
@@ -929,7 +950,7 @@
             const modal = document.getElementById('exportModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeExportModal() {
@@ -966,7 +987,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             loadPrayers();
             renderBoard();
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         });
     </script>
 </body>

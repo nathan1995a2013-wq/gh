@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quadro da Guilda — Mural de Orações</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -410,7 +409,31 @@ header button{min-height:44px}
 @media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .active\:scale-95:active{transform:scale(.95)}
-    </style>
+    
+/* Compacto + destaque + icones proprios */
+header button{min-height:36px!important;padding:.45rem .7rem!important;font-size:12px!important;border-radius:.65rem!important}
+.filter-btn{padding:.32rem .55rem!important;font-size:11px!important}
+#boardGrid button{padding:.38rem .5rem!important;font-size:11px!important;border-radius:.6rem!important}
+form button, #exportModal button, #deleteModal button{padding-top:.55rem!important;padding-bottom:.55rem!important}
+.gicon{width:15px;height:15px;flex-shrink:0;display:inline-block;vertical-align:-2px}
+.gicon.lg{width:20px;height:20px}
+#syncStatus{font-size:11px;font-weight:700;color:#dec493;display:inline-flex;align-items:center;gap:.35rem;margin-top:.25rem;cursor:pointer}
+#syncStatus .dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 6px rgba(251,191,36,.8)}
+#syncStatus.ok .dot{background:#34d399;box-shadow:0 0 6px rgba(52,211,153,.8)}
+#syncStatus.err{color:#fca5a5}#syncStatus.err .dot{background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,.9)}
+.field-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a5a2b;display:flex;align-items:center;gap:.35rem}
+.field-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(184,146,90,.7),transparent)}
+.warrior-box{margin-top:.75rem;padding:.55rem .7rem;border-radius:.8rem;background:linear-gradient(135deg,rgba(60,36,21,.95),rgba(90,52,26,.95));border:1px solid rgba(224,178,84,.65);color:#f8e7b9;display:flex;align-items:center;gap:.55rem;box-shadow:inset 0 1px 0 rgba(255,225,180,.25)}
+.warrior-box .gicon{color:#e0b254;width:20px;height:20px}
+.warrior-box.empty{background:rgba(255,255,255,.45);color:#7a5b3e;border:1px dashed #b8925a;box-shadow:none}
+.warrior-box.empty .gicon{color:#b8925a}
+.request-box{margin-top:.35rem;padding:.6rem .7rem;border-radius:.8rem;background:rgba(255,255,255,.55);border-left:3px solid #b88224}
+#rulesBox{margin:0 1rem 1rem;background:rgba(35,19,10,.92);color:#f3e4c3;border:1px solid rgba(224,178,84,.5);border-radius:.9rem;padding:.7rem .9rem;font-size:11px}
+#rulesBox pre{white-space:pre-wrap;word-break:break-word;font-size:10.5px;background:rgba(0,0,0,.35);padding:.6rem;border-radius:.6rem;overflow:auto}
+#rulesBox summary{cursor:pointer;font-weight:800;color:#f3cf7a}
+</style>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body class="p-2 sm:p-4 md:p-6">
     <!-- Moldura principal do mural -->
@@ -422,15 +445,14 @@ header button{min-height:44px}
                     <div class="min-w-0">
                         <div class="flex items-center gap-2.5">
                             <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#e0b254]/15 border border-[#e0b254]/50 text-[#f3cf7a]">
-                                <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                                <i data-lucide="scroll"></i>
                             </span>
                             <div>
                                 <h1 class="font-guild text-xl sm:text-2xl font-extrabold tracking-wide text-[#f8e7b9] leading-tight">
                                     Quadro da Guilda
                                 </h1>
-                                <p id="headerCounter" class="text-xs text-[#dec493]">
-                                    Carregando orações...
-                                </p>
+                                <p id="headerCounter" class="text-xs text-[#dec493]">Carregando orações...</p>
+                                <span id="syncStatus" title="Estado da sincronização compartilhada"><span class="dot"></span><span id="syncText">Conectando ao mural compartilhado…</span></span>
                             </div>
                         </div>
                     </div>
@@ -443,7 +465,7 @@ header button{min-height:44px}
                             title="Exportar lista para WhatsApp"
                             class="flex-1 sm:flex-initial justify-center flex items-center gap-1.5 bg-gradient-to-b from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 active:scale-95 text-[#f8f1e0] font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-emerald-300/40 shadow-lg transition cursor-pointer"
                         >
-                            <i data-lucide="message-circle" class="w-4 h-4 stroke-[2.2]"></i>
+                            <i data-lucide="chat"></i>
                             <span>Exportar p/ WhatsApp</span>
                         </button>
 
@@ -452,7 +474,7 @@ header button{min-height:44px}
                             onclick="openPrayerModal()"
                             class="flex-1 sm:flex-initial justify-center flex items-center gap-1.5 bg-gradient-to-b from-[#e0b254] to-[#b88224] hover:from-[#ecc066] hover:to-[#c9902b] active:scale-95 text-[#2b180e] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-[#f7dfa4]/60 shadow-lg transition cursor-pointer"
                         >
-                            <i data-lucide="plus-circle" class="w-4 h-4 stroke-[2.5]"></i>
+                            <i data-lucide="plus"></i>
                             <span>+ Nova Oração</span>
                         </button>
                     </div>
@@ -482,14 +504,20 @@ header button{min-height:44px}
                 <!-- Estado vazio -->
                 <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-16 px-4">
                     <div class="parchment-card rounded-2xl border-2 border-[#b8925a] px-7 py-8 max-w-sm">
-                        <i data-lucide="feather" class="w-10 h-10 mx-auto text-[#7a4b24] mb-3"></i>
+                        <i data-lucide="feather"></i>
                         <p class="font-guild text-lg font-bold text-[#2d190e]">Nenhuma oração por aqui</p>
                         <p class="text-xs text-[#694a2d] mt-1.5">
                             Toque em <strong>+ Nova Oração</strong> para fixar um pedido no mural.
                         </p>
                     </div>
                 </div>
-            </main>
+            <details id="rulesBox"><summary>⚙ Sincronização / regras do Firebase</summary>
+<p>Para qualquer pessoa que abrir o link ver o mural atualizado, cole isto nas Regras do Firestore (projeto rastro-1d305), junto das regras que já existem:</p>
+<pre>match /quadro/{document} {
+  allow read, write: if true;
+}</pre>
+<p>Sem isso o mural funciona só neste aparelho e o indicador no topo mostra o erro.</p></details>
+</main>
         </div>
     </div>
 
@@ -498,11 +526,11 @@ header button{min-height:44px}
         <div class="parchment-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#b8925a] animate-fade-in">
             <div class="bg-[#3c2415] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#d4a346]/60">
                 <h2 id="prayerModalTitle" class="font-guild text-base font-bold text-[#f8e7b9] flex items-center gap-2">
-                    <i data-lucide="scroll" class="w-4 h-4 text-[#e0b254]"></i>
+                    <i data-lucide="scroll"></i>
                     <span>Nova Oração</span>
                 </h2>
                 <button type="button" onclick="closePrayerModal()" class="p-1.5 rounded-lg text-[#e0cba3] hover:bg-white/10 transition cursor-pointer" aria-label="Fechar">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i data-lucide="x"></i>
                 </button>
             </div>
 
@@ -511,7 +539,7 @@ header button{min-height:44px}
 
                 <div>
                     <label for="prayerAuthor" class="block text-xs font-bold uppercase tracking-wider text-[#5c3a21] mb-1">
-                        Solicitante *
+                        Quem pediu *
                     </label>
                     <input
                         id="prayerAuthor"
@@ -552,13 +580,13 @@ header button{min-height:44px}
 
                 <div>
                     <label for="prayerAssigned" class="block text-xs font-bold uppercase tracking-wider text-[#5c3a21] mb-1">
-                        Atribuído a (opcional)
+                        Guerreiro que vai orar (opcional)
                     </label>
                     <input
                         id="prayerAssigned"
                         type="text"
                         maxlength="60"
-                        placeholder="Nome de quem vai orar"
+                        placeholder="Nome do guerreiro de oração"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#c9b28a] focus:border-[#8b1e1e] outline-none text-sm text-[#2c1d11]"
                     >
                 </div>
@@ -587,11 +615,11 @@ header button{min-height:44px}
         <div class="parchment-card w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#b8925a] animate-fade-in">
             <div class="bg-[#3c2415] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#d4a346]/60">
                 <h2 class="font-guild text-base font-bold text-[#f8e7b9] flex items-center gap-2">
-                    <i data-lucide="user-check" class="w-4 h-4 text-[#e0b254]"></i>
+                    <i data-lucide="user-check"></i>
                     <span>Atribuir Oração</span>
                 </h2>
                 <button type="button" onclick="closeAssignModal()" class="p-1.5 rounded-lg text-[#e0cba3] hover:bg-white/10 transition cursor-pointer" aria-label="Fechar">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i data-lucide="x"></i>
                 </button>
             </div>
 
@@ -601,7 +629,7 @@ header button{min-height:44px}
 
                 <div>
                     <label for="assignNameInput" class="block text-xs font-bold uppercase tracking-wider text-[#5c3a21] mb-1">
-                        Quem vai orar? *
+                        Guerreiro que vai orar *
                     </label>
                     <input
                         id="assignNameInput"
@@ -637,11 +665,11 @@ header button{min-height:44px}
         <div class="parchment-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#b8925a] animate-fade-in">
             <div class="bg-[#3c2415] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#d4a346]/60">
                 <h2 class="font-guild text-base font-bold text-[#f8e7b9] flex items-center gap-2">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <i data-lucide="chat"></i>
                     <span>Exportar p/ WhatsApp</span>
                 </h2>
                 <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-lg text-[#e0cba3] hover:bg-white/10 transition cursor-pointer" aria-label="Fechar">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i data-lucide="x"></i>
                 </button>
             </div>
 
@@ -683,7 +711,7 @@ header button{min-height:44px}
                         onclick="copyExportText()"
                         class="flex-1 py-3 rounded-xl bg-[#e5d5b4] hover:bg-[#d8c49d] text-[#2c1d11] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer active:scale-95"
                     >
-                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <i data-lucide="copy"></i>
                         <span id="copyExportLabel">Copiar Texto</span>
                     </button>
                     <button
@@ -691,7 +719,7 @@ header button{min-height:44px}
                         onclick="openExportWhatsApp()"
                         class="flex-1 py-3 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-1.5 transition cursor-pointer active:scale-95"
                     >
-                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <i data-lucide="external"></i>
                         <span>Abrir no WhatsApp</span>
                     </button>
                 </div>
@@ -704,11 +732,11 @@ header button{min-height:44px}
         <div class="parchment-card w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#b8925a] animate-fade-in">
             <div class="bg-[#3c2415] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#d4a346]/60">
                 <h2 class="font-guild text-base font-bold text-[#f8e7b9] flex items-center gap-2">
-                    <i data-lucide="trash-2" class="w-4 h-4 text-red-400"></i>
+                    <i data-lucide="trash"></i>
                     <span>Excluir Oração</span>
                 </h2>
                 <button type="button" onclick="closeDeleteModal()" class="p-1.5 rounded-lg text-[#e0cba3] hover:bg-white/10 transition cursor-pointer" aria-label="Fechar">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                    <i data-lucide="x"></i>
                 </button>
             </div>
 
@@ -747,6 +775,90 @@ header button{min-height:44px}
 
     <script>
         const STORAGE_KEY = 'quadro_da_guilda_oracoes_v1';
+
+        const ICON_PATHS = {
+            scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M9 9h7M9 13h5"/>',
+            flame:'<path d="M12 3c1 3-3 4.5-3 8a3 3 0 0 0 6 0c0-1-.5-2-1-3 2 1 3.5 3 3.5 5.5A5.5 5.5 0 0 1 6.5 13C6.5 8 11 6.5 12 3z"/>',
+            sword:'<path d="M5 19l9.5-9.5"/><path d="M14 4l6 6-7 1-1-7z"/><path d="M5 15l4 4"/><path d="M3 21l2-2"/>',
+            shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 8v6M9 11h6"/>',
+            chat:'<path d="M12 4a8 8 0 0 0-6.9 12L4 20l4.2-1.1A8 8 0 1 0 12 4z"/><path d="M9 10h6M9 13.5h4"/>',
+            plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+            check:'<path d="M5 13l4 4L19 7"/>',
+            'user-plus':'<circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-5 6-5 1.2 0 2.3.3 3.2.9"/><path d="M18 15v6M15 18h6"/>',
+            'user-check':'<circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-5 6-5 1.4 0 2.7.4 3.7 1.2"/><path d="M15.5 18.5l2 2 3.5-4"/>',
+            pencil:'<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/>',
+            trash:'<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+            send:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+            rotate:'<path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 16v-6h6"/>',
+            x:'<path d="M6 6l12 12M18 6L6 18"/>',
+            copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+            external:'<path d="M14 4h6v6M20 4L11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+            feather:'<path d="M20 4c-6 0-12 5-13 13l-2 3 3-2C16 17 20 11 20 4z"/><path d="M7 17L17 7"/>'
+        };
+        function icon(name, cls) {
+            return '<svg class="gicon ' + (cls||'') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name]||ICON_PATHS.scroll) + '</svg>';
+        }
+        const ICON_MAP = {'scroll-text':'scroll','message-circle':'chat','plus-circle':'plus','trash-2':'trash','rotate-ccw':'rotate','external-link':'external'};
+        function hydrateIcons(root) {
+            (root||document).querySelectorAll('i[data-lucide]').forEach(el => {
+                const name = ICON_MAP[el.dataset.lucide] || el.dataset.lucide;
+                const span = document.createElement('span');
+                span.innerHTML = icon(name, el.className.includes('w-10')||el.className.includes('w-5') ? 'lg' : '');
+                el.replaceWith(span.firstChild);
+            });
+        }
+
+        /* ===== Sincronização compartilhada (Firebase/Firestore) ===== */
+        const FIREBASE_CONFIG = {apiKey:"AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio",authDomain:"rastro-1d305.firebaseapp.com",projectId:"rastro-1d305",storageBucket:"rastro-1d305.firebasestorage.app",messagingSenderId:"299950658106",appId:"1:299950658106:web:6e94b3c25a569a2cd65b03"};
+        let cloudDoc = null, cloudReady = false, lastRemoteJson = '', pushTimer = null;
+        function setSync(state, text) {
+            const el = document.getElementById('syncStatus');
+            if (!el) return;
+            el.className = state === 'ok' ? 'ok' : (state === 'err' ? 'err' : '');
+            el.id = 'syncStatus';
+            document.getElementById('syncText').textContent = text;
+        }
+        function prayersJson() { return JSON.stringify(prayers); }
+        function pushToCloud() {
+            if (!cloudDoc || !cloudReady) return;
+            const json = prayersJson();
+            if (json === lastRemoteJson) { setSync('ok','Mural atualizado ✓'); return; }
+            setSync('','Sincronizando…');
+            cloudDoc.set({prayersJson: json, updatedAt: Date.now()}, {merge:true})
+                .then(() => { lastRemoteJson = json; setSync('ok','Mural atualizado ✓ ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})); })
+                .catch(err => setSync('err','Erro ao sincronizar: ' + (err.code||'') + ' ' + (err.message||err) + (err.code==='permission-denied' ? ' — cole a regra do quadro no Firebase (veja no fim do mural).' : '')));
+        }
+        function queueCloudPush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 400); }
+        function initCloudSync() {
+            try {
+                if (!window.firebase || !firebase.firestore) { setSync('err','Firebase não carregou — mural só neste aparelho.'); return; }
+                if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+                cloudDoc = firebase.firestore().collection('quadro').doc('mural');
+                cloudDoc.onSnapshot(snap => {
+                    cloudReady = true;
+                    const data = snap.exists ? snap.data() : null;
+                    if (data && typeof data.prayersJson === 'string') {
+                        if (data.prayersJson !== prayersJson()) {
+                            try {
+                                const parsed = JSON.parse(data.prayersJson);
+                                if (Array.isArray(parsed)) { prayers = parsed; persistLocal(); renderBoard(); }
+                            } catch(e) { console.error(e); }
+                        }
+                        lastRemoteJson = data.prayersJson;
+                        setSync('ok','Mural atualizado ✓ ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+                    } else {
+                        lastRemoteJson = '';
+                        pushToCloud(); // primeira vez: semeia o mural compartilhado
+                    }
+                }, err => {
+                    cloudReady = false;
+                    setSync('err','Sem sincronização: ' + (err.code||'') + ' ' + (err.message||err) + (err.code==='permission-denied' ? ' — cole a regra do quadro no Firebase (veja no fim do mural).' : ''));
+                });
+            } catch (err) {
+                setSync('err','Sem sincronização: ' + (err.message||err));
+            }
+        }
+
 
         const RANK_META = {
             urgente: { label: 'Urgente', icon: '🔴', pinClass: 'pin-urgente', badgeClass: 'bg-red-100 text-red-900 border-red-300' },
@@ -817,7 +929,7 @@ header button{min-height:44px}
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) {
                     prayers = [...DEFAULT_PRAYERS];
-                    savePrayers();
+                    persistLocal();
                     return;
                 }
                 const parsed = JSON.parse(raw);
@@ -828,13 +940,13 @@ header button{min-height:44px}
             }
         }
 
+        function persistLocal() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prayers)); }
+            catch (err) { console.error('Erro ao salvar localmente:', err); }
+        }
         function savePrayers() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(prayers));
-            } catch (err) {
-                console.error('Erro ao salvar orações:', err);
-                showToast('Não foi possível salvar localmente.');
-            }
+            persistLocal();
+            queueCloudPush();
         }
 
         function updateHeaderCounter() {
@@ -891,7 +1003,7 @@ header button{min-height:44px}
                 grid.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
-                if (window.lucide) lucide.createIcons();
+                
                 return;
             }
 
@@ -909,18 +1021,18 @@ header button{min-height:44px}
                 const rank = RANK_META[p.rank] || RANK_META.normal;
                 const assignedHtml = p.assignedTo
                     ? `<div class="mt-3 px-3 py-2 rounded-xl bg-emerald-900/10 border border-emerald-900/20 text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                           <i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i>
+                           ${icon('user-check')}
                            <span class="truncate">Atribuído a ${escapeHtml(p.assignedTo)}</span>
                        </div>`
                     : '';
 
                 const completeBtn = p.status !== 'concluida'
                     ? `<button type="button" onclick="completePrayer('${p.id}')" class="flex-1 py-2 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                           <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                           ${icon('check')}
                            <span>Concluir Oração</span>
                        </button>`
                     : `<button type="button" onclick="reopenPrayer('${p.id}')" class="flex-1 py-2 px-2.5 rounded-xl bg-[#e4d3b0] hover:bg-[#d5c197] text-[#2c1d11] text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                           ${icon('rotate')}
                            <span>Reabrir</span>
                        </button>`;
 
@@ -929,31 +1041,22 @@ header button{min-height:44px}
                         <div class="pushpin ${rank.pinClass} absolute -top-2.5 left-1/2 -translate-x-1/2" title="Rank ${escapeHtml(rank.label)}"></div>
 
                         <div>
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 class="font-guild text-lg font-extrabold text-[#2a170c] leading-snug break-words">
-                                    ${escapeHtml(p.author)}
-                                </h3>
-                                <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${rank.badgeClass}">
-                                    ${rank.icon} ${rank.label}
-                                </span>
+                            <div class="field-label">${icon('scroll')} Quem pediu</div>
+                            <div class="flex items-start justify-between gap-2" style="margin-top:.2rem">
+                                <h3 class="font-guild text-xl font-extrabold text-[#2a170c] leading-snug break-words">${escapeHtml(p.author)}</h3>
+                                <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${rank.badgeClass}">${rank.icon} ${rank.label}</span>
                             </div>
-
-                            <div class="mt-1.5 flex items-center justify-between gap-2">
-                                ${statusBadge[p.status] || statusBadge.aberta}
-                            </div>
-
-                            ${p.description
-                                ? `<p class="mt-3 text-sm text-[#3c2718] leading-relaxed whitespace-pre-line break-words">${escapeHtml(p.description)}</p>`
-                                : `<p class="mt-3 text-xs italic text-[#7a5b3e]">Sem observações adicionais.</p>`
-                            }
-
-                            ${assignedHtml}
+                            <div class="mt-1.5">${statusBadge[p.status] || statusBadge.aberta}</div>
+                            <div class="field-label" style="margin-top:.8rem">${icon('flame')} Pedido</div>
+                            <div class="request-box">${p.description ? `<p class="text-[15px] font-semibold text-[#2c1d11] leading-relaxed whitespace-pre-line break-words">${escapeHtml(p.description)}</p>` : `<p class="text-xs italic text-[#7a5b3e]">Sem observações adicionais.</p>`}</div>
+                            <div class="field-label" style="margin-top:.8rem">${icon('sword')} Guerreiro que vai orar</div>
+                            ${p.assignedTo ? `<div class="warrior-box">${icon('shield','lg')}<span class="font-guild text-base font-extrabold truncate">${escapeHtml(p.assignedTo)}</span></div>` : `<div class="warrior-box empty">${icon('shield','lg')}<span class="text-xs font-bold">Aguardando um guerreiro — toque em Atribuir</span></div>`}
                         </div>
 
                         <div class="mt-4 pt-3 border-t border-[#c4a778]/70 space-y-2">
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="openAssignModal('${p.id}')" class="flex-1 py-2 px-2.5 rounded-xl bg-[#3c2415] hover:bg-[#53331f] text-[#f8e7b9] text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                                    ${icon('user-plus')}
                                     <span>Atribuir Oração</span>
                                 </button>
                                 ${completeBtn}
@@ -961,15 +1064,15 @@ header button{min-height:44px}
 
                             <div class="flex items-center justify-between gap-1.5">
                                 <button type="button" onclick="shareSinglePrayer('${p.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-950 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                                    <i data-lucide="send" class="w-3 h-3"></i>
+                                    ${icon('send')}
                                     <span>WhatsApp</span>
                                 </button>
                                 <button type="button" onclick="openPrayerModal('${p.id}')" class="py-1.5 px-2.5 rounded-lg bg-black/5 hover:bg-black/10 text-[#3c2415] text-[11px] font-bold flex items-center gap-1 transition cursor-pointer">
-                                    <i data-lucide="pencil" class="w-3 h-3"></i>
+                                    ${icon('pencil')}
                                     <span>Editar</span>
                                 </button>
                                 <button type="button" onclick="openDeleteModal('${p.id}')" class="py-1.5 px-2.5 rounded-lg bg-red-900/10 hover:bg-red-900/20 text-red-900 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer">
-                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    ${icon('trash')}
                                     <span>Excluir</span>
                                 </button>
                             </div>
@@ -978,7 +1081,7 @@ header button{min-height:44px}
                 `;
             }).join('');
 
-            if (window.lucide) lucide.createIcons();
+            
         }
 
         /* Modal Nova / Editar Oração */
@@ -1007,7 +1110,7 @@ header button{min-height:44px}
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
+            
             document.getElementById('prayerAuthor').focus();
         }
 
@@ -1061,13 +1164,13 @@ header button{min-height:44px}
             if (!p) return;
 
             document.getElementById('assignPrayerId').value = p.id;
-            document.getElementById('assignSubtitle').textContent = `Solicitante: ${p.author}`;
+            document.getElementById('assignSubtitle').textContent = `Quem pediu: ${p.author}`;
             document.getElementById('assignNameInput').value = p.assignedTo || '';
 
             const modal = document.getElementById('assignModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
+            
             document.getElementById('assignNameInput').focus();
         }
 
@@ -1126,7 +1229,7 @@ header button{min-height:44px}
             const modal = document.getElementById('deleteModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
+            
         }
 
         function closeDeleteModal() {
@@ -1155,9 +1258,9 @@ header button{min-height:44px}
                 : (p.status === 'andamento' ? 'Em Andamento' : 'Concluída');
 
             let msg = `🙏 *PEDIDO DE ORAÇÃO — QUADRO DA GUILDA*\n`;
-            msg += `*Solicitante:* ${p.author}\n`;
+            msg += `*Quem pediu:* ${p.author}\n`;
             msg += `*Rank:* ${rank.icon} ${rank.label} | *Status:* ${statusText}\n`;
-            if (p.assignedTo) msg += `*Atribuído a:* ${p.assignedTo}\n`;
+            if (p.assignedTo) msg += `*Guerreiro que vai orar:* ${p.assignedTo}\n`;
             if (p.description) msg += `\n_${p.description}_\n`;
             msg += `\n🔗 ${window.location.href}`;
 
@@ -1181,7 +1284,7 @@ header button{min-height:44px}
                     const rank = RANK_META[p.rank] || RANK_META.normal;
                     let block = `${i + 1}. *${p.author}* (${rank.icon} ${rank.label})`;
                     if (p.description) block += `\n   _${p.description}_`;
-                    if (p.assignedTo) block += `\n   🙏 *Atribuído a:* ${p.assignedTo}`;
+                    if (p.assignedTo) block += `\n   🙏 *Guerreiro que vai orar:* ${p.assignedTo}`;
                     return block;
                 });
                 return `${title} (${items.length})\n${lines.join('\n\n')}\n\n`;
@@ -1225,7 +1328,7 @@ header button{min-height:44px}
             const modal = document.getElementById('exportModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
+            
         }
 
         function closeExportModal() {
@@ -1260,9 +1363,11 @@ header button{min-height:44px}
 
         /* Inicialização */
         window.addEventListener('DOMContentLoaded', () => {
+            hydrateIcons();
             loadPrayers();
             renderBoard();
-            if (window.lucide) lucide.createIcons();
+            initCloudSync();
+            
         });
     </script>
 </body>

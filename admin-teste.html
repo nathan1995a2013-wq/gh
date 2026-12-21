@@ -97,24 +97,28 @@
     #settingsBtn{width:44px;height:44px;min-height:44px;font-size:19px}
     body.mode-editor .game-controls,body.mode-editor .hud,body.mode-editor .mode-switch{display:none!important}
     .editor-bar{display:none}
-    body.mode-editor .editor-bar{display:flex;grid-column:1/-1;align-items:stretch;justify-content:space-around;gap:4px;width:100%}
+    body.mode-editor .editor-bar{display:flex;position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:6px;width:54px}
+    body.mode-editor .editor-bar button{min-width:54px;min-height:54px;background:#111c1df2;border:1px solid #344344;font-size:10px}
+    body.mode-editor footer{min-height:12px}
+    body.mode-editor .rail{display:none!important}
+    body.mode-editor .workspace{grid-template-columns:minmax(0,1fr) 286px}
     .editor-bar button,.tool-subbar button{border:0;background:transparent;color:#c9d4c7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:52px;padding:5px 6px;border-radius:8px;font-size:11px;line-height:1.1}
     .editor-bar button .bar-icon,.tool-subbar button .bar-icon{font-size:19px;line-height:1}
     .editor-bar button.active,.tool-subbar button.active{background:var(--lime);color:#18211c;font-weight:700}
     .editor-bar button:disabled,.tool-subbar button:disabled{opacity:.35;cursor:not-allowed}
-    .tool-subbar{position:fixed;left:0;right:0;bottom:76px;z-index:7;display:none;gap:2px;padding:6px 8px calc(6px);background:#111c1df2;border-top:1px solid #344344;overflow-x:auto;scrollbar-width:none}
+    .tool-subbar{position:fixed;left:70px;right:8px;bottom:12px;border-radius:12px;border:1px solid #344344;z-index:7;display:none;gap:2px;padding:6px 8px calc(6px);background:#111c1df2;border-top:1px solid #344344;overflow-x:auto;scrollbar-width:none}
     .tool-subbar::-webkit-scrollbar{display:none}
     body.mode-editor .tool-subbar.open{display:flex}
     .tool-subbar button{flex:1 0 auto;min-width:62px;background:#1a2929;border:1px solid #2c3d3c}
     .tool-subbar button.danger-tool{color:#ff9a87}
     .tool-subbar button.danger-tool.active{background:#ff875d;color:#2b1711}
-    body.mode-editor .zoom-tools{bottom:150px}
+    body.mode-editor .zoom-tools{bottom:96px}
     .sheet-handle{display:none}
     @media(max-width:850px){
       .rail{display:none!important}
       body.mode-editor .workspace,body.player-mode .workspace{grid-template-columns:minmax(0,1fr)}
-      .tool-subbar{bottom:84px}
-      body.mode-editor .zoom-tools{bottom:158px;right:10px}
+      .tool-subbar{bottom:12px}
+      body.mode-editor .zoom-tools{bottom:96px;right:10px}
       .cloud-pill{padding:5px 8px;font-size:10px}
       .board-name{max-width:56px}
       /* Painel vira bottom sheet */
@@ -125,9 +129,9 @@
     }
     @media(max-width:520px){
       .app{grid-template-rows:48px minmax(0,1fr) 88px}
-      .tool-subbar{bottom:88px}
-      body.mode-editor .zoom-tools{bottom:162px}
-      .editor-bar button{min-width:52px;min-height:56px}
+      .tool-subbar{bottom:12px}
+      body.mode-editor .zoom-tools{bottom:96px}
+      .editor-bar button{min-width:52px;min-height:52px}
       .cloud-pill #cloudPillText{max-width:86px;overflow:hidden;text-overflow:ellipsis}
     }
   </style>
@@ -270,9 +274,6 @@
       <button type="button" data-tile-tool="picker"><span class="bar-icon">◎</span>Pegar tile</button>
       <button type="button" data-tile-tool="palette"><span class="bar-icon">▤</span>Paleta</button>
       <button type="button" data-tile-tool="add"><span class="bar-icon">＋</span>Adicionar</button>
-      <button type="button" data-tile-tool="rotate"><span class="bar-icon">↻</span>Girar</button>
-      <button type="button" data-tile-tool="flip"><span class="bar-icon">↔</span>Espelhar</button>
-      <button type="button" data-tile-tool="size"><span class="bar-icon">⤢</span><span id="tileSizeLabel">Tamanho</span></button>
       <button type="button" data-tile-tool="delete" class="danger-tool"><span class="bar-icon">🗑</span>Excluir tile</button>
     </nav>
     <footer>
@@ -1265,11 +1266,22 @@
 
       function tileCellAtPoint(point){
         const cell=tileAtPoint(point);
-        return state.tileCells.find(item=>{
+        const exact=state.tileCells.find(item=>{
           const gx=Number(item.gx ?? Math.floor((item.x||0)/state.tileSize));
           const gy=Number(item.gy ?? Math.floor((item.y||0)/state.tileSize));
           return gx===cell.gx&&gy===cell.gy;
-        })||null;
+        });
+        if(exact)return exact;
+        // Tolerância de dedo: pega o tile assentado mais perto do toque.
+        let best=null,bestDist=Infinity;
+        state.tileCells.forEach(item=>{
+          const gx=Number(item.gx ?? Math.floor((item.x||0)/state.tileSize));
+          const gy=Number(item.gy ?? Math.floor((item.y||0)/state.tileSize));
+          const cx=800+(gx-gy)*state.tileSize/2,cy=70+(gx+gy)*state.tileSize/4;
+          const d=Math.hypot(point.x-cx,(point.y-cy)*2);
+          if(d<bestDist){bestDist=d;best=item}
+        });
+        return bestDist<=state.tileSize*.75?best:null;
       }
       function pickTileAtPoint(point){
         const cell=tileCellAtPoint(point);
@@ -1283,9 +1295,9 @@
         toast('Tile pego: '+String(tile.name||'tile').replace(/\.[^.]+$/,'')+' · toque ou arraste para pintar');
         return true;
       }
-      function deleteSelectedTile(){
-        const tile=state.tiles.find(t=>t.id===state.selectedTile);
-        if(!tile){toast('Escolha um tile na paleta para excluir');openTiles();return}
+      function deleteSelectedTile(tileArg){
+        const tile=tileArg||state.tiles.find(t=>t.id===state.selectedTile);
+        if(!tile){state.tileToolMode='delete';state.tool='tile-delete';syncToolButtons();toast('Excluir: toque num tile assentado');return}
         const placed=state.tileCells.filter(c=>c.tileId===tile.id).length;
         showModal('Excluir tile?','Sai da paleta e do tabuleiro',`<p class="preview-copy">Excluir <strong>${escapeHtml(String(tile.name||'tile'))}</strong>?${placed?` Ele está assentado em ${placed} lugar${placed===1?'':'es'}, que também serão apagados.`:''} Dá para desfazer depois.</p>`,[
           {label:'Cancelar',run:()=>$('modal').close()},
@@ -1386,6 +1398,10 @@
         if(p.pan&&isTap){state.pan.x=p.panStartX;state.pan.y=p.panStartY}
         if(state.mode==='editor'&&state.tool==='tile-picker'){
           if(isTap)pickTileAtPoint(mapPoint(e.clientX,e.clientY));
+          return;
+        }
+        if(state.mode==='editor'&&state.tool==='tile-delete'){
+          if(isTap){const cell=tileCellAtPoint(mapPoint(e.clientX,e.clientY));const tile=cell&&state.tiles.find(t=>t.id===cell.tileId);if(tile)deleteSelectedTile(tile);else toast('Nenhum tile assentado aí para excluir')}
           return;
         }
         if(state.mode==='editor'&&state.tool==='tile'){
@@ -2035,25 +2051,20 @@
       function showModal(title,sub,body,actions=[]){$('modalTitle').textContent=title;$('modalSub').textContent=sub||'';$('modalBody').innerHTML=body;$('modalFoot').replaceChildren();actions.forEach(({label,primary,run})=>{const b=document.createElement('button');b.className=`quiet-btn ${primary?'primary':''}`;b.textContent=label;b.onclick=run;$('modalFoot').append(b)});if(!$('modal').open)$('modal').showModal()}
       function openTiles(){
         const choices=state.tiles.map(tile=>`<button class="tile-choice ${state.selectedTile===tile.id?'active':''}" data-tile="${tile.id}" title="${escapeHtml(tile.name)}" style="background-image:url('${tile.image}')"><span class="tile-name">${escapeHtml(String(tile.name||'tile').replace(/\.[^.]+$/,''))}</span></button>`).join('');
-        const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="section-title">Transformação do próximo tile</div><div class="tile-transforms"><button class="quiet-btn" id="tileRotateLeft" title="Girar 90 graus para a esquerda">↺ Girar -90°</button><button class="quiet-btn" id="tileRotateRight" title="Girar 90 graus para a direita">↻ Girar +90°</button><button class="quiet-btn ${state.tileFlipX?'primary':''}" id="tileFlipX">↔ Inverter horizontal</button><button class="quiet-btn ${state.tileFlipY?'primary':''}" id="tileFlipY">↕ Inverter vertical</button></div><div class="status-message" id="tileTransformStatus">Rotação: ${state.tileRotation}° · espelhamento: ${state.tileFlipX?'H':''}${state.tileFlipY?'V':''||'nenhum'}</div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar. As transformações são aplicadas apenas ao próximo tile colocado.</p>`;
+        const html=`<div class="field"><label for="tileSize">Tamanho da célula</label><select id="tileSize"><option value="64">64 px</option><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px · alta resolução</option></select></div><div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar.</p>`;
         showModal('Tiles do cenário','Monte o fundo a partir de imagens PNG',html,[{label:'Fechar',run:()=>{$('modal').close();state.tool='tile';if(state.selectedTile&&state.selectedTile!=='eraser')state.tileToolMode='paint';else if(state.selectedTile==='eraser')state.tileToolMode='erase';syncToolButtons()}}]);
         $('tileSize').value=String(state.tileSize);
         $('tileSize').onchange=e=>{pushHistory();state.tileSize=Number(e.target.value);render();scheduleSave()};
         $('addTilesBtn').onclick=()=>$('tilesFile').click();
         $('clearTilesBtn').onclick=()=>{if(!state.tileCells.length)return;pushHistory();state.tileCells=[];render();scheduleSave();openTiles()};
-        const updateTransform=()=>{const flips=[state.tileFlipX?'horizontal':null,state.tileFlipY?'vertical':null].filter(Boolean);state.tileRotation=(state.tileRotation%360+360)%360;$('tileTransformStatus').textContent=`Rotação: ${state.tileRotation}° · espelhamento: ${flips.length?flips.join(' + ') :'nenhum'}`};
-        $('tileRotateLeft').onclick=()=>{state.tileRotation-=90;updateTransform()};
-        $('tileRotateRight').onclick=()=>{state.tileRotation+=90;updateTransform()};
-        $('tileFlipX').onclick=()=>{state.tileFlipX=!state.tileFlipX;$('tileFlipX').classList.toggle('primary',state.tileFlipX);updateTransform()};
-        $('tileFlipY').onclick=()=>{state.tileFlipY=!state.tileFlipY;$('tileFlipY').classList.toggle('primary',state.tileFlipY);updateTransform()};
         $('modalBody').querySelectorAll('[data-tile]').forEach(button=>button.onclick=()=>{state.selectedTile=button.dataset.tile;state.tool='tile';state.tileToolMode=button.dataset.tile==='eraser'?'erase':'paint';syncToolButtons();openTiles()});
       }
       function syncToolButtons(){
         $('selectTool').classList.toggle('active',state.tool==='select');
-        $('tileTool').classList.toggle('active',state.tool==='tile'||state.tool==='tile-picker');
+        $('tileTool').classList.toggle('active',state.tool==='tile'||state.tool==='tile-picker'||state.tool==='tile-delete');
         $('challengeTool').classList.toggle('active',state.tool==='challenge');
         $('hordeTool').classList.toggle('active',state.tool==='horde');
-        area.classList.toggle('tile-painting',state.tool==='tile'||state.tool==='tile-picker');
+        area.classList.toggle('tile-painting',state.tool==='tile'||state.tool==='tile-picker'||state.tool==='tile-delete');
         syncEditorBars();
       }
       function syncEditorBars(){
@@ -2066,14 +2077,13 @@
         const nodeActive=state.tool==='challenge'?'event':state.tool==='horde'?'horde':state.tool==='checkpoint'?'checkpoint':state.nodeToolMode;
         nodeBar.querySelectorAll('[data-node-tool]').forEach(b=>b.classList.toggle('active',b.dataset.nodeTool===nodeActive));
         tileBar.querySelectorAll('[data-tile-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tileTool===state.tileToolMode));
-        const sizeLabel=$('tileSizeLabel');if(sizeLabel)sizeLabel.textContent='Tam. '+state.tileSize;
       }
       function openEditorSection(section){
         if(state.editorSection===section){state.editorSection=null;syncEditorBars();return}
         state.editorSection=section;
         if(section==='node'){state.tool=state.nodeToolMode==='event'?'challenge':state.nodeToolMode==='horde'?'horde':state.nodeToolMode==='checkpoint'?'checkpoint':'select'}
         if(section==='tiles'){
-          if(state.tileToolMode==='picker')state.tool='tile-picker';
+          if(state.tileToolMode==='picker')state.tool='tile-picker';else if(state.tileToolMode==='delete')state.tool='tile-delete';
           else{state.tool='tile';if(state.tileToolMode==='erase')state.selectedTile='eraser';else if(state.selectedTile==='eraser')state.selectedTile=null}
         }
         syncToolButtons();
@@ -2090,10 +2100,7 @@
         state.editorSection='tiles';
         if(mode==='palette'){state.tileToolMode='paint';state.tool='tile';syncToolButtons();openTiles();return}
         if(mode==='add'){$('tilesFile').click();return}
-        if(mode==='delete'){deleteSelectedTile();return}
-        if(mode==='rotate'){state.tileRotation=(state.tileRotation+90)%360;toast('Próximo tile girado para '+state.tileRotation+'°');syncEditorBars();return}
-        if(mode==='flip'){state.tileFlipX=!state.tileFlipX;toast(state.tileFlipX?'Próximo tile espelhado na horizontal':'Espelhamento desligado');syncEditorBars();return}
-        if(mode==='size'){const sizes=[64,128,256,512];pushHistory();state.tileSize=sizes[(sizes.indexOf(state.tileSize)+1)%sizes.length];render();scheduleSave();syncEditorBars();toast('Tamanho da célula: '+state.tileSize+' px');return}
+        if(mode==='delete'){state.tileToolMode='delete';state.tool='tile-delete';syncToolButtons();toast('Excluir: toque num tile assentado para apagar ele');return}
         state.tileToolMode=mode;
         if(mode==='picker'){state.tool='tile-picker';toast('Pegar tile: toque num tile já assentado')}
         else{state.tool='tile';if(mode==='erase'){state.selectedTile='eraser';toast('Apagar: toque ou arraste sobre os tiles')}else if(state.selectedTile==='eraser'||!hasValidTile()){state.selectedTile=null;openTiles()}else toast('Pintar: toque ou arraste no tabuleiro')}
@@ -2655,8 +2662,7 @@
         if($('modal').open){setTimeout(maybeShowFirstLoginPrompt,1200);return}
         loginPromptShown=true;
         const markDone=()=>{try{localStorage.setItem(LOGIN_PROMPT_KEY,'done')}catch{}};
-        showModal('Bem-vindo ao Rastro','Salve na sua conta Google',
-          `<p class="preview-copy">${IS_ADMIN?'Entre com seu Google para o seu tabuleiro salvar sozinho na nuvem — limpar o cache não apaga o que você criou.':'Entre com seu Google para o seu progresso dos checkpoints acompanhar você em qualquer aparelho.'}</p><p class="panel-sub">É opcional: dá para ${IS_ADMIN?'criar':'jogar'} sem login, e entrar depois na engrenagem ⚙ de configurações.</p>`,
+        showModal('Entrar','','',
           [
             {label:'Agora não',run:()=>{markDone();$('modal').close()}},
             {label:'Entrar com Google',primary:true,run:async()=>{markDone();$('modal').close();await toggleGoogleLogin()}}

@@ -262,20 +262,6 @@
           </div>
           <button class="quiet-btn" id="panelDraftBtn" style="width:100%;margin-bottom:14px">Salvar rascunho no GitHub</button>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
-          <div class="section-title">Horda</div>
-          <p class="panel-sub">A horda é uma massa de zumbis inundando a pista atrás do jogador. Ela nunca joga dados: é a morte, constante. O jogo pausa (tela cinzenta) para rolar e escolher; ao decidir, os dois correm ao mesmo tempo. Ajuste aqui do seu jeito — vale ao testar e vai junto ao publicar.</p>
-          <div class="horde-controls">
-            <div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div>
-            <div class="field"><label for="hordeRunSpeed">Velocidade da corrida</label><input id="hordeRunSpeed" type="number" min="20" max="400" step="5" value="90"></div>
-            <div class="field"><label for="hordeCount">Quantidade de zumbis</label><input id="hordeCount" type="number" min="0" max="400" step="10" value="220"></div>
-            <div class="field"><label for="hordeHalfWidth">Largura da horda (metade)</label><input id="hordeHalfWidth" type="number" min="10" max="220" step="5" value="65"></div>
-            <div class="field"><label for="hordeBaseSpeed">Velocidade dos zumbis</label><input id="hordeBaseSpeed" type="number" min="5" max="300" step="1" value="58"></div>
-            <div class="field"><label for="hordeSplit">% que se espalha na bifurcação</label><input id="hordeSplit" type="number" min="0" max="90" step="5" value="25"></div>
-            <div class="field"><label for="hordeSepRadius">Distância entre zumbis</label><input id="hordeSepRadius" type="number" min="4" max="80" step="1" value="18"></div>
-            <div class="field"><label for="hordeSepForce">Força do empurrão</label><input id="hordeSepForce" type="number" min="0" max="500" step="5" value="115"></div>
-            <div class="field"><label for="hordeCellSize">Grade espacial (desempenho)</label><input id="hordeCellSize" type="number" min="10" max="120" step="1" value="28"></div>
-            <div class="field"><label for="hordeWallBounce">Suavidade da borda</label><input id="hordeWallBounce" type="number" min="0" max="1" step="0.05" value="0.35"></div>
-          </div>
           <div class="section-title">Poderes ocultos e pickups</div>
           <p class="panel-sub">Vida é a única barrinha visível ao jogador. Espada, escudo e calçado são barrinhas ocultas: enchem nas casas de desafio e o nível de cada uma define quantos itens temáticos aparecem perto da rota — ataque (faca, machado, pistola), defesa (barricada, escudo de metal, colete) e velocidade (tênis, patins, bicicleta, motocicleta). Barrinha vazia não spawna item. Pegar é passar por cima.</p>
           <div class="power-bars" id="powerMeterState"></div><div class="pickup-options" id="pickupOptions"></div>
@@ -342,6 +328,7 @@
       <nav class="editor-bar" aria-label="Ferramentas do editor">
         <button type="button" id="barNodeBtn"><span class="bar-icon">⌖</span>Nó</button>
         <button type="button" id="barTilesBtn"><span class="bar-icon">▦</span>Tiles</button>
+        <button type="button" id="barTuningBtn" title="Ajustes do jogador e da horda"><span class="bar-icon">🎚</span>Ajustes</button>
         <button type="button" id="barUndoBtn" disabled><span class="bar-icon">↶</span>Desfazer</button>
         <button type="button" id="barTestBtn"><span class="bar-icon">▶</span>Testar</button>
         <button type="button" id="barMoreBtn"><span class="bar-icon">⋯</span>Mais</button>
@@ -349,6 +336,20 @@
       <div class="hud"><div class="health"><span>VIDA</span><div class="health-track"><div class="health-fill" id="healthFill"></div></div><span id="healthValue">100</span></div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
     </footer>
   </div>
+  <section class="challenge-sheet" id="tuningSheet" aria-hidden="true" aria-label="Ajustes do jogador e da horda">
+    <div class="challenge-card" role="dialog" aria-modal="true" aria-labelledby="tuningTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="challenge-head"><div><h2 id="tuningTitle">🎚 Jogador e horda</h2><p>Velocidades e comportamento num lugar só · salva sozinho</p></div><button class="icon-btn" id="tuningClose" aria-label="Fechar ajustes">×</button></div>
+      <div class="challenge-body">
+        <div class="challenge-section"><h3>🏃 Jogador</h3><div class="challenge-grid"><div class="field"><label for="hordeRunSpeed">Velocidade do jogador</label><input id="hordeRunSpeed" type="number" min="20" max="400" step="5" value="90"></div></div>
+        <p class="panel-sub" style="margin-bottom:9px">Menor = corrida mais lenta e fácil de acompanhar. Vale na abertura e nos movimentos.</p></div>
+        <div class="challenge-section"><h3>☠ Horda</h3><div class="challenge-grid"><div class="field"><label for="hordeStepsPerTurn">Passos da horda por turno</label><input id="hordeStepsPerTurn" type="number" min="1" max="12" step="1" value="4"></div><div class="field"><label for="hordeBaseSpeed">Velocidade dos zumbis</label><input id="hordeBaseSpeed" type="number" min="5" max="300" step="1" value="58"></div><div class="field"><label for="hordeCount">Quantidade de zumbis</label><input id="hordeCount" type="number" min="0" max="400" step="10" value="220"></div><div class="field"><label for="hordeHalfWidth">Largura da horda (metade)</label><input id="hordeHalfWidth" type="number" min="10" max="220" step="5" value="65"></div><div class="field"><label for="hordeSplit">% que se espalha na bifurcação</label><input id="hordeSplit" type="number" min="0" max="90" step="5" value="25"></div></div>
+        <p class="panel-sub" style="margin-bottom:9px">A horda nunca joga dados: é a morte, constante. Passos definem o avanço por turno; o espalhamento entra pelas outras saídas da bifurcação.</p></div>
+        <div class="challenge-section"><h3>Avançado da massa</h3><div class="challenge-grid"><div class="field"><label for="hordeSepRadius">Distância entre zumbis</label><input id="hordeSepRadius" type="number" min="4" max="80" step="1" value="18"></div><div class="field"><label for="hordeSepForce">Força do empurrão</label><input id="hordeSepForce" type="number" min="0" max="500" step="5" value="115"></div><div class="field"><label for="hordeCellSize">Grade espacial (desempenho)</label><input id="hordeCellSize" type="number" min="10" max="120" step="1" value="28"></div><div class="field"><label for="hordeWallBounce">Suavidade da borda</label><input id="hordeWallBounce" type="number" min="0" max="1" step="0.05" value="0.35"></div></div></div>
+      </div>
+      <div class="challenge-foot"><button class="quiet-btn primary" id="tuningDone" type="button">Pronto</button></div>
+    </div>
+  </section>
   <section class="challenge-sheet" id="challengeSheet" aria-hidden="true" aria-label="Casa de desafio">
     <div class="challenge-card" role="dialog" aria-modal="true" aria-labelledby="challengeSheetTitle">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -2840,6 +2841,10 @@
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};
       const closePanel=()=>{$('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');$('panelToggle').setAttribute('aria-label','Abrir painel');$('panelToggle').title='Abrir painel'};
       $('panelClose').onclick=closePanel;
+      function openTuning(){syncHordeControls();$('tuningSheet').classList.add('open');$('tuningSheet').setAttribute('aria-hidden','false');$('barTuningBtn').classList.add('active')}
+      function closeTuning(){$('tuningSheet').classList.remove('open');$('tuningSheet').setAttribute('aria-hidden','true');$('barTuningBtn').classList.remove('active')}
+      $('barTuningBtn').onclick=openTuning;$('tuningClose').onclick=closeTuning;$('tuningDone').onclick=closeTuning;
+      $('tuningSheet').addEventListener('click',e=>{if(e.target===$('tuningSheet'))closeTuning()});
       $('challengeClose').onclick=closeChallengeEditor;$('challengeCancel').onclick=closeChallengeEditor;$('challengeApply').onclick=applyChallengeEditor;$('challengeRemove').onclick=removeChallengeEditor;
       $('challengeSheet').addEventListener('click',e=>{if(e.target===$('challengeSheet'))closeChallengeEditor()});
       $('challengeText').addEventListener('input',e=>{if(e.target.value.split('\n').length>6)e.target.value=e.target.value.split('\n').slice(0,6).join('\n')});

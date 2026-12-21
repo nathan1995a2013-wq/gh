@@ -243,7 +243,8 @@
           "shortcutLevel": 0,
           "rewards": {
             "keys": 1,
-            "faith": 25
+            "faith": 25,
+            "shoes": 25
           }
         }
       },
@@ -377,7 +378,8 @@
           "keyRequired": 0,
           "shortcutLevel": 0,
           "rewards": {
-            "faith": 25
+            "faith": 25,
+            "shoes": 10
           }
         }
       },
@@ -672,6 +674,23 @@
       "wallBounce": 0.35,
       "runSpeed": 90,
       "splitPercent": 25
+    },
+    "powerConfig": {
+      "initialSword": 0,
+      "initialShield": 0,
+      "initialShoes": 0,
+      "meterMax": 100,
+      "spawnBase": 1,
+      "spawnPerMeter": 0.06,
+      "maxPerType": 8,
+      "spawnRadius": 14,
+      "respawnTurns": 1,
+      "pickupGain": 10,
+      "swordPush": 2,
+      "swordRange": 6,
+      "shieldCharges": 1,
+      "speedExtra": 1,
+      "speedTurns": 2
     }
   }
 }

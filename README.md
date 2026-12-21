@@ -40,7 +40,7 @@ O editor fica num endereço separado, que não aparece em nenhum lugar do jogo: 
 
 ## Interface do editor no celular
 
-Pensado para o polegar: barra inferior **Nó · Tiles · Desfazer · Testar · ⋯**. Tocando **Nó** abre a barrinha dele (criar em cadeia, mover arrastando, evento, horda, checkpoint ⚑, detalhes, deletar); tocando **Tiles** abre a dele (pintar, apagar, **pegar tile** já assentado — conta-gotas —, paleta, adicionar PNGs, girar, espelhar, tamanho, excluir tile). No editor não aparecem dados nem vida do jogador. O painel do nó sobe como folha de baixo (bottom sheet) e o estado da nuvem fica sempre visível no topo (☁ deslogado/salvando/salvo/erro).
+Pensado para o polegar: botões principais pequenos à esquerda (**Nó · Tiles · Desfazer · Testar · ⋯**), com a barrinha de subferramentas embaixo ao tocar um deles. Tocando **Nó** abre a barrinha dele (criar em cadeia, mover arrastando, evento, horda, checkpoint ⚑, detalhes, deletar); tocando **Tiles** abre a dele (pintar, apagar, **pegar tile** já assentado — conta-gotas —, paleta, adicionar PNGs, excluir tile tocando num tile assentado). No editor não aparecem dados nem vida do jogador. O painel do nó sobe como folha de baixo (bottom sheet) e o estado da nuvem fica sempre visível no topo (☁ deslogado/salvando/salvo/erro).
 
 O login com Google é pedido **na primeira entrada** (jogo e editor), com opção de pular sem bloquear; não repete. Entrar/sair depois fica na engrenagem **⚙ Configurações**.
 

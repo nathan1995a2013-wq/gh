@@ -680,17 +680,30 @@
       "initialShield": 0,
       "initialShoes": 0,
       "meterMax": 100,
-      "spawnBase": 1,
-      "spawnPerMeter": 0.06,
+      "spawnBase": 0,
+      "spawnPerMeter": 0.08,
       "maxPerType": 8,
       "spawnRadius": 14,
       "respawnTurns": 1,
-      "pickupGain": 10,
+      "pickupGain": 0,
       "swordPush": 2,
       "swordRange": 6,
       "shieldCharges": 1,
       "speedExtra": 1,
-      "speedTurns": 2
+      "speedTurns": 2,
+      "catalogVersion": 2,
+      "enabledItems": [
+        "faca",
+        "machado",
+        "pistola",
+        "barricada",
+        "escudoMetal",
+        "colete",
+        "tenis",
+        "patins",
+        "bicicleta",
+        "motocicleta"
+      ]
     }
   }
 }

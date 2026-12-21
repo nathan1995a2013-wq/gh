@@ -432,8 +432,6 @@ form button, #exportModal button, #deleteModal button{padding-top:.55rem!importa
 #rulesBox pre{white-space:pre-wrap;word-break:break-word;font-size:10.5px;background:rgba(0,0,0,.35);padding:.6rem;border-radius:.6rem;overflow:auto}
 #rulesBox summary{cursor:pointer;font-weight:800;color:#f3cf7a}
 </style>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body class="p-2 sm:p-4 md:p-6">
     <!-- Moldura principal do mural -->
@@ -808,9 +806,15 @@ form button, #exportModal button, #deleteModal button{padding-top:.55rem!importa
             });
         }
 
-        /* ===== Sincronização compartilhada (Firebase/Firestore) ===== */
-        const FIREBASE_CONFIG = {apiKey:"AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio",authDomain:"rastro-1d305.firebaseapp.com",projectId:"rastro-1d305",storageBucket:"rastro-1d305.firebasestorage.app",messagingSenderId:"299950658106",appId:"1:299950658106:web:6e94b3c25a569a2cd65b03"};
-        let cloudDoc = null, cloudReady = false, lastRemoteJson = '', pushTimer = null;
+        /* ===== Sincronização compartilhada (Firestore via API REST, sem SDK/CDN) ===== */
+        const FIRESTORE_PROJECT = 'rastro-1d305';
+        const FIRESTORE_API_KEY = 'AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio';
+        const FIRESTORE_DOC_URL = 'https://firestore.googleapis.com/v1/projects/' + FIRESTORE_PROJECT +
+            '/databases/(default)/documents/quadro/mural';
+        const SYNC_POLL_MS = 8000;
+        let cloudReady = false, lastRemoteJson = '', pushTimer = null;
+        let pushInFlight = false, pushQueuedAgain = false, pullInFlight = false, syncStarted = false;
+
         function setSync(state, text) {
             const el = document.getElementById('syncStatus');
             if (!el) return;
@@ -818,45 +822,139 @@ form button, #exportModal button, #deleteModal button{padding-top:.55rem!importa
             el.id = 'syncStatus';
             document.getElementById('syncText').textContent = text;
         }
-        function prayersJson() { return JSON.stringify(prayers); }
-        function pushToCloud() {
-            if (!cloudDoc || !cloudReady) return;
-            const json = prayersJson();
-            if (json === lastRemoteJson) { setSync('ok','Mural atualizado ✓'); return; }
-            setSync('','Sincronizando…');
-            cloudDoc.set({prayersJson: json, updatedAt: Date.now()}, {merge:true})
-                .then(() => { lastRemoteJson = json; setSync('ok','Mural atualizado ✓ ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})); })
-                .catch(err => setSync('err','Erro ao sincronizar: ' + (err.code||'') + ' ' + (err.message||err) + (err.code==='permission-denied' ? ' — cole a regra do quadro no Firebase (veja no fim do mural).' : '')));
+        function syncOkText() {
+            return 'Mural atualizado ✓ ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
         }
-        function queueCloudPush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 400); }
-        function initCloudSync() {
+        function prayersJson() { return JSON.stringify(prayers); }
+
+        function firestoreError(status, payload) {
+            const apiErr = payload && payload.error ? payload.error : {};
+            const apiStatus = apiErr.status || ('HTTP_' + status);
+            const code = apiStatus === 'PERMISSION_DENIED' ? 'permission-denied'
+                : apiStatus.toLowerCase().replace(/_/g, '-');
+            const err = new Error(apiErr.message || ('HTTP ' + status));
+            err.code = code;
+            err.apiStatus = apiStatus;
+            err.httpStatus = status;
+            return err;
+        }
+        function syncErrorText(prefix, err) {
+            const code = err && err.code ? err.code : 'erro';
+            const detail = err && err.apiStatus && err.apiStatus !== code
+                ? ' (' + err.apiStatus + ')' : '';
+            const message = err && err.message ? err.message : String(err);
+            return prefix + ': ' + code + detail + ' — ' + message +
+                (code === 'permission-denied'
+                    ? ' Cole a regra do quadro no Firebase (veja no fim do mural).'
+                    : '');
+        }
+        async function firestoreFetch(method, body, extraQuery) {
+            const url = FIRESTORE_DOC_URL + '?key=' + encodeURIComponent(FIRESTORE_API_KEY) +
+                (extraQuery ? '&' + extraQuery : '');
+            let response;
             try {
-                if (!window.firebase || !firebase.firestore) { setSync('err','Firebase não carregou — mural só neste aparelho.'); return; }
-                if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-                cloudDoc = firebase.firestore().collection('quadro').doc('mural');
-                cloudDoc.onSnapshot(snap => {
-                    cloudReady = true;
-                    const data = snap.exists ? snap.data() : null;
-                    if (data && typeof data.prayersJson === 'string') {
-                        if (data.prayersJson !== prayersJson()) {
-                            try {
-                                const parsed = JSON.parse(data.prayersJson);
-                                if (Array.isArray(parsed)) { prayers = parsed; persistLocal(); renderBoard(); }
-                            } catch(e) { console.error(e); }
-                        }
-                        lastRemoteJson = data.prayersJson;
-                        setSync('ok','Mural atualizado ✓ ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
-                    } else {
-                        lastRemoteJson = '';
-                        pushToCloud(); // primeira vez: semeia o mural compartilhado
-                    }
-                }, err => {
-                    cloudReady = false;
-                    setSync('err','Sem sincronização: ' + (err.code||'') + ' ' + (err.message||err) + (err.code==='permission-denied' ? ' — cole a regra do quadro no Firebase (veja no fim do mural).' : ''));
+                response = await fetch(url, {
+                    method,
+                    headers: body ? {'Content-Type': 'application/json'} : undefined,
+                    body: body ? JSON.stringify(body) : undefined,
+                    cache: 'no-store'
                 });
-            } catch (err) {
-                setSync('err','Sem sincronização: ' + (err.message||err));
+            } catch (networkErr) {
+                const err = new Error(networkErr && networkErr.message ? networkErr.message : 'falha de rede');
+                err.code = 'unavailable';
+                err.apiStatus = 'UNAVAILABLE';
+                throw err;
             }
+            let payload = null;
+            try { payload = await response.json(); } catch (e) { /* resposta sem JSON */ }
+            if (!response.ok) throw firestoreError(response.status, payload);
+            return payload;
+        }
+        function remotePrayersJson(payload) {
+            const field = payload && payload.fields ? payload.fields.prayersJson : null;
+            return field && typeof field.stringValue === 'string' ? field.stringValue : null;
+        }
+
+        async function pushToCloud() {
+            if (!cloudReady) return;
+            if (pushInFlight) { pushQueuedAgain = true; return; }
+            const json = prayersJson();
+            if (json === lastRemoteJson) { setSync('ok', syncOkText()); return; }
+            pushInFlight = true;
+            setSync('', 'Sincronizando…');
+            try {
+                const saved = await firestoreFetch('PATCH', {
+                    fields: {
+                        prayersJson: {stringValue: json},
+                        updatedAt: {integerValue: String(Date.now())}
+                    }
+                }, 'updateMask.fieldPaths=prayersJson&updateMask.fieldPaths=updatedAt');
+                if (remotePrayersJson(saved) !== json) {
+                    throw new Error('o Firestore respondeu sem confirmar os dados enviados');
+                }
+                lastRemoteJson = json;
+                setSync('ok', syncOkText());
+            } catch (err) {
+                setSync('err', syncErrorText('Erro ao sincronizar', err));
+            } finally {
+                pushInFlight = false;
+                if (pushQueuedAgain) {
+                    pushQueuedAgain = false;
+                    queueCloudPush();
+                }
+            }
+        }
+        function queueCloudPush() {
+            clearTimeout(pushTimer);
+            pushTimer = setTimeout(pushToCloud, 400);
+        }
+
+        async function pullFromCloud(isFirst) {
+            if (pullInFlight || pushInFlight) return;
+            pullInFlight = true;
+            try {
+                const payload = await firestoreFetch('GET');
+                const remoteJson = remotePrayersJson(payload);
+                cloudReady = true;
+                if (remoteJson === null) {
+                    lastRemoteJson = '';
+                    await pushToCloud(); // documento existe, mas ainda sem o mural: semeia
+                    return;
+                }
+                if (remoteJson !== lastRemoteJson && remoteJson !== prayersJson()) {
+                    const parsed = JSON.parse(remoteJson);
+                    if (!Array.isArray(parsed)) throw new Error('dados do mural em formato inválido');
+                    prayers = parsed;
+                    persistLocal();
+                    renderBoard();
+                }
+                lastRemoteJson = remoteJson;
+                setSync('ok', syncOkText());
+            } catch (err) {
+                if (err.httpStatus === 404) {
+                    // Primeira vez: o documento ainda não existe; cria com o mural atual.
+                    cloudReady = true;
+                    lastRemoteJson = '';
+                    await pushToCloud();
+                } else {
+                    if (isFirst) cloudReady = false;
+                    setSync('err', syncErrorText('Sem sincronização', err));
+                }
+            } finally {
+                pullInFlight = false;
+            }
+        }
+
+        function initCloudSync() {
+            if (syncStarted) return;
+            syncStarted = true;
+            setSync('', 'Conectando ao mural compartilhado…');
+            pullFromCloud(true);
+            setInterval(() => { if (!document.hidden) pullFromCloud(false); }, SYNC_POLL_MS);
+            window.addEventListener('focus', () => pullFromCloud(false));
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) pullFromCloud(false);
+            });
         }
 
 

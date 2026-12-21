@@ -140,6 +140,25 @@
       .editor-bar button{min-width:52px;min-height:52px}
       .cloud-pill #cloudPillText{max-width:86px;overflow:hidden;text-overflow:ellipsis}
     }
+    /* Testar/jogo: tabuleiro é a área principal; Estado da partida é gaveta
+       sobreposta e fechada por padrão, nunca uma linha/coluna do grid que
+       espreme o tabuleiro numa faixa (corte vertical). */
+    body.mode-game .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+    body.mode-game .board-area{height:100%;min-height:0}
+    body.mode-game aside{position:absolute;top:0;right:0;bottom:0;left:auto;width:min(320px,88vw);max-height:none;z-index:9;border-left:1px solid #465752;border-top:0;border-radius:0;transform:translateX(105%);transition:transform .22s;box-shadow:-14px 0 40px #0007}
+    body.mode-game .workspace.panel-open aside{transform:translateX(0)}
+    body.mode-game .workspace.panel-open:after{content:'';position:absolute;inset:0;background:#0710108c;z-index:8}
+    @media(max-width:850px){
+      body.mode-game .app{grid-template-rows:48px minmax(0,1fr) 72px}
+      body.mode-game aside{left:0;right:0;top:auto;bottom:0;width:100%;max-height:62dvh;border-left:0;border-top:1px solid #465752;border-radius:16px 16px 0 0;transform:translateY(105%);box-shadow:0 -14px 40px #0007}
+      body.mode-game .workspace.panel-open aside{transform:translateY(0)}
+      body.mode-game footer{padding:4px 8px;row-gap:2px}
+      body.mode-game .mode-switch button{min-height:36px;padding:6px 9px}
+      body.mode-game .roll-btn{min-height:36px;padding:7px 9px}
+      body.mode-game .die{width:32px;height:32px}
+      body.mode-game .hud{margin-top:0;gap:6px}
+      body.mode-game .inventory span{padding:3px 4px}
+    }
   </style>
 </head>
 <body class="player-mode">
@@ -1212,6 +1231,8 @@
         if(!state.nodes.length){toast(state.isEditor?'Crie pelo menos um nó primeiro':'Jogo em construção');return}
         if(state.isEditor&&state.mode==='editor')state.testBoardSnapshot=snapshot();
         cancelHordeTurn();cancelCameraAnimation();
+        // Estado da partida começa fechado: tabuleiro em tela cheia do workspace.
+        $('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');
         const start=startNode(),route=openingRoute();
         state.mode='game';state.origin=null;state.pawn=start.id;state.health=100;state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.wait=0;
         state.openedBlocks.forEach(id=>{const node=findNode(id);if(node)node.blocked=true});

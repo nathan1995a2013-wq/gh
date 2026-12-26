@@ -800,7 +800,7 @@
       }
     ],
     "tileSize": 256,
-    "hordeStepsPerTurn": 4,
+    "hordeStepsPerTurn": 2,
     "boardTitle": "Rastro — demonstração (substitua pelo seu jogo)",
     "openingVersion": 1,
     "hordeConfig": {
@@ -847,6 +847,7 @@
         "bicicleta",
         "motocicleta"
       ]
-    }
+    },
+    "singleDieVersion": 1
   }
 }

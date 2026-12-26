@@ -82,8 +82,6 @@
     }
     @media(max-width:850px) and (max-height:500px){.app{min-height:0;grid-template-rows:48px minmax(0,1fr) 76px}}
     #hordeCanvas{position:absolute;left:0;top:0;pointer-events:none;z-index:950}
-    .board-area.paused-gray .map-world{filter:grayscale(.72) brightness(.86)}
-    .board-area.paused-gray:after{content:'❚❚ JOGO PAUSADO · faça seu movimento';position:absolute;left:50%;bottom:52px;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.05em;color:#d7dcd2;background:#101a1bd9;border:1px solid #4a5552;border-radius:5px;padding:7px 10px;pointer-events:none;z-index:4;white-space:nowrap}
     .horde-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
     .horde-controls .field{margin-bottom:9px}
 
@@ -338,7 +336,7 @@
             <div class="field"><label for="powerInitialAmmo">🔫 Tiros iniciais da AK-47</label><input id="powerInitialAmmo" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerMaxAmmo">🔫 Tiros máximos da AK-47</label><input id="powerMaxAmmo" type="number" min="1" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaDrainSeconds">⚡ Tempo p/ estamina acabar correndo (segundos)</label><input id="powerStaminaDrainSeconds" type="number" min="1" max="300" step="1"></div>
-            <div class="field"><label for="powerStaminaPauseRecovery">Estamina recupera na pausa</label><input id="powerStaminaPauseRecovery" type="number" min="0" max="999" step="1"></div>
+            <div class="field"><label for="powerStaminaPauseRecovery">Estamina recupera ao fim do movimento</label><input id="powerStaminaPauseRecovery" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaChallengeRecovery">Estamina recupera no desafio</label><input id="powerStaminaChallengeRecovery" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaMinSpeedPercent">⚡ Velocidade mínima cansado (%)</label><input id="powerStaminaMinSpeedPercent" type="number" min="10" max="100" step="5"></div>
             <div class="field"><label for="powerStaminaWaitRecoveryPerSecond">Estamina recupera esperando (por segundo)</label><input id="powerStaminaWaitRecoveryPerSecond" type="number" min="0" max="999" step="1"></div>
@@ -1601,19 +1599,19 @@
       }
       function render(){
         document.body.classList.toggle('mode-editor',state.mode==='editor');document.body.classList.toggle('mode-game',state.mode==='game');
-        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');area.classList.toggle('paused-gray',state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating);renderTiles();syncHordeControls();syncPowerControls();renderPickups();updateMarkers();if(!state.hordeAnimating)drawHordeMass();
+        applyTransform();$('boardName').textContent=state.isEditor||state.hasGame?state.boardTitle:'Rastro';$('mapBg').style.backgroundImage=state.background?`url("${state.background}")`:'';area.classList.toggle('editor-grid',state.mode==='editor');renderTiles();syncHordeControls();syncPowerControls();renderPickups();updateMarkers();if(!state.hordeAnimating)drawHordeMass();
         const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Toque para criar o nó -10: desenhe a abertura -10 até 0, depois o 1':'Volte mais tarde.';
         state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
         state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(2000+Math.max(0,Math.min(900,Math.round(node.y/10))));el.title=`Nó ${node.label||node.id}`;if(isOpeningNode(node))el.classList.add('opening');if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind)el.classList.add(kind);else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&!state.hordeAnimating&&state.pawn===node.id)el.classList.add('pawn');if(!state.hordeAnimating&&state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
         const hordeDist=state.mode==='game'?hordeDistance():null,hordeStatus=state.horde!=null?(hordeDist===0?'a horda alcançou você':hordeDist==null?'horda sem rota até você':`horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'a horda está atrás de você';
-        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó ${nextNodeId()} conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · crie a abertura -10 até 0'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.dice?'SEU TURNO · PAUSADO — toque num destino':'SEU TURNO · PAUSADO — faça seu movimento');
-        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o nó ${nextNodeId()} nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o nó -10: crie a abertura -10 até 0, o 1 é onde o jogador para'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`Jogo pausado para planejar · ${hordeStatus}`);
+        $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó ${nextNodeId()} conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · crie a abertura -10 até 0'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.dice?'BIFURCAÇÃO · toque num destino — a horda vem':'SUA VEZ · jogue o dado — a horda não para');
+        $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o nó ${nextNodeId()} nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o nó -10: crie a abertura -10 até 0, o 1 é onde o jogador para'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`A horda continua vindo enquanto você decide · ${hordeStatus}`);
         $('mobileDrawerTitle').textContent=state.mode==='editor'?'Ferramentas do editor':'Estado da partida';
         $('editorPanel').hidden=state.mode!=='editor';$('gamePanel').hidden=state.mode!=='game';$('editorMode').classList.toggle('active',state.mode==='editor');$('gameMode').classList.toggle('active',state.mode==='game');
         const playerTurn=state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating;
-        $('rollBtn').disabled=!playerTurn||!!state.dice||state.nodes.length===0||state.health<=0;
+        $('rollBtn').disabled=!playerTurn||!!state.dice||state.challengeChoicePending||state.nodes.length===0||state.health<=0;
         $('die1').textContent=state.dice?state.dice[0]:'·';$('die1').classList.toggle('selected',!!state.dice);
-        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.waitSeconds>0?`Esperando ${Math.ceil(state.waitSeconds)}s · a horda continua`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · pausado';
+        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.waitSeconds>0?`Esperando ${Math.ceil(state.waitSeconds)}s · a horda continua`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · a horda vem';
         {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`×${state.keys||0}`;$('ammoTrayQty').textContent=`${Math.round(state.ammo)}`;{const bb=$('barricadeBtn');if(bb){$('barricadeQty').textContent=`×${state.barricades||0}`;bb.classList.toggle('empty',!(state.barricades>0));bb.disabled=state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!(state.barricades>0)}}$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · AK-47 ${Math.round(state.ammo)} tiros · Barricadas: ${state.barricades||0} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
         updateHistoryButtons();renderNodeEditor();
       }
@@ -2220,7 +2218,7 @@
         if(state.runAnimation!=null)cancelAnimationFrame(state.runAnimation);
         state.runAnimation=null;
         if(state.runResolve){const resolve=state.runResolve;state.runResolve=null;resolve({cancelled:true})}
-        state.hordeAnimating=false;
+        state.hordeAnimating=false;stopIdleHordeLoop();
       }
       function pathPoints(path){return (path||[]).map(id=>nodePos(id)).filter(Boolean)}
       function pathLength(points){let total=0;for(let i=1;i<points.length;i++)total+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);return total}
@@ -2612,7 +2610,7 @@
       }
       function confirmRestartGame(){
         if(state.mode!=='game')return;
-        showModal('Começar de novo?','Seu progresso e checkpoint atuais serão apagados.','<p class="status-message">A partida recomeça da abertura: você correndo, a horda atrás, até pausar no nó 1 para fazer seu movimento.</p>',[
+        showModal('Começar de novo?','Seu progresso e checkpoint atuais serão apagados.','<p class="status-message">A partida recomeça da abertura: você correndo, a horda atrás, até chegar ao nó 1 para fazer seu movimento.</p>',[
           {label:'Cancelar',run:()=>$('modal').close()},
           {label:'Começar de novo',primary:true,run:()=>{$('modal').close();restartGame()}}
         ]);
@@ -2654,7 +2652,7 @@
         const openingDist=hordeDistance();
         $('gameLog').textContent=`Faça seu movimento — comece o jogo. Jogue o dado e fuja${openingDist==null?'':`: a horda está a ${openingDist} casa${openingDist===1?'':'s'} atrás`}.`;
         toast('Faça seu movimento — comece o jogo');
-        render();framePlayerPlanning();scheduleGameProgressSave();
+        render();framePlayerPlanning();scheduleGameProgressSave();ensureIdleHordeLoop();
       }
       function checkpointSnapshot(){normalizeVisibleBars();return{nodeId:state.pawn,health:state.health,stamina:state.stamina,ammo:state.ammo,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,shieldReady:state.shieldReady||0,speedBoostTurns:state.speedBoostTurns||0,speedBoostExtra:state.speedBoostExtra||0,pickups:state.pickups.map(item=>({...item})),pickupSeq:state.pickupSeq,lastPickupSpawnTurn:state.lastPickupSpawnTurn,barricades:state.barricades||0,placedBarricades:(state.placedBarricades||[]).map(b=>({...b})),housesTravelled:state.housesTravelled||0,nextCarAt:state.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses,openedBlocks:[...state.openedBlocks]}}
       function saveCheckpoint(node){state.checkpoint=checkpointSnapshot();$('gameLog').textContent=`Checkpoint alcançado no nó ${node.label||node.id} ⚑ Progresso salvo.`;toast('⚑ Checkpoint salvo')}
@@ -2670,9 +2668,9 @@
         placeHordeBehind(cp.nodeId);resetHordeMass();
         state.checkpoint={...cp,health:state.health,stamina:state.stamina,ammo:state.ammo,openedBlocks:[...state.openedBlocks]};
         const label=findNode(cp.nodeId)?.label||cp.nodeId;
-        $('gameLog').textContent=manual?`Você voltou ao checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`:`Sua vida chegou a zero. Você renasceu no checkpoint do nó ${label} ⚑ Faça seu movimento, com o jogo pausado.`;
+        $('gameLog').textContent=manual?`Você voltou ao checkpoint do nó ${label} ⚑ Faça seu movimento — a horda continua vindo.`:`Sua vida chegou a zero. Você renasceu no checkpoint do nó ${label} ⚑ Faça seu movimento — a horda continua vindo.`;
         toast(manual?'⚑ Checkpoint restaurado':'⚑ Você renasceu no checkpoint');
-        render();framePlayerPlanning();scheduleGameProgressSave();
+        render();framePlayerPlanning();scheduleGameProgressSave();ensureIdleHordeLoop();
       }
       function handleDeath(){if(state.mode!=='game'||state.health>0)return false;respawnAtCheckpoint(false);return true}
       function stopGame(){
@@ -2713,7 +2711,7 @@
         if(target){confirmMove(id)}
         else{state.selected=id;state.origin=null;render();if(node.challenge?.type&&node.challenge.type!=='none')openChallengePreview(node,'inspect')}
       }
-      function openChallengePreview(node,kind){const c=node.challenge||{},choices=normalizeChallengeChoices(c);$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · fora do alcance · jogo pausado`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div><p class="status-message">Ao cair nesta casa, você escolherá entre:<br><strong>1.</strong> ${escapeHtml(choices[0].text)}<br><strong>2.</strong> ${escapeHtml(choices[1].text)}</p>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);$('modal').showModal()}
+      function openChallengePreview(node,kind){const c=node.challenge||{},choices=normalizeChallengeChoices(c);$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · fora do alcance`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div><p class="status-message">Ao cair nesta casa, você escolherá entre:<br><strong>1.</strong> ${escapeHtml(choices[0].text)}<br><strong>2.</strong> ${escapeHtml(choices[1].text)}</p>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);$('modal').showModal()}
       function openChallengeChoice(node){
         return new Promise(resolve=>{
           const c=node.challenge||{},choices=normalizeChallengeChoices(c).slice(0,2);
@@ -2726,7 +2724,7 @@
           modal.addEventListener('cancel',blockCancel);
           modal.addEventListener('close',reopen);
           $('modalTitle').textContent=c.title||'Casa de desafio';
-          $('modalSub').textContent=`Nó ${node.label||node.id} · escolha um caminho · jogo pausado`;
+          $('modalSub').textContent=`Nó ${node.label||node.id} · escolha um caminho · a horda espera sua escolha`;
           $('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'O que você faz?')}</div><div class="challenge-modal-choices">${choices.map((choice,i)=>`<button type="button" class="challenge-modal-choice" data-challenge-choice="${i}">${i+1}. ${escapeHtml(choice.text)}</button>`).join('')}</div>`;
           $('modalFoot').replaceChildren();
           const finish=choice=>{
@@ -2857,10 +2855,95 @@
       }
       function beginPlayerTurn(){
         if(state.mode!=='game')return;
-        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;pruneBarricades(true);recoverStamina(clampPowerConfig(state.powerConfig).staminaPauseRecovery);spawnPickups();state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.hordeHitThisTurn=false;
+        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;pruneBarricades(true);spawnPickups();state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.hordeHitThisTurn=false;
         const dist=hordeDistance();
-        $('gameLog').textContent=`Faça seu movimento — jogo pausado. ${dist===0?'A horda está na sua casa: fuja!':dist==null?'A horda não tem rota até você.':`A horda está a ${dist} casa${dist===1?'':'s'}.`} Jogue o dado.`;
-        render();framePlayerPlanning();scheduleGameProgressSave();
+        $('gameLog').textContent=`Faça seu movimento — a horda não para. ${dist===0?'A horda está na sua casa: fuja!':dist==null?'A horda não tem rota até você.':`A horda está a ${dist} casa${dist===1?'':'s'}.`} Jogue o dado.`;
+        render();framePlayerPlanning();scheduleGameProgressSave();ensureIdleHordeLoop();
+      }
+
+      // Sem pausa entre turnos: enquanto o jogador está parado decidindo
+      // (antes de jogar o dado ou escolhendo destino na bifurcação), a
+      // horda continua avançando no ritmo constante dela e a estamina do
+      // jogador recupera. O dado só bloqueia durante o movimento dele e
+      // no modal de desafio (aí a horda espera a escolha; a espera em
+      // tempo escolhida avança a horda pelo runWaitTime).
+      function idleHordeActive(){
+        return state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating&&!state.challengeChoicePending&&state.health>0&&state.pawn!=null&&!$('modal').open;
+      }
+      function stopIdleHordeLoop(){
+        if(state.idleHordeRaf!=null)cancelAnimationFrame(state.idleHordeRaf);
+        state.idleHordeRaf=null;state.idleHordeLast=null;state.idleHordeSeg=null;
+      }
+      function ensureIdleHordeLoop(){
+        if(state.idleHordeRaf!=null)return;
+        state.idleHordeLast=null;
+        const frame=now=>{
+          state.idleHordeRaf=requestAnimationFrame(frame);
+          const dt=state.idleHordeLast==null?0:Math.min(.05,(now-state.idleHordeLast)/1000);
+          state.idleHordeLast=now;
+          if(dt>0&&idleHordeActive())stepIdleHorde(dt,now);
+        };
+        state.idleHordeRaf=requestAnimationFrame(frame);
+      }
+      function stepIdleHorde(dt,now){
+        const cfg=clampPowerConfig(state.powerConfig),hcfg=clampHordeConfig(state.hordeConfig);
+        // Parado, o jogador recupera estamina.
+        if(state.stamina<cfg.maxStamina){
+          recoverStamina(cfg.staminaWaitRecoveryPerSecond*dt);
+          const sv=$('staminaValue'),sf=$('staminaFill');
+          if(sv)sv.textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;
+          if(sf){sf.style.width=(cfg.maxStamina?state.stamina/cfg.maxStamina*100:0)+'%';if(state.stamina>0)sf.style.background=''}
+        }
+        if(state.horde==null)return;
+        // Segmento atual da frente lógica, sincronizado com horde/hordePos.
+        let seg=state.idleHordeSeg;
+        if(!seg||seg.from!==state.horde||!findNode(seg.from)||!findNode(seg.to)){
+          const from=state.horde,to=hordeNextStep(from,state.pawn);
+          const geom=segmentGeom(from,to);
+          let dist=0;
+          if(geom&&state.hordePos)dist=Math.max(0,Math.min(geom.len,(state.hordePos.x-geom.a.x)*geom.tx+(state.hordePos.y-geom.a.y)*geom.ty));
+          seg=state.idleHordeSeg={from,to,dist};
+        }
+        const geom=segmentGeom(seg.from,seg.to);
+        if(geom&&seg.to!==seg.from){
+          const blockedAhead=barricadeBlocksEdge(seg.from,seg.to)||(!hordePassable(seg.to)&&seg.to!==state.pawn);
+          const limit=blockedAhead?Math.max(0,geom.len-24):geom.len;
+          seg.dist=Math.min(limit,seg.dist+hcfg.baseSpeed*dt);
+          state.hordePos={x:geom.a.x+geom.tx*seg.dist,y:geom.a.y+geom.ty*seg.dist};
+          if(seg.dist>=geom.len&&!blockedAhead){
+            state.horde=seg.to;state.hordePos=nodePos(seg.to);state.idleHordeSeg=null;
+            const dist=hordeDistance();
+            $('hordeHud').textContent=dist===0?'Horda aqui!':dist==null?'Horda sem rota':`Horda a ${dist} casa${dist===1?'':'s'}`;
+          }
+        }else{
+          state.hordePos=nodePos(state.horde);
+        }
+        updateHordeMass(dt,state.pawn,1);
+        // AK-47 também defende com o jogador parado.
+        if(state.pawnPos&&state.ammo>0){
+          state.idleAkCooldown=(state.idleAkCooldown||0)-dt;
+          const near=zombies.filter(z=>!z.deadAt&&Math.hypot(z.x-state.pawnPos.x,z.y-state.pawnPos.y)<=cfg.akRangePx)
+            .sort((a,b)=>Math.hypot(a.x-state.pawnPos.x,a.y-state.pawnPos.y)-Math.hypot(b.x-state.pawnPos.x,b.y-state.pawnPos.y));
+          if(near.length&&state.idleAkCooldown<=0){
+            state.idleAkCooldown=1/Math.max(1,cfg.akShotsPerSecond);
+            state.ammo=clampVisibleBar(state.ammo-1,cfg.maxAmmo);
+            const victims=near.slice(0,Math.max(1,cfg.akDamage));
+            for(const z of victims)z.deadAt=performance.now();
+            akTracers.push({x1:state.pawnPos.x,y1:state.pawnPos.y,x2:victims[0].x,y2:victims[0].y,at:performance.now()});
+            const av=$('ammoValue'),af=$('ammoFill');
+            if(av)av.textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;
+            if(af)af.style.width=(cfg.maxAmmo?state.ammo/cfg.maxAmmo*100:0)+'%';
+            $('ammoTrayQty').textContent=`${Math.round(state.ammo)}`;
+          }
+        }
+        drawHordeMass();updateMarkers();
+        // Contato com o jogador parado: dano com respiro entre golpes.
+        const gap=state.hordePos&&state.pawnPos?Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y):Infinity;
+        if(gap<44&&now>=(state.idleHitAt||0)){
+          state.idleHitAt=now+2500;
+          if(damagePlayer(25)){handleDeath();return}
+          render();
+        }
       }
       function readFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
       function imageSize(source){return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({width:state.tileSize,height:state.tileSize});image.src=source})}
@@ -3996,7 +4079,7 @@
         state.miniHordes=state.miniHordes.filter(id=>findNode(id));
         state.turnNumber=Math.max(1,Math.round(Number(progress.turnNumber)||1));
         state.hordeTurnsLeft=0;state.hordeHitThisTurn=!!progress.hordeHitThisTurn;
-        // Retomar sempre pausado no turno do jogador, sem repetir a abertura
+        // Retomar no turno do jogador, sem repetir a abertura
         // e sem duplicar o avanço da horda.
         state.turnPhase='player';
         state.pawnPos=nodePos(state.pawn);state.hordePos=nodePos(state.horde);
@@ -4005,8 +4088,8 @@
         resetHordeMass();spawnPickups();
         if(Array.isArray(state.dice)&&state.dice.length){const unused=state.dice.findIndex((_,i)=>!(state.used||[]).includes(i));state.dice=[Number(state.dice[unused>=0?unused:0])||1];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);if(state.moveTarget.reachable.size===0){state.dice=null;state.moveTarget=null}}
         else{state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null}
-        const dist=hordeDistance();
-        $('gameLog').textContent=state.horde!=null?`Progresso restaurado${source==='cloud'?' da sua conta Google':''} e pausado no seu turno. A horda está a ${dist==null?'—':dist} casa${dist===1?'':'s'}. Faça seu movimento.`:`Progresso restaurado e pausado no seu turno. Faça seu movimento.`;
+        const dist=hordeDistance();ensureIdleHordeLoop();
+        $('gameLog').textContent=state.horde!=null?`Progresso restaurado${source==='cloud'?' da sua conta Google':''} . A horda continua vindo e está a ${dist==null?'—':dist} casa${dist===1?'':'s'}. Faça seu movimento.`:`Progresso restaurado. Faça seu movimento — a horda não para.`;
         return true;
       }
 

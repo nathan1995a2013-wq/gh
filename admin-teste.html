@@ -174,6 +174,9 @@
     .challenge-foot{display:flex;gap:7px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #293737;background:#152222}
     .challenge-foot button{flex:1;min-height:38px;padding:6px 8px;font-size:12px}
     .challenge-summary{width:100%;text-align:left;min-height:40px;padding:8px 10px}
+    .challenge-choice{border:1px solid #3b514b;border-radius:10px;padding:10px 10px 1px;margin:0 0 10px;background:#152625}.challenge-choice>h4{margin:0 0 9px;font:600 12px var(--display);color:#edf0e5}.challenge-choice .field{margin-bottom:8px}
+    .challenge-modal-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.challenge-modal-choice{min-height:92px;padding:13px 12px;text-align:left;border:1px solid #557067;border-radius:12px;background:#1d3330;color:#f2f4e9;font:600 14px/1.35 var(--display);cursor:pointer}.challenge-modal-choice small{display:block;margin-top:7px;color:#b9c9bd;font:500 11px/1.45 var(--mono)}.challenge-modal-choice:active{transform:scale(.98);border-color:var(--lime)}
+    @media(max-width:520px){.challenge-modal-choices{grid-template-columns:1fr}.challenge-modal-choice{min-height:72px}}
     @media(max-width:520px){.challenge-card{max-height:92dvh}.challenge-grid{grid-template-columns:1fr 1fr}.challenge-foot button{font-size:11px}}
   </style>
 </head>
@@ -365,26 +368,41 @@
           <div class="field"><label>Texto ou pergunta (até 6 linhas)</label><textarea id="challengeText" rows="4" placeholder="Descreva o que acontece ou pergunte ao jogador..."></textarea></div>
           <div class="field"><label>Imagem (opcional)</label><input id="challengeImage" type="file" accept="image/*"></div>
         </div>
-        <div class="challenge-section"><h3>2 · Opções da casa</h3>
+        <div class="challenge-section"><h3>2 · Duas escolhas do jogador</h3>
+          <p class="panel-sub" style="margin-bottom:9px">Ao cair na casa, o jogador escolhe uma. Só as recompensas da escolha feita são aplicadas. As barrinhas continuam ocultas ao jogador.</p>
+          <div class="challenge-choice"><h4>Escolha 1</h4>
+            <div class="field"><label>Texto da escolha 1</label><input id="choice1Text" maxlength="90" placeholder="Ex.: Pegar e correr"></div>
+            <div class="challenge-grid">
+              <div class="field"><label>⚔ Espada +/−</label><input id="choice1Sword" type="number" min="-100"></div>
+              <div class="field"><label>🛡 Escudo +/−</label><input id="choice1Faith" type="number" min="-100"></div>
+              <div class="field"><label>👟 Calçado +/−</label><input id="choice1Shoes" type="number" min="-100"></div>
+              <div class="field"><label>❤ Vida +/−</label><input id="choice1Health" type="number" min="-100"></div>
+              <div class="field"><label>🔑 Chaves</label><input id="choice1Keys" type="number" min="0"></div>
+              <div class="field"><label>Item ganho</label><select id="choice1Item"><option value="">Nenhum item</option><option value="faca">🔪 Faca</option><option value="machado">🪓 Machado</option><option value="pistola">🔫 Pistola</option><option value="barricada">🚧 Barricada</option><option value="escudoMetal">🛡️ Escudo de metal</option><option value="colete">🦺 Colete</option><option value="tenis">👟 Tênis de corrida</option><option value="patins">🛼 Patins</option><option value="bicicleta">🚲 Bicicleta</option><option value="motocicleta">🏍️ Motocicleta</option></select></div>
+              <div class="field"><label>Turnos de espera</label><input id="choice1Wait" type="number" min="0"></div>
+              <div class="field"><label>Dano de vida</label><input id="choice1Damage" type="number" min="0"></div>
+            </div></div>
+          <div class="challenge-choice"><h4>Escolha 2</h4>
+            <div class="field"><label>Texto da escolha 2</label><input id="choice2Text" maxlength="90" placeholder="Ex.: Deixar e seguir"></div>
+            <div class="challenge-grid">
+              <div class="field"><label>⚔ Espada +/−</label><input id="choice2Sword" type="number" min="-100"></div>
+              <div class="field"><label>🛡 Escudo +/−</label><input id="choice2Faith" type="number" min="-100"></div>
+              <div class="field"><label>👟 Calçado +/−</label><input id="choice2Shoes" type="number" min="-100"></div>
+              <div class="field"><label>❤ Vida +/−</label><input id="choice2Health" type="number" min="-100"></div>
+              <div class="field"><label>🔑 Chaves</label><input id="choice2Keys" type="number" min="0"></div>
+              <div class="field"><label>Item ganho</label><select id="choice2Item"><option value="">Nenhum item</option><option value="faca">🔪 Faca</option><option value="machado">🪓 Machado</option><option value="pistola">🔫 Pistola</option><option value="barricada">🚧 Barricada</option><option value="escudoMetal">🛡️ Escudo de metal</option><option value="colete">🦺 Colete</option><option value="tenis">👟 Tênis de corrida</option><option value="patins">🛼 Patins</option><option value="bicicleta">🚲 Bicicleta</option><option value="motocicleta">🏍️ Motocicleta</option></select></div>
+              <div class="field"><label>Turnos de espera</label><input id="choice2Wait" type="number" min="0"></div>
+              <div class="field"><label>Dano de vida</label><input id="choice2Damage" type="number" min="0"></div>
+            </div></div>
+        </div>
+        <div class="challenge-section"><h3>3 · Regras da casa</h3>
           <div class="challenge-grid">
             <div class="field"><label>Chave exigida</label><input id="keyRequired" type="number" min="0"></div>
             <div class="field"><label>Atalho: calçado mínimo</label><input id="shortcutLevel" type="number" min="0"></div>
-            <div class="field"><label>Turnos de espera</label><input id="rewardWait" type="number" min="0"></div>
-            <div class="field"><label>Dano de vida</label><input id="rewardDamage" type="number" min="0"></div>
           </div>
           <label class="toggle-row">Casa bloqueada<input id="challengeBlocked" type="checkbox"></label>
           <label class="toggle-row">Atalho oculto<input id="challengeShortcut" type="checkbox"></label>
           <div class="panel-actions"><button class="quiet-btn" id="exampleBtn" type="button">Usar exemplo</button><button class="quiet-btn" id="copyModelBtn" type="button">Copiar modelo JSON</button></div>
-        </div>
-        <div class="challenge-section"><h3>3 · Recompensas</h3>
-          <p class="panel-sub" style="margin-bottom:9px">As barrinhas são ocultas ao jogador e enchem aqui.</p>
-          <div class="challenge-grid">
-            <div class="field"><label>⚔ Espada +/−</label><input id="rewardSword" type="number" min="-100"></div>
-            <div class="field"><label>🛡 Escudo +/−</label><input id="rewardFaith" type="number" min="-100"></div>
-            <div class="field"><label>👟 Calçado +/−</label><input id="rewardShoes" type="number" min="-100"></div>
-            <div class="field"><label>❤ Vida +/−</label><input id="rewardHealth" type="number" min="-100"></div>
-            <div class="field"><label>🔑 Chaves</label><input id="rewardKeys" type="number" min="0"></div>
-          </div>
         </div>
       </div>
       <div class="challenge-foot"><button class="quiet-btn danger" id="challengeRemove" type="button">Remover desafio</button><button class="quiet-btn" id="challengeCancel" type="button">Cancelar</button><button class="quiet-btn primary" id="challengeApply" type="button">Aplicar</button></div>
@@ -397,7 +415,7 @@
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <script>window.RASTRO_ADMIN=true;window.RASTRO_JOGO={
-  "version": "demo-4",
+  "version": "demo-choices-1",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -640,10 +658,43 @@
           "keyRequired": 0,
           "shortcutLevel": 0,
           "rewards": {
-            "keys": 1,
+            "sword": 0,
             "faith": 25,
-            "shoes": 25
-          }
+            "shoes": 25,
+            "health": 0,
+            "keys": 1,
+            "item": "",
+            "wait": 0,
+            "damage": 0
+          },
+          "choices": [
+            {
+              "text": "Pegar a mochila",
+              "rewards": {
+                "sword": 0,
+                "faith": 25,
+                "shoes": 25,
+                "health": 0,
+                "keys": 1,
+                "item": "",
+                "wait": 0,
+                "damage": 0
+              }
+            },
+            {
+              "text": "Comer e descansar",
+              "rewards": {
+                "sword": 0,
+                "faith": 0,
+                "shoes": 0,
+                "health": 20,
+                "keys": 0,
+                "item": "",
+                "wait": 0,
+                "damage": 0
+              }
+            }
+          ]
         }
       },
       {
@@ -700,8 +751,43 @@
           "keyRequired": 0,
           "shortcutLevel": 0,
           "rewards": {
-            "sword": 25
-          }
+            "sword": 25,
+            "faith": 0,
+            "shoes": 0,
+            "health": 0,
+            "keys": 0,
+            "item": "",
+            "wait": 0,
+            "damage": 0
+          },
+          "choices": [
+            {
+              "text": "Seguir a seta",
+              "rewards": {
+                "sword": 25,
+                "faith": 0,
+                "shoes": 0,
+                "health": 0,
+                "keys": 0,
+                "item": "",
+                "wait": 0,
+                "damage": 0
+              }
+            },
+            {
+              "text": "Parar e orar",
+              "rewards": {
+                "sword": 0,
+                "faith": 25,
+                "shoes": 0,
+                "health": 10,
+                "keys": 0,
+                "item": "",
+                "wait": 0,
+                "damage": 0
+              }
+            }
+          ]
         }
       },
       {
@@ -719,7 +805,44 @@
           "image": "",
           "keyRequired": 1,
           "shortcutLevel": 0,
-          "rewards": {}
+          "rewards": {
+            "sword": 10,
+            "faith": 0,
+            "shoes": 0,
+            "health": 0,
+            "keys": 0,
+            "item": "",
+            "wait": 0,
+            "damage": 10
+          },
+          "choices": [
+            {
+              "text": "Forçar o portão",
+              "rewards": {
+                "sword": 10,
+                "faith": 0,
+                "shoes": 0,
+                "health": 0,
+                "keys": 0,
+                "item": "",
+                "wait": 0,
+                "damage": 10
+              }
+            },
+            {
+              "text": "Procurar outra passagem",
+              "rewards": {
+                "sword": 0,
+                "faith": 0,
+                "shoes": 20,
+                "health": 0,
+                "keys": 0,
+                "item": "",
+                "wait": 1,
+                "damage": 0
+              }
+            }
+          ]
         },
         "blocked": true
       },
@@ -776,9 +899,43 @@
           "keyRequired": 0,
           "shortcutLevel": 0,
           "rewards": {
-            "faith": 25,
-            "shoes": 10
-          }
+            "sword": 0,
+            "faith": 15,
+            "shoes": 0,
+            "health": 25,
+            "keys": 0,
+            "item": "",
+            "wait": 0,
+            "damage": 0
+          },
+          "choices": [
+            {
+              "text": "Beber e descansar",
+              "rewards": {
+                "sword": 0,
+                "faith": 15,
+                "shoes": 0,
+                "health": 25,
+                "keys": 0,
+                "item": "",
+                "wait": 0,
+                "damage": 0
+              }
+            },
+            {
+              "text": "Encher a garrafa e correr",
+              "rewards": {
+                "sword": 0,
+                "faith": 0,
+                "shoes": 25,
+                "health": 0,
+                "keys": 0,
+                "item": "patins",
+                "wait": 0,
+                "damage": 0
+              }
+            }
+          ]
         }
       },
       {
@@ -1109,7 +1266,7 @@
     }
   }
 };</script>
-  <script>
+<script>
     (()=>{
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
       const GAME_CACHE_KEY='rastro-jogo-cache-v1', GAME_PROGRESS_KEY='rastro-game-progress-v1';
@@ -1348,18 +1505,37 @@
         $('removeNodeBtn').addEventListener('click',()=>deleteNode(node.id));$('removeEdgeBtn').addEventListener('click',()=>{pushHistory();node.edges=[];state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(id=>id!==node.id));render();scheduleSave()});
       }
       let challengeEditingId=null,challengeDraftImage='';
+      function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,keys:Math.max(0,Number(r.keys)||0),item:PICKUP_CATALOG[r.item]?r.item:'',wait:Math.max(0,Number(r.wait)||0),damage:Math.max(0,Number(r.damage)||0)}}
+      function normalizeChallengeChoices(c={}){
+        const source=Array.isArray(c.choices)&&c.choices.length?c.choices:Array.isArray(c.options)&&c.options.length?c.options:Array.isArray(c.opcoes)&&c.opcoes.length?c.opcoes:null;
+        const oldRewards=normalizeChallengeRewards(c.rewards||{});
+        const defaults=[{text:'Aceitar',rewards:oldRewards},{text:'Seguir em frente',rewards:normalizeChallengeRewards({})}];
+        return [0,1].map(i=>{
+          const raw=source?.[i]||defaults[i];
+          const rewards=normalizeChallengeRewards(raw.rewards||raw.reward||raw);
+          return{text:String(raw.text||raw.label||raw.title||defaults[i].text).trim()||defaults[i].text,rewards};
+        });
+      }
+      function challengeChoiceSummary(choice){
+        const r=normalizeChallengeRewards(choice?.rewards),parts=[];
+        if(r.keys)parts.push(`🔑 +${r.keys} chave${r.keys===1?'':'s'}`);
+        if(r.health)parts.push(`❤ ${r.health>0?'+':''}${r.health} vida`);
+        if(r.item&&PICKUP_CATALOG[r.item])parts.push(`${PICKUP_CATALOG[r.item].icon} ${PICKUP_CATALOG[r.item].name}`);
+        if(r.wait)parts.push(`⏳ espera ${r.wait} turno${r.wait===1?'':'s'}`);
+        if(r.damage)parts.push(`💥 −${r.damage} vida`);
+        if(r.sword||r.faith||r.shoes)parts.push('✦ algo em você pode crescer');
+        return parts.join(' · ')||'Sem recompensa imediata';
+      }
       function openChallengeEditor(id){
         const node=findNode(id??state.selected);
         if(!node){toast('Desafio: toque num nó para configurar a casa dele');return}
         state.selected=node.id;challengeEditingId=node.id;
-        const c=node.challenge||{},r=c.rewards||{};challengeDraftImage=c.image||'';
-        $('challengeSheetSub').textContent=`Nó ${node.label||node.id} · texto, opções e recompensas num lugar só`;
+        const c=node.challenge||{};challengeDraftImage=c.image||'';
+        $('challengeSheetSub').textContent=`Nó ${node.label||node.id} · texto e duas escolhas, cada uma com suas recompensas`;
         $('challengeType').value=c.type&&c.type!=='none'?c.type:'event';
         $('challengeTitle').value=c.title||'';$('challengeText').value=c.text||'';
         $('keyRequired').value=Number(c.keyRequired)||0;$('shortcutLevel').value=Number(c.shortcutLevel)||0;
-        $('rewardWait').value=Number(r.wait)||0;$('rewardDamage').value=Number(r.damage)||0;
-        $('rewardSword').value=Number(r.sword)||0;$('rewardFaith').value=Number(r.faith)||0;
-        $('rewardShoes').value=Number(r.shoes)||0;$('rewardHealth').value=Number(r.health)||0;$('rewardKeys').value=Number(r.keys)||0;
+        normalizeChallengeChoices(c).forEach((choice,i)=>{const n=i+1,cr=choice.rewards;$('choice'+n+'Text').value=choice.text;$('choice'+n+'Sword').value=cr.sword;$('choice'+n+'Faith').value=cr.faith;$('choice'+n+'Shoes').value=cr.shoes;$('choice'+n+'Health').value=cr.health;$('choice'+n+'Keys').value=cr.keys;$('choice'+n+'Item').value=cr.item;$('choice'+n+'Wait').value=cr.wait;$('choice'+n+'Damage').value=cr.damage});
         $('challengeBlocked').checked=!!node.blocked;$('challengeShortcut').checked=!!node.hiddenShortcut;
         $('challengeImage').value='';
         $('challengeSheet').classList.add('open');$('challengeSheet').setAttribute('aria-hidden','false');
@@ -1369,13 +1545,14 @@
       function applyChallengeEditor(){
         const node=findNode(challengeEditingId);if(!node){closeChallengeEditor();return}
         pushHistory();
-        node.challenge={...(node.challenge||{}),type:$('challengeType').value,title:$('challengeTitle').value.trim(),text:$('challengeText').value.split('\n').slice(0,6).join('\n'),image:challengeDraftImage||'',keyRequired:Math.max(0,Number($('keyRequired').value)||0),shortcutLevel:Math.max(0,Number($('shortcutLevel').value)||0),rewards:{...(node.challenge?.rewards||{}),keys:Math.max(0,Number($('rewardKeys').value)||0),wait:Math.max(0,Number($('rewardWait').value)||0),faith:Number($('rewardFaith').value)||0,sword:Number($('rewardSword').value)||0,shoes:Number($('rewardShoes').value)||0,health:Number($('rewardHealth').value)||0,damage:Math.max(0,Number($('rewardDamage').value)||0)}};
+        const choices=[1,2].map(n=>({text:$('choice'+n+'Text').value.trim()||(n===1?'Aceitar':'Seguir em frente'),rewards:normalizeChallengeRewards({sword:$('choice'+n+'Sword').value,faith:$('choice'+n+'Faith').value,shoes:$('choice'+n+'Shoes').value,health:$('choice'+n+'Health').value,keys:$('choice'+n+'Keys').value,item:$('choice'+n+'Item').value,wait:$('choice'+n+'Wait').value,damage:$('choice'+n+'Damage').value})}));
+        node.challenge={...(node.challenge||{}),type:$('challengeType').value,title:$('challengeTitle').value.trim(),text:$('challengeText').value.split('\n').slice(0,6).join('\n'),image:challengeDraftImage||'',keyRequired:Math.max(0,Number($('keyRequired').value)||0),shortcutLevel:Math.max(0,Number($('shortcutLevel').value)||0),choices,rewards:{...choices[0].rewards}};
         node.blocked=$('challengeBlocked').checked;node.hiddenShortcut=$('challengeShortcut').checked;
         state.selected=node.id;closeChallengeEditor();render();scheduleSave();toast(`✦ Casa de desafio aplicada ao nó ${node.label||node.id}`);
       }
       function removeChallengeEditor(){
         const node=findNode(challengeEditingId);if(!node){closeChallengeEditor();return}
-        pushHistory();node.challenge={type:'none',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{}};
+        pushHistory();node.challenge={type:'none',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,choices:[],rewards:{}};
         closeChallengeEditor();render();scheduleSave();toast(`Desafio removido do nó ${node.label||node.id}`);
       }
       function renderTiles(){
@@ -1705,6 +1882,21 @@
           el.title=`${info.name} (${PICKUP_TYPES[item.type].label}): passe por cima para pegar`;
           el.style.left=node.x+'px';el.style.top=node.y+'px';root.append(el);
         }
+      }
+
+      function grantChallengeItem(itemId){
+        const info=PICKUP_CATALOG[itemId];if(!info)return false;
+        const cfg=clampPowerConfig(state.powerConfig);
+        if(info.type==='weapon'){
+          const dist=hordeDistance(),push=Math.max(1,cfg.swordPush+info.power-1),range=cfg.swordRange+info.power*2;
+          if(state.horde!=null&&dist!=null&&dist<=range){const target=stepAway(state.horde,state.pawn,push);if(target!==state.horde){state.horde=target;state.hordePos=nodePos(target);state.weaponPushedTarget=target;resetHordeMass()}}
+        }else if(info.type==='defense'){
+          state.shieldReady=(state.shieldReady||0)+Math.max(1,cfg.shieldCharges+info.power-1);
+        }else{
+          state.speedBoostTurns=Math.max(state.speedBoostTurns||0,cfg.speedTurns+info.power-1);
+          state.speedBoostExtra=Math.max(state.speedBoostExtra||0,cfg.speedExtra+Math.floor(info.power/2));
+        }
+        return true;
       }
       function collectPickupAtNode(nodeId){
         const index=state.pickups.findIndex(item=>item.nodeId===nodeId);
@@ -2228,7 +2420,18 @@
         if(target){const dialogNeeded=node.challenge?.type&&node.challenge.type!=='none';if(dialogNeeded){state.pendingMove=id;openChallengePreview(node,target);return}confirmMove(id)}
         else{state.selected=id;state.origin=null;render();if(node.challenge?.type&&node.challenge.type!=='none')openChallengePreview(node,'inspect')}
       }
-      function openChallengePreview(node,kind){const c=node.challenge||{};$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · ${kind==='inspect'?'fora do alcance':'casa alcançável'} · jogo pausado`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);if(kind!=='inspect'){const confirm=document.createElement('button');confirm.className='quiet-btn primary';confirm.textContent='Confirmar movimento';confirm.onclick=()=>{$('modal').close();confirmMove(node.id)};$('modalFoot').append(confirm)}$('modal').showModal()}
+      function openChallengePreview(node,kind){const c=node.challenge||{},choices=normalizeChallengeChoices(c);$('modalTitle').textContent=c.title||({event:'Evento',wait:'Espera',block:'Bloqueio',ambush:'Emboscada',supplies:'Suprimentos'}[c.type]||'Desafio');$('modalSub').textContent=`Nó ${node.label||node.id} · ${kind==='inspect'?'fora do alcance':'casa alcançável'} · jogo pausado`;$('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'Sem descrição.')}</div><p class="status-message">Ao cair nesta casa, você escolherá entre:<br><strong>1.</strong> ${escapeHtml(choices[0].text)}<br><strong>2.</strong> ${escapeHtml(choices[1].text)}</p>${node.blocked?`<p class="status-message">Casa bloqueada · chave exigida: ${c.keyRequired||1}</p>`:''}`;$('modalFoot').replaceChildren();const cancel=document.createElement('button');cancel.className='quiet-btn';cancel.textContent='Fechar';cancel.onclick=()=>{$('modal').close();state.pendingMove=null};$('modalFoot').append(cancel);if(kind!=='inspect'){const confirm=document.createElement('button');confirm.className='quiet-btn primary';confirm.textContent='Confirmar movimento';confirm.onclick=()=>{$('modal').close();confirmMove(node.id)};$('modalFoot').append(confirm)}$('modal').showModal()}
+      function openChallengeChoice(node){
+        return new Promise(resolve=>{
+          const c=node.challenge||{},choices=normalizeChallengeChoices(c);
+          $('modalTitle').textContent=c.title||'Casa de desafio';
+          $('modalSub').textContent=`Nó ${node.label||node.id} · escolha um caminho · jogo pausado`;
+          $('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'O que você faz?')}</div><div class="challenge-modal-choices">${choices.map((choice,i)=>`<button type="button" class="challenge-modal-choice" data-challenge-choice="${i}">${i+1}. ${escapeHtml(choice.text)}<small>${escapeHtml(challengeChoiceSummary(choice))}</small></button>`).join('')}</div>`;
+          $('modalFoot').replaceChildren();
+          $('modalBody').querySelectorAll('[data-challenge-choice]').forEach(btn=>btn.onclick=()=>{const choice=choices[Number(btn.dataset.challengeChoice)];$('modal').close();resolve(choice)});
+          if(!$('modal').open)$('modal').showModal();
+        });
+      }
       function finishDie(){
         if(state.used.length<2){
           const next=state.used.includes(0)?1:0;state.chosenDie=next;state.moveTarget=getReachable(state.dice[next]);state.turnPhase='player';render();toast(`Resta ${2-state.used.length} dado · escolha o movimento`);scheduleGameProgressSave();return;
@@ -2254,9 +2457,35 @@
         const result=await animateRun({playerPath:path,hordeSteps:splitSteps(state.hordeStepsPerTurn,part),miniSteps:splitSteps(Math.ceil(state.hordeStepsPerTurn/2),part)});
         if(result.cancelled)return;
         if(result.died||handleDeath())return;
-        const node=findNode(id);resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);finishDie();
+        const node=findNode(id);await resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);finishDie();
       }
-      function resolveChallenge(node){if(!node)return;const c=node.challenge||{},r=c.rewards||{};state.keys+=Number(r.keys)||0;state.wait+=Number(r.wait)||0;const meterGain=(Number(r.faith)||0)+(Number(r.sword)||0)+(Number(r.shoes)||0);state.faith=clampMeter(state.faith+(Number(r.faith)||0));state.sword=clampMeter(state.sword+(Number(r.sword)||0));state.shoes=clampMeter(state.shoes+(Number(r.shoes)||0));if(meterGain>0){toast('✦ Algo em você cresceu');spawnPickups(true)}state.health=Math.max(0,Math.min(100,state.health+(Number(r.health)||0)-(Number(r.damage)||0)));if(c.type==='ambush'){state.miniHordes.push(node.id);state.miniHordePos.push(nodePos(node.id));if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);resetHordeMass();$('gameLog').textContent='Emboscada! Uma mini-horda surgiu e a horda principal foi empurrada para longe.'}}if(c.type==='wait'&&!r.wait)state.wait+=1;if(c.type==='supplies'&&!r.keys&&!r.faith&&!r.sword&&!r.shoes){state.health=Math.min(100,state.health+15)}if(c.type==='block'&&node.blocked)state.blocked=true;if(state.health>0&&(!node.challenge?.type||node.challenge.type==='none'))$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`}
+      async function resolveChallenge(node){
+        if(!node||!node.challenge?.type||node.challenge.type==='none'){
+          if(node&&state.health>0)$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`;
+          return null;
+        }
+        const c=node.challenge||{};
+        const choice=await openChallengeChoice(node);
+        const r=normalizeChallengeRewards(choice?.rewards);
+        state.keys+=r.keys;state.wait+=r.wait;
+        const meterGain=r.faith+r.sword+r.shoes;
+        state.faith=clampMeter(state.faith+r.faith);
+        state.sword=clampMeter(state.sword+r.sword);
+        state.shoes=clampMeter(state.shoes+r.shoes);
+        state.health=Math.max(0,Math.min(100,state.health+r.health-r.damage));
+        if(r.item)grantChallengeItem(r.item);
+        if(c.type==='ambush'){
+          state.miniHordes.push(node.id);state.miniHordePos.push(nodePos(node.id));
+          if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);resetHordeMass()}
+        }
+        if(c.type==='block'&&node.blocked)state.blocked=true;
+        const summary=challengeChoiceSummary(choice);
+        toast(`✦ ${choice.text} · ${summary}`);
+        $('gameLog').textContent=`Casa de desafio: você escolheu “${choice.text}”. ${summary}.`;
+        if(meterGain>0)spawnPickups(true);
+        render();scheduleGameProgressSave();
+        return choice;
+      }
       function undirectedNeighbors(id){return [...new Set([...neighbors(id),...neighbors(id,true)])]}
       function undirectedDistances(start){const distance=new Map([[start,0]]),queue=[start];while(queue.length){const id=queue.shift();for(const next of undirectedNeighbors(id)){if(distance.has(next))continue;distance.set(next,distance.get(id)+1);queue.push(next)}}return distance}
       function hordeDistance(from=state.horde,to=state.pawn){
@@ -3343,6 +3572,7 @@
           if((challenge.type||'none')!==(demoChallenge.type||'none')||(challenge.title||'')!==(demoChallenge.title||'')||(challenge.text||'')!==(demoChallenge.text||''))return false;
           if((Number(challenge.keyRequired)||0)!==(Number(demoChallenge.keyRequired)||0)||(Number(challenge.shortcutLevel)||0)!==(Number(demoChallenge.shortcutLevel)||0))return false;
           if(JSON.stringify(challenge.rewards||{})!==JSON.stringify(demoChallenge.rewards||{}))return false;
+          if(JSON.stringify(challenge.choices||[])!==JSON.stringify(demoChallenge.choices||[]))return false;
         }
         // Qualquer nó a mais já é edição dele: nunca migrar/apagar. Faltar
         // só os nós de abertura é o demo antigo (antes da abertura existir).
@@ -3552,7 +3782,7 @@
       }
       function exportBoard(){const blob=new Blob([snapshot()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.boardTitle||'tabuleiro').replace(/[^\w-]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
-      function useExample(){const n=findNode(challengeEditingId??state.selected);if(!n){toast('Selecione um nó primeiro');return}if($('challengeSheet').classList.contains('open')){$('challengeType').value='supplies';$('challengeTitle').value='Mochila abandonada';$('challengeText').value='Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.';$('rewardKeys').value=1;$('rewardFaith').value=25;$('rewardSword').value=0;$('rewardShoes').value=0;$('rewardHealth').value=0;$('rewardWait').value=0;$('rewardDamage').value=0;toast('Exemplo preenchido · toque em Aplicar');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:1,faith:25,sword:0,shoes:0,health:0,wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
+      function useExample(){const n=findNode(challengeEditingId??state.selected);if(!n){toast('Selecione um nó primeiro');return}if($('challengeSheet').classList.contains('open')){$('challengeType').value='supplies';$('challengeTitle').value='Mochila abandonada';$('challengeText').value='Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.';$('choice1Text').value='Pegar a mochila';$('choice1Keys').value=1;$('choice1Faith').value=25;$('choice1Sword').value=0;$('choice1Shoes').value=25;$('choice1Health').value=0;$('choice1Item').value='';$('choice1Wait').value=0;$('choice1Damage').value=0;$('choice2Text').value='Comer e descansar';$('choice2Keys').value=0;$('choice2Faith').value=0;$('choice2Sword').value=0;$('choice2Shoes').value=0;$('choice2Health').value=20;$('choice2Item').value='';$('choice2Wait').value=0;$('choice2Damage').value=0;toast('Exemplo preenchido · toque em Aplicar');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,choices:[{text:'Pegar a mochila',rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}},{text:'Comer e descansar',rewards:{keys:0,faith:0,sword:0,shoes:0,health:20,item:'',wait:0,damage:0}}],rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
       $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;$('die1').onclick=()=>selectDie(0);$('die2').onclick=()=>selectDie(1);$('die1').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(0)});$('die2').addEventListener('pointerdown',e=>{e.preventDefault();selectDie(1)});$('passDieBtn').onclick=passDie;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>setNodeTool('challenge');$('hordeTool').onclick=()=>setNodeTool(state.tool==='horde'?'create':'horde');$('tileTool').onclick=()=>openEditorSection('tiles');$('selectTool').onclick=()=>openEditorSection('node');$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});Object.entries(POWER_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.powerConfig=clampPowerConfig({...state.powerConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;

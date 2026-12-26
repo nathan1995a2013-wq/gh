@@ -266,7 +266,7 @@
           <button class="quiet-btn" id="panelDraftBtn" style="width:100%;margin-bottom:14px">Salvar rascunho no GitHub</button>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Barrinhas do jogador e pickups</div>
-          <p class="panel-sub"><strong>Visíveis ao jogador:</strong> vida, estamina e munição. <strong>Invisíveis:</strong> Espada da Palavra, Escudo da Fé e Calçado das Boas Novas — só aparecem aqui no editor e no modo teste. Pickups deste começo: <strong>AK-47</strong> (você começa com ela e 50 tiros; dispara sozinha em zumbis muito perto), <strong>barricada</strong> (fica no inventário para posicionar atrás de você e segurar a horda por alguns turnos) e <strong>carro</strong> (surge aproximadamente a cada 30 casas; ao passar, você entra e avança umas 10 casas). As invisíveis enchem nas casas de desafio e aumentam AK-47/barricadas perto da rota.</p>
+          <p class="panel-sub"><strong>Visíveis ao jogador:</strong> vida, estamina e munição. <strong>Invisíveis:</strong> Espada da Palavra, Escudo da Fé e Calçado das Boas Novas — só aparecem aqui no editor e no modo teste. A estamina manda na velocidade do jogador: cheio ele corre normal, cansando desacelera até o mínimo configurado (nunca para de vez); a horda não cansa e mantém o ritmo. Pickups deste começo: <strong>AK-47</strong> (você começa com ela e 50 tiros; dispara sozinha em zumbis muito perto), <strong>barricada</strong> (fica no inventário para posicionar atrás de você e segurar a horda por alguns turnos) e <strong>carro</strong> (surge aproximadamente a cada 30 casas; ao passar, você entra e avança umas 10 casas). As invisíveis enchem nas casas de desafio e aumentam AK-47/barricadas perto da rota.</p>
           <div class="power-bars" id="powerMeterState"></div><div class="pickup-options" id="pickupOptions"></div>
           <div class="horde-controls">
             <div class="field"><label for="powerInitialHealth">❤ Vida inicial</label><input id="powerInitialHealth" type="number" min="1" max="999" step="1"></div>
@@ -278,6 +278,9 @@
             <div class="field"><label for="powerStaminaPerHouse">Estamina gasta por casa</label><input id="powerStaminaPerHouse" type="number" min="0" max="100" step="1"></div>
             <div class="field"><label for="powerStaminaPauseRecovery">Estamina recupera na pausa</label><input id="powerStaminaPauseRecovery" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaChallengeRecovery">Estamina recupera no desafio</label><input id="powerStaminaChallengeRecovery" type="number" min="0" max="999" step="1"></div>
+            <div class="field"><label for="powerStaminaMinSpeedPercent">⚡ Velocidade mínima cansado (%)</label><input id="powerStaminaMinSpeedPercent" type="number" min="10" max="100" step="5"></div>
+            <div class="field"><label for="powerStaminaWaitRecoveryPerSecond">Estamina recupera esperando (por segundo)</label><input id="powerStaminaWaitRecoveryPerSecond" type="number" min="0" max="999" step="1"></div>
+            <div class="field"><label for="powerHordeStepsPerWaitSecond">Horda avança esperando (casas/segundo)</label><input id="powerHordeStepsPerWaitSecond" type="number" min="0" max="5" step="0.1"></div>
             <div class="field"><label for="powerAkAmmoPickup">AK-47 no mapa: tiros ganhos</label><input id="powerAkAmmoPickup" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerAkRangePx">AK-47: alcance do tiro (px)</label><input id="powerAkRangePx" type="number" min="40" max="600" step="10"></div>
             <div class="field"><label for="powerAkDamage">AK-47: zumbis por tiro</label><input id="powerAkDamage" type="number" min="1" max="20" step="1"></div>
@@ -382,7 +385,7 @@
           <div class="field"><label>Imagem (opcional)</label><input id="challengeImage" type="file" accept="image/*"></div>
         </div>
         <div class="challenge-section"><h3>2 · Duas escolhas do jogador</h3>
-          <p class="panel-sub" style="margin-bottom:9px">Ao cair na casa, o jogador escolhe uma. Só as recompensas da escolha feita são aplicadas. Vida, estamina e munição são visíveis; Espada da Palavra, Escudo da Fé e Calçado das Boas Novas continuam invisíveis ao jogador.</p>
+          <p class="panel-sub" style="margin-bottom:9px">Ao cair na casa, o jogador escolhe uma — sem dicas: ele vê só o texto das escolhas. Só as recompensas da escolha feita são aplicadas. Tempo de espera é em segundos: o jogador fica parado recuperando estamina enquanto a horda continua avançando. Vida, estamina e munição são visíveis; Espada da Palavra, Escudo da Fé e Calçado das Boas Novas continuam invisíveis ao jogador.</p>
           <div class="challenge-choice"><h4>Escolha 1</h4>
             <div class="field"><label>Texto da escolha 1</label><input id="choice1Text" maxlength="90" placeholder="Ex.: Pegar e correr"></div>
             <div class="challenge-grid">
@@ -392,7 +395,7 @@
               <div class="field"><label>❤ Vida +/−</label><input id="choice1Health" type="number" min="-100"></div>
               <div class="field"><label>⚡ Estamina +/−</label><input id="choice1Stamina" type="number" min="-999"></div><div class="field"><label>🔸 Munição +/−</label><input id="choice1Ammo" type="number" min="-999"></div><div class="field"><label>🔑 Chaves</label><input id="choice1Keys" type="number" min="0"></div>
               <div class="field"><label>Item ganho</label><select id="choice1Item"><option value="">Nenhum item</option><option value="ak47">🔫 AK-47 (+tiros)</option><option value="barricada">🚧 Barricada (inventário)</option><option value="carro">🚗 Carro (avança rápido)</option></select></div>
-              <div class="field"><label>Turnos de espera</label><input id="choice1Wait" type="number" min="0"></div>
+              <div class="field"><label>Tempo de espera (segundos)</label><input id="choice1Wait" type="number" min="0" max="120" step="0.5"></div>
               <div class="field"><label>Dano de vida</label><input id="choice1Damage" type="number" min="0"></div>
             </div></div>
           <div class="challenge-choice"><h4>Escolha 2</h4>
@@ -404,7 +407,7 @@
               <div class="field"><label>❤ Vida +/−</label><input id="choice2Health" type="number" min="-100"></div>
               <div class="field"><label>⚡ Estamina +/−</label><input id="choice2Stamina" type="number" min="-999"></div><div class="field"><label>🔸 Munição +/−</label><input id="choice2Ammo" type="number" min="-999"></div><div class="field"><label>🔑 Chaves</label><input id="choice2Keys" type="number" min="0"></div>
               <div class="field"><label>Item ganho</label><select id="choice2Item"><option value="">Nenhum item</option><option value="ak47">🔫 AK-47 (+tiros)</option><option value="barricada">🚧 Barricada (inventário)</option><option value="carro">🚗 Carro (avança rápido)</option></select></div>
-              <div class="field"><label>Turnos de espera</label><input id="choice2Wait" type="number" min="0"></div>
+              <div class="field"><label>Tempo de espera (segundos)</label><input id="choice2Wait" type="number" min="0" max="120" step="0.5"></div>
               <div class="field"><label>Dano de vida</label><input id="choice2Damage" type="number" min="0"></div>
             </div></div>
         </div>
@@ -677,8 +680,8 @@
             "health": 0,
             "keys": 1,
             "item": "",
-            "wait": 0,
-            "damage": 0
+            "damage": 0,
+            "waitSeconds": 0
           },
           "choices": [
             {
@@ -690,10 +693,10 @@
                 "health": 0,
                 "keys": 1,
                 "item": "",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             },
             {
@@ -705,10 +708,10 @@
                 "health": 20,
                 "keys": 0,
                 "item": "",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 20,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             }
           ]
@@ -774,8 +777,8 @@
             "health": 0,
             "keys": 0,
             "item": "",
-            "wait": 0,
-            "damage": 0
+            "damage": 0,
+            "waitSeconds": 0
           },
           "choices": [
             {
@@ -787,10 +790,10 @@
                 "health": 0,
                 "keys": 0,
                 "item": "",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 6
+                "ammo": 6,
+                "waitSeconds": 0
               }
             },
             {
@@ -802,10 +805,10 @@
                 "health": 10,
                 "keys": 0,
                 "item": "",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             }
           ]
@@ -833,8 +836,8 @@
             "health": 0,
             "keys": 0,
             "item": "",
-            "wait": 0,
-            "damage": 10
+            "damage": 10,
+            "waitSeconds": 0
           },
           "choices": [
             {
@@ -846,10 +849,10 @@
                 "health": 0,
                 "keys": 0,
                 "item": "",
-                "wait": 0,
                 "damage": 10,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             },
             {
@@ -861,10 +864,10 @@
                 "health": 0,
                 "keys": 0,
                 "item": "",
-                "wait": 1,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 5
               }
             }
           ]
@@ -930,8 +933,8 @@
             "health": 25,
             "keys": 0,
             "item": "",
-            "wait": 0,
-            "damage": 0
+            "damage": 0,
+            "waitSeconds": 0
           },
           "choices": [
             {
@@ -943,10 +946,10 @@
                 "health": 25,
                 "keys": 0,
                 "item": "",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             },
             {
@@ -958,10 +961,10 @@
                 "health": 0,
                 "keys": 0,
                 "item": "carro",
-                "wait": 0,
                 "damage": 0,
                 "stamina": 0,
-                "ammo": 0
+                "ammo": 0,
+                "waitSeconds": 0
               }
             }
           ]
@@ -1379,7 +1382,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:2,singleDieVersion:1,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},powerConfig:{initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:50,maxAmmo:150,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2},pickups:[],pickupSeq:0,lastPickupSpawnTurn:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,stamina:100,ammo:50,barricades:1,placedBarricades:[],housesTravelled:0,nextCarAt:30,pendingCarBoost:false,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint',savedBoardsSyncAt:0,cloudSaveQueued:false};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:2,singleDieVersion:1,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},powerConfig:{initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:50,maxAmmo:150,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,staminaMinSpeedPercent:35,staminaWaitRecoveryPerSecond:6,hordeStepsPerWaitSecond:.4,ammoPerAttackItem:4,ammoCostPerAttack:2,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2},pickups:[],pickupSeq:0,lastPickupSpawnTurn:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,stamina:100,ammo:50,barricades:1,placedBarricades:[],housesTravelled:0,nextCarAt:30,pendingCarBoost:false,keys:0,faith:0,sword:0,shoes:0,wait:0,waitSeconds:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint',savedBoardsSyncAt:0,cloudSaveQueued:false};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):2}
@@ -1400,17 +1403,18 @@
       }
 
       const POWER_CONFIG_DEFAULTS={initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:50,maxAmmo:150,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,akAmmoPickup:30,akRangePx:170,akDamage:1,akShotsPerSecond:6,initialBarricades:1,barricadeDurationTurns:3,carEveryHouses:30,carAdvanceHouses:10,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2};
-      const POWER_CONFIG_LIMITS={initialHealth:[1,999],maxHealth:[10,999],initialStamina:[0,999],maxStamina:[10,999],initialAmmo:[0,999],maxAmmo:[1,999],staminaPerHouse:[0,100],staminaPauseRecovery:[0,999],staminaChallengeRecovery:[0,999],ammoPerAttackItem:[0,100],ammoCostPerAttack:[0,100],akAmmoPickup:[0,999],akRangePx:[40,600],akDamage:[1,20],akShotsPerSecond:[1,30],initialBarricades:[0,99],barricadeDurationTurns:[1,30],carEveryHouses:[3,200],carAdvanceHouses:[1,50],initialSword:[0,100],initialShield:[0,100],initialShoes:[0,100],meterMax:[10,999],spawnBaseWeapon:[0,20],spawnBaseDefense:[0,20],spawnBaseSpeed:[0,20],spawnPerMeterWeapon:[0,1],spawnPerMeterDefense:[0,1],spawnPerMeterSpeed:[0,1],maxPerType:[0,30],spawnRadius:[2,60],respawnTurns:[1,20],pickupGain:[0,100],swordPush:[0,10],swordRange:[0,30],shieldCharges:[0,5],speedExtra:[0,6],speedTurns:[1,10]};
+      const POWER_CONFIG_LIMITS={initialHealth:[1,999],maxHealth:[10,999],initialStamina:[0,999],maxStamina:[10,999],initialAmmo:[0,999],maxAmmo:[1,999],staminaPerHouse:[0,100],staminaPauseRecovery:[0,999],staminaChallengeRecovery:[0,999],staminaMinSpeedPercent:[10,100],staminaWaitRecoveryPerSecond:[0,999],hordeStepsPerWaitSecond:[0,5],ammoPerAttackItem:[0,100],ammoCostPerAttack:[0,100],akAmmoPickup:[0,999],akRangePx:[40,600],akDamage:[1,20],akShotsPerSecond:[1,30],initialBarricades:[0,99],barricadeDurationTurns:[1,30],carEveryHouses:[3,200],carAdvanceHouses:[1,50],initialSword:[0,100],initialShield:[0,100],initialShoes:[0,100],meterMax:[10,999],spawnBaseWeapon:[0,20],spawnBaseDefense:[0,20],spawnBaseSpeed:[0,20],spawnPerMeterWeapon:[0,1],spawnPerMeterDefense:[0,1],spawnPerMeterSpeed:[0,1],maxPerType:[0,30],spawnRadius:[2,60],respawnTurns:[1,20],pickupGain:[0,100],swordPush:[0,10],swordRange:[0,30],shieldCharges:[0,5],speedExtra:[0,6],speedTurns:[1,10]};
       const PICKUP_CATALOG={ak47:{type:'weapon',icon:'🔫',name:'AK-47',tier:1,power:1},barricada:{type:'defense',icon:'🚧',name:'Barricada',tier:1,power:1},carro:{type:'speed',icon:'🚗',name:'Carro',tier:1,power:1}};
       const LEGACY_ITEM_MAP={faca:'ak47',machado:'ak47',pistola:'ak47',escudoMetal:'barricada',colete:'barricada',tenis:'carro',patins:'carro',bicicleta:'carro',motocicleta:'carro'};function normalizeItemId(id){return PICKUP_CATALOG[id]?id:(LEGACY_ITEM_MAP[id]||'')}
       function clampPowerConfig(raw={}){const source=raw&&typeof raw==='object'?raw:{};const legacyBase=Number(source.spawnBase),legacyPer=Number(source.spawnPerMeter);const migrated={...source};for(const suffix of['Weapon','Defense','Speed']){if(migrated['spawnBase'+suffix]==null)migrated['spawnBase'+suffix]=Number.isFinite(legacyBase)&&legacyBase>0?legacyBase:1;if(migrated['spawnPerMeter'+suffix]==null)migrated['spawnPerMeter'+suffix]=Number.isFinite(legacyPer)?legacyPer:.08}const out={};for(const key of Object.keys(POWER_CONFIG_DEFAULTS)){const n=Number(migrated[key]),[min,max]=POWER_CONFIG_LIMITS[key];out[key]=Number.isFinite(n)?Math.max(min,Math.min(max,n)):POWER_CONFIG_DEFAULTS[key];if(!key.startsWith('spawnPerMeter'))out[key]=Math.round(out[key])}if(Number(source.catalogVersion||0)<4){if(out.initialAmmo===6)out.initialAmmo=50;if(out.maxAmmo===30)out.maxAmmo=150;out.pickupGain=0}out.initialHealth=Math.min(out.initialHealth,out.maxHealth);out.initialStamina=Math.min(out.initialStamina,out.maxStamina);out.initialAmmo=Math.min(out.initialAmmo,out.maxAmmo);out.catalogVersion=4;out.enabledItems=Array.isArray(source.enabledItems)?[...new Set(source.enabledItems.map(normalizeItemId).filter(Boolean))]:Object.keys(PICKUP_CATALOG);if(!out.enabledItems.length)out.enabledItems=Object.keys(PICKUP_CATALOG);return out}
-      const POWER_CONTROL_FIELDS={powerInitialHealth:'initialHealth',powerMaxHealth:'maxHealth',powerInitialStamina:'initialStamina',powerMaxStamina:'maxStamina',powerInitialAmmo:'initialAmmo',powerMaxAmmo:'maxAmmo',powerStaminaPerHouse:'staminaPerHouse',powerStaminaPauseRecovery:'staminaPauseRecovery',powerStaminaChallengeRecovery:'staminaChallengeRecovery',powerAkAmmoPickup:'akAmmoPickup',powerAkRangePx:'akRangePx',powerAkDamage:'akDamage',powerAkShotsPerSecond:'akShotsPerSecond',powerInitialBarricades:'initialBarricades',powerBarricadeDurationTurns:'barricadeDurationTurns',powerCarEveryHouses:'carEveryHouses',powerCarAdvanceHouses:'carAdvanceHouses',powerInitialSword:'initialSword',powerInitialShield:'initialShield',powerInitialShoes:'initialShoes',powerMeterMax:'meterMax',powerSpawnBaseWeapon:'spawnBaseWeapon',powerSpawnBaseDefense:'spawnBaseDefense',powerSpawnPerMeterWeapon:'spawnPerMeterWeapon',powerSpawnPerMeterDefense:'spawnPerMeterDefense',powerMaxPerType:'maxPerType',powerSpawnRadius:'spawnRadius',powerRespawnTurns:'respawnTurns'};
+      const POWER_CONTROL_FIELDS={powerInitialHealth:'initialHealth',powerMaxHealth:'maxHealth',powerInitialStamina:'initialStamina',powerMaxStamina:'maxStamina',powerInitialAmmo:'initialAmmo',powerMaxAmmo:'maxAmmo',powerStaminaPerHouse:'staminaPerHouse',powerStaminaPauseRecovery:'staminaPauseRecovery',powerStaminaChallengeRecovery:'staminaChallengeRecovery',powerStaminaMinSpeedPercent:'staminaMinSpeedPercent',powerStaminaWaitRecoveryPerSecond:'staminaWaitRecoveryPerSecond',powerHordeStepsPerWaitSecond:'hordeStepsPerWaitSecond',powerAkAmmoPickup:'akAmmoPickup',powerAkRangePx:'akRangePx',powerAkDamage:'akDamage',powerAkShotsPerSecond:'akShotsPerSecond',powerInitialBarricades:'initialBarricades',powerBarricadeDurationTurns:'barricadeDurationTurns',powerCarEveryHouses:'carEveryHouses',powerCarAdvanceHouses:'carAdvanceHouses',powerInitialSword:'initialSword',powerInitialShield:'initialShield',powerInitialShoes:'initialShoes',powerMeterMax:'meterMax',powerSpawnBaseWeapon:'spawnBaseWeapon',powerSpawnBaseDefense:'spawnBaseDefense',powerSpawnPerMeterWeapon:'spawnPerMeterWeapon',powerSpawnPerMeterDefense:'spawnPerMeterDefense',powerMaxPerType:'maxPerType',powerSpawnRadius:'spawnRadius',powerRespawnTurns:'respawnTurns'};
       function syncPowerControls(){const cfg=clampPowerConfig(state.powerConfig);for(const [id,key]of Object.entries(POWER_CONTROL_FIELDS)){const el=$(id);if(el&&document.activeElement!==el)el.value=cfg[key]}const bar=(label,value,max,cls)=>`<div class="power-bar"><span>${label}</span><span class="power-track"><span class="power-fill ${cls}" style="display:block;width:${max?Math.min(100,(value/max)*100):0}%"></span></span><b>${Math.round(value)}/${max}</b></div>`;const visibleBars=bar('❤ Vida',state.health||0,cfg.maxHealth,'health')+bar('⚡ Estamina',state.stamina||0,cfg.maxStamina,'stamina')+bar('🔸 Munição',state.ammo||0,cfg.maxAmmo,'ammo');const hiddenBars=bar('⚔ Espada da Palavra',state.sword||0,cfg.meterMax,'')+bar('🛡 Escudo da Fé',state.faith||0,cfg.meterMax,'shield')+bar('👟 Calçado das Boas Novas',state.shoes||0,cfg.meterMax,'shoes');const el=$('powerMeterState');if(el)el.innerHTML=`<span class="panel-sub"><strong>Visíveis ao jogador</strong></span>`+visibleBars+`<span class="panel-sub"><strong>Invisíveis · só editor/teste</strong></span>`+hiddenBars+`<span class="panel-sub">${state.pickups.length} itens no mapa · 🚧 ${state.barricades||0} no inventário</span>`;const testEl=$('testPowerMeterState'),testBox=$('testHiddenBars');if(testEl)testEl.innerHTML=hiddenBars;if(testBox)testBox.classList.toggle('show',!!state.isEditor&&state.mode==='game');const opts=$('pickupOptions');if(opts&&!opts.children.length){for(const [id,item]of Object.entries(PICKUP_CATALOG)){const label=document.createElement('label');label.innerHTML=`<input type="checkbox" data-pickup-item="${id}"> ${item.icon} ${item.name}`;const box=label.querySelector('input');box.checked=cfg.enabledItems.includes(id);box.onchange=()=>{const cur=clampPowerConfig(state.powerConfig);cur.enabledItems=box.checked?[...new Set([...cur.enabledItems,id])]:cur.enabledItems.filter(x=>x!==id);state.powerConfig=cur;render();scheduleSave()};opts.append(label)}}}
       function clampMeter(value){const max=clampPowerConfig(state.powerConfig).meterMax;return Math.max(0,Math.min(max,Number(value)||0))}
       function clampVisibleBar(value,max){return Math.max(0,Math.min(max,Number.isFinite(Number(value))?Number(value):0))}
       function normalizeVisibleBars(){const cfg=clampPowerConfig(state.powerConfig);state.health=clampVisibleBar(state.health,cfg.maxHealth);state.stamina=clampVisibleBar(state.stamina,cfg.maxStamina);state.ammo=clampVisibleBar(state.ammo,cfg.maxAmmo);return cfg}
       function spendStaminaForHouses(houses){const cfg=normalizeVisibleBars();state.stamina=clampVisibleBar(state.stamina-Math.max(0,houses)*cfg.staminaPerHouse,cfg.maxStamina)}
       function recoverStamina(amount){const cfg=normalizeVisibleBars();state.stamina=clampVisibleBar(state.stamina+(Number(amount)||0),cfg.maxStamina)}
+      function staminaSpeedFactor(){const cfg=clampPowerConfig(state.powerConfig),ratio=cfg.maxStamina?Math.max(0,Math.min(1,(Number(state.stamina)||0)/cfg.maxStamina)):1,min=Math.max(.1,Math.min(1,cfg.staminaMinSpeedPercent/100));return min+(1-min)*Math.pow(ratio,.65)}
       function gainAmmo(amount){const cfg=normalizeVisibleBars();state.ammo=clampVisibleBar(state.ammo+(Number(amount)||0),cfg.maxAmmo)}
       const OPENING_FIRST=-10,OPENING_LAST=0;
       const HORDE_CONTROL_FIELDS={hordeRunSpeed:'runSpeed',hordeCount:'count',hordeHalfWidth:'halfWidth',hordeBaseSpeed:'baseSpeed',hordeSplit:'splitPercent',hordeSepRadius:'separationRadius',hordeSepForce:'separationForce',hordeCellSize:'cellSize',hordeWallBounce:'wallBounce'};
@@ -1539,7 +1543,7 @@
         const playerTurn=state.mode==='game'&&state.turnPhase==='player'&&!state.hordeAnimating;
         $('rollBtn').disabled=!playerTurn||!!state.dice||state.nodes.length===0||state.health<=0;
         $('die1').textContent=state.dice?state.dice[0]:'·';$('die1').classList.toggle('selected',!!state.dice);
-        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.wait>0?`Espera: ${state.wait} turno${state.wait===1?'':'s'} · role para passar`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · pausado';
+        $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.waitSeconds>0?`Esperando ${Math.ceil(state.waitSeconds)}s · a horda continua`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · pausado';
         {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`Chaves ${state.keys}`;{const bb=$('barricadeBtn');if(bb){bb.textContent=`🚧 Barricada ×${state.barricades||0}`;bb.disabled=state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!(state.barricades>0)}}$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · AK-47 ${Math.round(state.ammo)} tiros · Barricadas: ${state.barricades||0} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
         updateHistoryButtons();renderNodeEditor();
       }
@@ -1552,7 +1556,7 @@
         $('removeNodeBtn').addEventListener('click',()=>deleteNode(node.id));$('removeEdgeBtn').addEventListener('click',()=>{pushHistory();node.edges=[];state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(id=>id!==node.id));render();scheduleSave()});
       }
       let challengeEditingId=null,challengeDraftImage='';
-      function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,stamina:Number(r.stamina)||0,ammo:Number(r.ammo)||0,keys:Math.max(0,Number(r.keys)||0),item:normalizeItemId(r.item),wait:Math.max(0,Number(r.wait)||0),damage:Math.max(0,Number(r.damage)||0)}}
+      function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,stamina:Number(r.stamina)||0,ammo:Number(r.ammo)||0,keys:Math.max(0,Number(r.keys)||0),item:normalizeItemId(r.item),wait:Math.max(0,Number(r.waitSeconds??r.waitTime??(Number(r.wait)||0)*5)||0),waitSeconds:Math.max(0,Number(r.waitSeconds??r.waitTime??(Number(r.wait)||0)*5)||0),damage:Math.max(0,Number(r.damage)||0)}}
       function normalizeChallengeChoices(c={}){
         const source=Array.isArray(c.choices)&&c.choices.length?c.choices:Array.isArray(c.options)&&c.options.length?c.options:Array.isArray(c.opcoes)&&c.opcoes.length?c.opcoes:null;
         const oldRewards=normalizeChallengeRewards(c.rewards||{});
@@ -1568,7 +1572,7 @@
         if(r.keys)parts.push(`🔑 +${r.keys} chave${r.keys===1?'':'s'}`);
         if(r.health)parts.push(`❤ ${r.health>0?'+':''}${r.health} vida`);if(r.stamina)parts.push(`⚡ ${r.stamina>0?'+':''}${r.stamina} estamina`);if(r.ammo)parts.push(`🔸 ${r.ammo>0?'+':''}${r.ammo} munição`);
         if(r.item&&PICKUP_CATALOG[r.item])parts.push(`${PICKUP_CATALOG[r.item].icon} ${PICKUP_CATALOG[r.item].name}`);
-        if(r.wait)parts.push(`⏳ espera ${r.wait} turno${r.wait===1?'':'s'}`);
+        if(r.waitSeconds)parts.push(`⏳ espera ${r.waitSeconds}s`);
         if(r.damage)parts.push(`💥 −${r.damage} vida`);
         if(r.sword||r.faith||r.shoes)parts.push('✦ algo em você pode crescer');
         return parts.join(' · ')||'Sem recompensa imediata';
@@ -1582,7 +1586,7 @@
         $('challengeType').value=c.type&&c.type!=='none'?c.type:'event';
         $('challengeTitle').value=c.title||'';$('challengeText').value=c.text||'';
         $('keyRequired').value=Number(c.keyRequired)||0;$('shortcutLevel').value=Number(c.shortcutLevel)||0;
-        normalizeChallengeChoices(c).forEach((choice,i)=>{const n=i+1,cr=choice.rewards;$('choice'+n+'Text').value=choice.text;$('choice'+n+'Sword').value=cr.sword;$('choice'+n+'Faith').value=cr.faith;$('choice'+n+'Shoes').value=cr.shoes;$('choice'+n+'Health').value=cr.health;$('choice'+n+'Stamina').value=cr.stamina;$('choice'+n+'Ammo').value=cr.ammo;$('choice'+n+'Keys').value=cr.keys;$('choice'+n+'Item').value=cr.item;$('choice'+n+'Wait').value=cr.wait;$('choice'+n+'Damage').value=cr.damage});
+        normalizeChallengeChoices(c).forEach((choice,i)=>{const n=i+1,cr=choice.rewards;$('choice'+n+'Text').value=choice.text;$('choice'+n+'Sword').value=cr.sword;$('choice'+n+'Faith').value=cr.faith;$('choice'+n+'Shoes').value=cr.shoes;$('choice'+n+'Health').value=cr.health;$('choice'+n+'Stamina').value=cr.stamina;$('choice'+n+'Ammo').value=cr.ammo;$('choice'+n+'Keys').value=cr.keys;$('choice'+n+'Item').value=cr.item;$('choice'+n+'Wait').value=cr.waitSeconds;$('choice'+n+'Damage').value=cr.damage});
         $('challengeBlocked').checked=!!node.blocked;$('challengeShortcut').checked=!!node.hiddenShortcut;
         $('challengeImage').value='';
         $('challengeSheet').classList.add('open');$('challengeSheet').setAttribute('aria-hidden','false');
@@ -1592,7 +1596,7 @@
       function applyChallengeEditor(){
         const node=findNode(challengeEditingId);if(!node){closeChallengeEditor();return}
         pushHistory();
-        const choices=[1,2].map(n=>({text:$('choice'+n+'Text').value.trim()||(n===1?'Aceitar':'Seguir em frente'),rewards:normalizeChallengeRewards({sword:$('choice'+n+'Sword').value,faith:$('choice'+n+'Faith').value,shoes:$('choice'+n+'Shoes').value,health:$('choice'+n+'Health').value,stamina:$('choice'+n+'Stamina').value,ammo:$('choice'+n+'Ammo').value,keys:$('choice'+n+'Keys').value,item:$('choice'+n+'Item').value,wait:$('choice'+n+'Wait').value,damage:$('choice'+n+'Damage').value})}));
+        const choices=[1,2].map(n=>({text:$('choice'+n+'Text').value.trim()||(n===1?'Aceitar':'Seguir em frente'),rewards:normalizeChallengeRewards({sword:$('choice'+n+'Sword').value,faith:$('choice'+n+'Faith').value,shoes:$('choice'+n+'Shoes').value,health:$('choice'+n+'Health').value,stamina:$('choice'+n+'Stamina').value,ammo:$('choice'+n+'Ammo').value,keys:$('choice'+n+'Keys').value,item:$('choice'+n+'Item').value,waitSeconds:$('choice'+n+'Wait').value,damage:$('choice'+n+'Damage').value})}));
         node.challenge={...(node.challenge||{}),type:$('challengeType').value,title:$('challengeTitle').value.trim(),text:$('challengeText').value.split('\n').slice(0,6).join('\n'),image:challengeDraftImage||'',keyRequired:Math.max(0,Number($('keyRequired').value)||0),shortcutLevel:Math.max(0,Number($('shortcutLevel').value)||0),choices,rewards:{...choices[0].rewards}};
         node.blocked=$('challengeBlocked').checked;node.hiddenShortcut=$('challengeShortcut').checked;
         state.selected=node.id;closeChallengeEditor();render();scheduleSave();toast(`✦ Casa de desafio aplicada ao nó ${node.label||node.id}`);
@@ -2368,10 +2372,10 @@
           ctx.fillStyle='#ffb35c';ctx.beginPath();ctx.arc(tr.x2,tr.y2,3.5,0,Math.PI*2);ctx.fill();ctx.restore();
         }
       }
-      function animateRun({playerPath,hordeSteps=0,miniSteps=0,phase='running',collide=true,hordePathOverride=null}){
+      function animateRun({playerPath,hordeSteps=0,miniSteps=0,phase='running',collide=true,hordePathOverride=null,durationMs=null,waitSeconds=0}){
         return new Promise(resolve=>{
           const token=++state.hordeTurnToken;
-          state.runResolve=resolve;
+          state.runResolve=resolve;state._runPlayerDist=0;
           state.hordeAnimating=true;state.turnPhase=phase;state.cameraFollow=true;
           const destination=playerPath[playerPath.length-1];
           const playerPoints=pathPoints(playerPath);
@@ -2384,8 +2388,13 @@
           const miniLens=miniPoints.map(pathLength);
           const maxLen=Math.max(playerLen,hordeLen,...miniLens,0);
           const runSpeed=clampHordeConfig(state.hordeConfig).runSpeed;
-          const duration=maxLen?Math.max(500,maxLen/runSpeed*1000):0;
-          const frontSpeed=duration?hordeLen/(duration/1000):0;
+          const powerCfg=clampPowerConfig(state.powerConfig);
+          const playerHouses=Math.max(0,playerPath.length-1);
+          const staminaStart=Number(state.stamina)||0;
+          let staminaDrained=0;
+          const hordeDuration=durationMs!=null?durationMs:(maxLen?Math.max(500,maxLen/runSpeed*1000):0);
+          const duration=hordeDuration;
+          const frontSpeed=hordeDuration?hordeLen/(hordeDuration/1000):0;
           const massSpeedFactor=Math.max(1,Math.min(2.2,frontSpeed/Math.max(1,clampHordeConfig(state.hordeConfig).baseSpeed)));
           let hordeFrozenAt=null;const miniGone=new Set();let died=false;state.weaponPushedTarget=null;let akCooldown=0,akShotsFired=0;const akCfg=clampPowerConfig(state.powerConfig);
           // Já estar na mesma casa no início não bate de novo ao fugir:
@@ -2413,12 +2422,24 @@
             state.miniHordes=keptMinis;state.miniHordePos=keptPos;
           };
           render();
-          if(!duration){settle();if(phase!=='intro')collectPickupsAlongPath(playerPath);finish({cancelled:false,died:false});return}
+          if(!duration&&!playerLen){settle();if(phase!=='intro')collectPickupsAlongPath(playerPath);finish({cancelled:false,died:false});return}
           const started=performance.now();let lastFrame=started;
           const frame=now=>{
             if(token!==state.hordeTurnToken||state.mode!=='game'){finish({cancelled:true});return}
-            const t=Math.min(1,(now-started)/duration);
             const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
+            const elapsed=now-started;
+            const hordeT=hordeDuration?Math.min(1,elapsed/hordeDuration):1;
+            let playerDist=state._runPlayerDist||0;
+            if(playerLen>0&&playerDist<playerLen){
+              const speed=runSpeed*(phase==='intro'?1:staminaSpeedFactor());
+              playerDist=Math.min(playerLen,playerDist+speed*dt);state._runPlayerDist=playerDist;
+              if(phase!=='intro'&&playerHouses>0){
+                const shouldDrain=playerHouses*powerCfg.staminaPerHouse*(playerDist/playerLen);
+                if(shouldDrain>staminaDrained){state.stamina=clampVisibleBar(staminaStart-shouldDrain,powerCfg.maxStamina);staminaDrained=shouldDrain;const sv=$('staminaValue'),sf=$('staminaFill');if(sv)sv.textContent=`${Math.round(state.stamina)}/${powerCfg.maxStamina}`;if(sf)sf.style.width=(powerCfg.maxStamina?state.stamina/powerCfg.maxStamina*100:0)+'%'}
+              }
+            }
+            if(waitSeconds>0){recoverStamina(powerCfg.staminaWaitRecoveryPerSecond*dt);state.waitSeconds=Math.max(0,waitSeconds-elapsed/1000)}
+            const t=playerLen?Math.min(1,playerDist/playerLen):hordeT;
             if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor);
             const prevPawnPos=state.pawnPos;
             state.pawnPos=pointAlong(playerPoints,playerLen*t);
@@ -2445,14 +2466,14 @@
               const dx=state.pawnPos.x-prevPawnPos.x,dy=state.pawnPos.y-prevPawnPos.y,moved=Math.hypot(dx,dy);
               if(moved>.01){state.playerAngle=Math.atan2(dy,dx);state.playerAnimPhase=(state.playerAnimPhase||0)+moved/9}else state.playerAnimPhase=(state.playerAnimPhase||0)+dt*2.2
             }
-            if(state.weaponPushedTarget!=null&&hordeFrozenAt==null)hordeFrozenAt=hordeLen*t;if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*t);
-            miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*t)});
+            if(state.weaponPushedTarget!=null&&hordeFrozenAt==null)hordeFrozenAt=hordeLen*hordeT;if(hordePoints.length&&hordeFrozenAt==null)state.hordePos=pointAlong(hordePoints,hordeLen*hordeT);
+            miniPoints.forEach((points,i)=>{if(points.length&&!miniGone.has(i))state.miniHordePos[i]=pointAlong(points,miniLens[i]*hordeT)});
             if(collide&&state.pawnPos){
               const hordeGap=state.hordePos?Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y):Infinity;
               if(hordeGap>=44)hordeWasOutside=true;
               const massTouch=hordeContactDamage({pawnPos:state.pawnPos,destination,hordeGap,t,hordeSteps});
-              if(hordeFrozenAt==null&&!state.hordeHitThisTurn&&massTouch&&(hordeWasOutside||t>=1)){
-                state.hordeHitThisTurn=true;hordeFrozenAt=hordeLen*t;
+              if(hordeFrozenAt==null&&!state.hordeHitThisTurn&&massTouch&&(hordeWasOutside||hordeT>=1)){
+                state.hordeHitThisTurn=true;hordeFrozenAt=hordeLen*hordeT;
                 if(damagePlayer(25))died=true;
                 render();
               }
@@ -2460,7 +2481,7 @@
                 if(miniGone.has(i)||!state.miniHordePos[i])return;
                 const miniGap=Math.hypot(state.miniHordePos[i].x-state.pawnPos.x,state.miniHordePos[i].y-state.pawnPos.y);
                 if(miniGap>=40)miniWasOutside[i]=true;
-                if(miniGap<40&&(miniWasOutside[i]||t>=1)){
+                if(miniGap<40&&(miniWasOutside[i]||hordeT>=1)){
                   miniGone.add(i);state.miniHordePos[i]=false;
                   if(damagePlayer(10))died=true;
                   render();
@@ -2474,7 +2495,7 @@
               if(target){state.zoom+=(target.zoom-state.zoom)*.12;state.pan.x+=(target.pan.x-state.pan.x)*.12;state.pan.y+=(target.pan.y-state.pan.y)*.12;applyTransform()}
             }
             if(died){settle();finish({cancelled:false,died:true});return}
-            if(t<1){state.runAnimation=requestAnimationFrame(frame);return}
+            if(t<1||hordeT<1){state.runAnimation=requestAnimationFrame(frame);return}
             settle();if(akShotsFired)$('gameLog').textContent=`🔫 AK-47 disparou ${akShotsFired} vez${akShotsFired===1?'':'es'} · restam ${Math.round(state.ammo)} tiros.`;finish({cancelled:false,died:false});
           };
           state.runAnimation=requestAnimationFrame(frame);
@@ -2505,7 +2526,7 @@
         // Estado da partida começa fechado: tabuleiro em tela cheia do workspace.
         $('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');
         const start=startNode(),route=openingRoute();
-        state.mode='game';state.origin=null;state.pawn=start.id;state.keys=0;{const pc=clampPowerConfig(state.powerConfig);state.health=pc.initialHealth;state.stamina=pc.initialStamina;state.ammo=pc.initialAmmo;state.sword=clampMeter(pc.initialSword);state.faith=clampMeter(pc.initialShield);state.shoes=clampMeter(pc.initialShoes)}state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;{const pc=clampPowerConfig(state.powerConfig);state.barricades=pc.initialBarricades;state.nextCarAt=pc.carEveryHouses}state.placedBarricades=[];state.housesTravelled=0;state.pendingCarBoost=false;akTracers.length=0;
+        state.mode='game';state.origin=null;state.pawn=start.id;state.keys=0;{const pc=clampPowerConfig(state.powerConfig);state.health=pc.initialHealth;state.stamina=pc.initialStamina;state.ammo=pc.initialAmmo;state.sword=clampMeter(pc.initialSword);state.faith=clampMeter(pc.initialShield);state.shoes=clampMeter(pc.initialShoes)}state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;state.waitSeconds=0;{const pc=clampPowerConfig(state.powerConfig);state.barricades=pc.initialBarricades;state.nextCarAt=pc.carEveryHouses}state.placedBarricades=[];state.housesTravelled=0;state.pendingCarBoost=false;akTracers.length=0;
         state.openedBlocks.forEach(id=>{const node=findNode(id);if(node)node.blocked=true});
         state.miniHordes=[];state.miniHordePos=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
         state.turnNumber=1;state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
@@ -2543,7 +2564,7 @@
         const cp=state.checkpoint&&findNode(state.checkpoint.nodeId)?state.checkpoint:{nodeId:startNode()?.id,health:clampPowerConfig(state.powerConfig).initialHealth,stamina:clampPowerConfig(state.powerConfig).initialStamina,ammo:clampPowerConfig(state.powerConfig).initialAmmo,keys:0,faith:0,sword:0,shoes:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,pickups:[],openedBlocks:[]};
         if(cp.nodeId==null)return;
         cancelHordeTurn();cancelCameraAnimation();
-        {const cfg=clampPowerConfig(state.powerConfig);state.pawn=cp.nodeId;state.pawnPos=nodePos(cp.nodeId);state.health=clampVisibleBar(Math.max(Math.min(50,cfg.maxHealth),Number(cp.health)||cfg.initialHealth),cfg.maxHealth);state.stamina=clampVisibleBar(cp.stamina??cfg.initialStamina,cfg.maxStamina);state.ammo=clampVisibleBar(cp.ammo??cfg.initialAmmo,cfg.maxAmmo)}state.keys=cp.keys||0;state.faith=clampMeter(cp.faith);state.sword=clampMeter(cp.sword);state.shoes=clampMeter(cp.shoes);state.shieldReady=cp.shieldReady||0;state.speedBoostTurns=cp.speedBoostTurns||0;state.speedBoostExtra=cp.speedBoostExtra||0;state.pickups=normalizePickups(cp.pickups);state.pickupSeq=cp.pickupSeq||state.pickups.length;state.lastPickupSpawnTurn=cp.lastPickupSpawnTurn||0;state.barricades=cp.barricades??clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=normalizePlacedBarricades(cp.placedBarricades);state.housesTravelled=cp.housesTravelled||0;state.nextCarAt=cp.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;state.wait=0;
+        {const cfg=clampPowerConfig(state.powerConfig);state.pawn=cp.nodeId;state.pawnPos=nodePos(cp.nodeId);state.health=clampVisibleBar(Math.max(Math.min(50,cfg.maxHealth),Number(cp.health)||cfg.initialHealth),cfg.maxHealth);state.stamina=clampVisibleBar(cp.stamina??cfg.initialStamina,cfg.maxStamina);state.ammo=clampVisibleBar(cp.ammo??cfg.initialAmmo,cfg.maxAmmo)}state.keys=cp.keys||0;state.faith=clampMeter(cp.faith);state.sword=clampMeter(cp.sword);state.shoes=clampMeter(cp.shoes);state.shieldReady=cp.shieldReady||0;state.speedBoostTurns=cp.speedBoostTurns||0;state.speedBoostExtra=cp.speedBoostExtra||0;state.pickups=normalizePickups(cp.pickups);state.pickupSeq=cp.pickupSeq||state.pickups.length;state.lastPickupSpawnTurn=cp.lastPickupSpawnTurn||0;state.barricades=cp.barricades??clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=normalizePlacedBarricades(cp.placedBarricades);state.housesTravelled=cp.housesTravelled||0;state.nextCarAt=cp.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;state.wait=0;state.waitSeconds=0;
         state.openedBlocks=Array.isArray(cp.openedBlocks)?[...cp.openedBlocks]:[];
         state.nodes.forEach(node=>{if(state.openedBlocks.includes(node.id))node.blocked=false});
         state.miniHordes=[];state.miniHordePos=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
@@ -2572,13 +2593,10 @@
       }
       async function rollDice(){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||state.dice)return;
-        if(state.wait>0){
-          state.wait--;toast(`Turno de espera: restam ${state.wait}`);
-          $('gameLog').textContent='Você perdeu este turno esperando — e a horda não parou.';
-          const result=await animateRun({playerPath:[state.pawn],hordeSteps:state.hordeStepsPerTurn,miniSteps:Math.ceil(state.hordeStepsPerTurn/2)});
-          if(result.cancelled)return;
-          if(result.died||handleDeath())return;
-          beginPlayerTurn();return;
+        if(state.waitSeconds>0||state.wait>0){
+          const seconds=state.waitSeconds>0?state.waitSeconds:state.wait*5;state.wait=0;
+          await runWaitTime(seconds);
+          return;
         }
         $('toast').classList.remove('show');clearTimeout(toast.timer);state.dice=[1+Math.floor(Math.random()*6)];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();scheduleGameProgressSave();
         const targets=[...state.moveTarget.reachable.keys()];
@@ -2603,13 +2621,13 @@
           const c=node.challenge||{},choices=normalizeChallengeChoices(c);
           $('modalTitle').textContent=c.title||'Casa de desafio';
           $('modalSub').textContent=`Nó ${node.label||node.id} · escolha um caminho · jogo pausado`;
-          $('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'O que você faz?')}</div><div class="challenge-modal-choices">${choices.map((choice,i)=>`<button type="button" class="challenge-modal-choice" data-challenge-choice="${i}">${i+1}. ${escapeHtml(choice.text)}<small>${escapeHtml(challengeChoiceSummary(choice))}</small></button>`).join('')}</div>`;
+          $('modalBody').innerHTML=`${c.image?`<img class="preview-image" src="${c.image}" alt="Imagem do desafio">`:''}<div class="preview-copy">${escapeHtml(c.text||'O que você faz?')}</div><div class="challenge-modal-choices">${choices.map((choice,i)=>`<button type="button" class="challenge-modal-choice" data-challenge-choice="${i}">${i+1}. ${escapeHtml(choice.text)}</button>`).join('')}</div>`;
           $('modalFoot').replaceChildren();
           $('modalBody').querySelectorAll('[data-challenge-choice]').forEach(btn=>btn.onclick=()=>{const choice=choices[Number(btn.dataset.challengeChoice)];$('modal').close();resolve(choice)});
           if(!$('modal').open)$('modal').showModal();
         });
       }
-      function finishTurn(){beginPlayerTurn()}
+      function finishTurn(){if(state._waitFinishedTurn){state._waitFinishedTurn=false;return}beginPlayerTurn()}
       async function confirmMove(id){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating)return;
         const entry=state.moveTarget?.parents.get(id);
@@ -2619,7 +2637,7 @@
         // com a horda se movendo ao mesmo tempo.
         const {path,carHouses}=extendPathWithCar(dicePath);
         const destination=path[path.length-1];
-        state.used=[0];state.moveTarget=null;state.pendingMove=null;spendStaminaForHouses(Math.max(0,dicePath.length-1));render();scheduleGameProgressSave();
+        state.used=[0];state.moveTarget=null;state.pendingMove=null;render();scheduleGameProgressSave();
         const result=await animateRun({playerPath:path,hordeSteps:state.hordeStepsPerTurn,miniSteps:Math.ceil(state.hordeStepsPerTurn/2)});
         if(result.cancelled)return;
         state.housesTravelled=(state.housesTravelled||0)+Math.max(0,path.length-1);
@@ -2640,6 +2658,18 @@
         }
         finishTurn();
       }
+      async function runWaitTime(seconds){
+        const cfg=clampPowerConfig(state.powerConfig);
+        const hordeSteps=Math.max(0,Math.round(seconds*cfg.hordeStepsPerWaitSecond));
+        toast(`⏳ Esperando ${Math.ceil(seconds)}s — a horda não para…`);
+        $('gameLog').textContent=`Você espera ${Math.ceil(seconds)}s recuperando estamina — e a horda continua avançando.`;
+        state.waitSeconds=seconds;render();
+        const result=await animateRun({playerPath:[state.pawn],hordeSteps,miniSteps:Math.ceil(hordeSteps/2),durationMs:Math.max(300,seconds*1000),waitSeconds:seconds});
+        state.waitSeconds=0;
+        if(result.cancelled)return result;
+        if(result.died||handleDeath())return result;
+        state._waitFinishedTurn=true;beginPlayerTurn();return result;
+      }
       async function resolveChallenge(node){
         if(!node||!node.challenge?.type||node.challenge.type==='none'){
           if(node&&state.health>0)$('gameLog').textContent=`Você chegou ao nó ${node.label||node.id}.`;
@@ -2648,7 +2678,7 @@
         const c=node.challenge||{};
         const choice=await openChallengeChoice(node);
         const r=normalizeChallengeRewards(choice?.rewards);
-        state.keys+=r.keys;state.wait+=r.wait;
+        state.keys+=r.keys;state.waitSeconds=(state.waitSeconds||0)+(r.waitSeconds||0);
         const meterGain=r.faith+r.sword+r.shoes;
         state.faith=clampMeter(state.faith+r.faith);
         state.sword=clampMeter(state.sword+r.sword);
@@ -2660,11 +2690,11 @@
           if(state.horde!=null){state.horde=stepAway(state.horde,state.pawn,2);state.hordePos=nodePos(state.horde);resetHordeMass()}
         }
         if(c.type==='block'&&node.blocked)state.blocked=true;
-        const summary=challengeChoiceSummary(choice);
-        toast(`✦ ${choice.text} · ${summary}`);
-        $('gameLog').textContent=`Casa de desafio: você escolheu “${choice.text}”. ${summary}.`;
+        toast(`✦ ${choice.text}`);
+        $('gameLog').textContent=`Casa de desafio: você escolheu “${choice.text}”.`;
         spawnPickups(true);
         render();scheduleGameProgressSave();
+        if(state.waitSeconds>0){const seconds=state.waitSeconds;await runWaitTime(seconds)}
         return choice;
       }
       function undirectedNeighbors(id){return [...new Set([...neighbors(id),...neighbors(id,true)])]}
@@ -2770,7 +2800,7 @@
       function resetGameState(){
         cancelHordeTurn();cancelCameraAnimation();
         state.pawn=null;state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];state.hordeHitThisTurn=false;{const cfg=clampPowerConfig(state.powerConfig);state.health=cfg.initialHealth;state.stamina=cfg.initialStamina;state.ammo=cfg.initialAmmo}
-        state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;state.barricades=clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=[];state.housesTravelled=0;state.nextCarAt=clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;akTracers.length=0;
+        state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;state.waitSeconds=0;state.barricades=clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=[];state.housesTravelled=0;state.nextCarAt=clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;akTracers.length=0;
         state.horde=null;state.miniHordes=[];state.openedBlocks=[];state.dice=null;
         state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;state.gameProgressKey=null;state.checkpoint=null;
         state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=0;
@@ -3963,8 +3993,8 @@
       }
       function exportBoard(){const blob=new Blob([snapshot()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.boardTitle||'tabuleiro').replace(/[^\w-]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
-      function useExample(){const n=findNode(challengeEditingId??state.selected);if(!n){toast('Selecione um nó primeiro');return}if($('challengeSheet').classList.contains('open')){$('challengeType').value='supplies';$('challengeTitle').value='Mochila abandonada';$('challengeText').value='Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.';$('choice1Text').value='Pegar a mochila';$('choice1Keys').value=1;$('choice1Faith').value=25;$('choice1Sword').value=0;$('choice1Shoes').value=25;$('choice1Health').value=0;$('choice1Item').value='';$('choice1Wait').value=0;$('choice1Damage').value=0;$('choice2Text').value='Comer e descansar';$('choice2Keys').value=0;$('choice2Faith').value=0;$('choice2Sword').value=0;$('choice2Shoes').value=0;$('choice2Health').value=20;$('choice2Item').value='';$('choice2Wait').value=0;$('choice2Damage').value=0;toast('Exemplo preenchido · toque em Aplicar');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,choices:[{text:'Pegar a mochila',rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}},{text:'Comer e descansar',rewards:{keys:0,faith:0,sword:0,shoes:0,health:20,item:'',wait:0,damage:0}}],rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
-      function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
+      function useExample(){const n=findNode(challengeEditingId??state.selected);if(!n){toast('Selecione um nó primeiro');return}if($('challengeSheet').classList.contains('open')){$('challengeType').value='supplies';$('challengeTitle').value='Mochila abandonada';$('challengeText').value='Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.';$('choice1Text').value='Pegar a mochila';$('choice1Keys').value=1;$('choice1Faith').value=25;$('choice1Sword').value=0;$('choice1Shoes').value=25;$('choice1Health').value=0;$('choice1Item').value='';$('choice1Wait').value=0;$('choice1Damage').value=0;$('choice2Text').value='Comer e descansar';$('choice2Keys').value=0;$('choice2Faith').value=0;$('choice2Sword').value=0;$('choice2Shoes').value=0;$('choice2Health').value=20;$('choice2Item').value='';$('choice2Wait').value=0;$('choice2Damage').value=0;toast('Exemplo preenchido · toque em Aplicar');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,choices:[{text:'Pegar a mochila',rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',waitSeconds:0,damage:0}},{text:'Comer e descansar',rewards:{keys:0,faith:0,sword:0,shoes:0,health:20,item:'',waitSeconds:0,damage:0}}],rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',waitSeconds:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
+      function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,waitSeconds:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
       $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;{const bb=$('barricadeBtn');if(bb)bb.onclick=placeBarricade}document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>setNodeTool('challenge');$('hordeTool').onclick=()=>setNodeTool(state.tool==='horde'?'create':'horde');$('tileTool').onclick=()=>openEditorSection('tiles');$('selectTool').onclick=()=>openEditorSection('node');$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});Object.entries(POWER_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.powerConfig=clampPowerConfig({...state.powerConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;
       $('googleBtn').onclick=toggleGoogleLogin;$('panelGoogleBtn').onclick=toggleGoogleLogin;$('playerGoogleBtn').onclick=toggleGoogleLogin;$('cloudPublishBtn').onclick=openCloudPublish;$('cloudSaveNowBtn').onclick=saveDraftToCloudNow;$('firebaseConfigBtn').onclick=openFirebaseConfig;

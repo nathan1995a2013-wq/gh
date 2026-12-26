@@ -21,7 +21,7 @@
     .app{height:100dvh;min-height:0;display:grid;grid-template-rows:58px minmax(0,1fr) 76px;background:radial-gradient(ellipse at 48% 42%,#233333 0,#152222 47%,#101a1b 100%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
     header{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #293737;background:#111c1d;z-index:5}.brand{font:700 19px var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:9px;color:#f1f3e9}.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--lime);color:#15201b;border-radius:6px;font:700 13px var(--mono)}.header-divider{height:22px;border-left:1px solid #344344}.board-name{font:500 13px var(--mono);color:#d8dfd3;min-width:80px}.save-state{font:11px var(--mono);color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:#7d9a8b}.save-state.saving .save-dot{background:#ffbf69;animation:pulse .8s infinite alternate}.save-state.saved .save-dot{background:var(--lime)}.save-state.error{color:#ffad9a}.save-state.error .save-dot{background:#ff875d}@keyframes pulse{to{opacity:.35}}
     .header-actions{display:flex;gap:7px}.quiet-btn,.icon-btn,.tool-btn{border:1px solid #344344;background:#1a2929;border-radius:6px;min-height:34px;padding:0 11px;font-size:12px;color:#d9e0d7;transition:background .16s,border-color .16s}.quiet-btn:hover,.icon-btn:hover,.tool-btn:hover{background:#273a39;border-color:#536561}.quiet-btn.primary{background:var(--lime);border-color:var(--lime);color:#18211c;font-weight:700}.icon-btn{width:35px;padding:0;display:grid;place-items:center;font-size:16px}.workspace{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) 286px;position:relative}.rail{border-right:1px solid #293737;background:#121e1e;display:flex;flex-direction:column;align-items:center;padding:11px 7px;gap:8px;z-index:4}.tool-btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:17px;color:#aab8af}.tool-btn.active{background:#d8f36a;color:#18211c;border-color:#d8f36a}.rail-spacer{flex:1}.rail .tool-btn:disabled{opacity:.35;cursor:not-allowed}
-    .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;left:0;top:0;width:1600px;height:1000px;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.opening-edge{stroke:#7d94a8;stroke-dasharray:7 6;opacity:.65}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.opening{width:38px;height:38px;border-style:dashed;border-color:#7d94a8;background:#1d2c33;color:#b9cddd;font-size:11px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}.pickup{position:absolute;width:34px;height:34px;transform:translate(-50%,-115%);display:grid;place-items:center;border-radius:50%;background:#101b1cd9;border:2px solid #d8f36a;box-shadow:0 0 0 5px #d8f36a26,0 5px 16px #0008;font-size:18px;z-index:2500;pointer-events:none;animation:pickupPulse 1.4s ease-in-out infinite}.pickup.defense{border-color:#83baff;box-shadow:0 0 0 5px #83baff26,0 5px 16px #0008}.pickup.speed{border-color:#ffd23f;box-shadow:0 0 0 5px #ffd23f26,0 5px 16px #0008}.pickup .pickup-name{position:absolute;top:32px;left:50%;transform:translateX(-50%);padding:1px 5px;border-radius:999px;background:#101b1cd9;color:#f2f4e9;font-size:9px;line-height:1.35;white-space:nowrap}.power-bars{display:grid;gap:6px;margin:8px 0}.power-bar{display:grid;grid-template-columns:64px 1fr 34px;gap:7px;align-items:center;font-size:11px}.power-track{height:9px;border-radius:999px;background:#263735;overflow:hidden}.power-fill{height:100%;background:var(--lime)}.power-fill.shield{background:var(--blue)}.power-fill.shoes{background:#ffd23f}.pickup-options{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}.pickup-options label{display:flex;gap:5px;align-items:center;font-size:11px}.visible-bars{display:grid;grid-template-columns:repeat(3,minmax(74px,1fr));gap:7px;min-width:min(430px,72vw)}.visible-bar{display:grid;gap:2px;font:10px var(--mono);white-space:nowrap}.visible-bar-head{display:flex;justify-content:space-between;gap:5px;color:#cad2c8}.visible-bar-track{height:7px;border-radius:9px;background:#344344;overflow:hidden}.visible-bar-fill{height:100%;transition:width .25s}.visible-bar-fill.health{background:#b4db73}.visible-bar-fill.stamina{background:#ffd23f}.visible-bar-fill.ammo{background:#ff9b62}.power-bar{grid-template-columns:118px 1fr 42px}.power-fill.health{background:#ff8f7a}.power-fill.stamina{background:#ffd23f}.power-fill.ammo{background:#ff9b62}.test-hidden-bars{display:none;position:absolute;left:10px;top:58px;z-index:6;width:min(230px,62vw);padding:8px 10px;border:1px solid #4a5552;border-radius:9px;background:#101a1bd9;box-shadow:0 8px 24px #0008}.test-hidden-bars.show{display:block}.test-hidden-bars h3{margin:0 0 6px;font:10px var(--mono);letter-spacing:.06em;color:#d8f36a}@media(max-width:520px){.visible-bars{gap:5px;min-width:0;width:100%}.visible-bar{font-size:9px}.hud{width:100%;gap:5px}.inventory span{font-size:8px;padding:3px}.test-hidden-bars{top:52px}}@keyframes pickupPulse{50%{transform:translate(-50%,-128%) scale(1.08)}}
+    .board-area{position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:#172324;background-image:radial-gradient(#344746 1px,transparent 1px);background-size:26px 26px}.board-area.editor-grid{background-image:none}.board-area.editor-grid:after{content:'';position:absolute;inset:0;background-image:linear-gradient(30deg,#73908a55 1px,transparent 1px),linear-gradient(-30deg,#73908a55 1px,transparent 1px);background-size:56px 32px;pointer-events:none}.board-area.grabbing{cursor:grabbing}.board-area.dragging-node{cursor:move}.map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}.map-bg{position:absolute;left:0;top:0;width:1600px;height:1000px;background-size:cover;background-position:center;opacity:.72;pointer-events:none}.map-tiles{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.map-tile{position:absolute;object-fit:contain;object-position:center bottom;background:none;image-rendering:auto;image-rendering:-webkit-optimize-contrast}.tile-hover{position:absolute;width:128px;height:64px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:2px solid #d8f36aaa;background:#d8f36a18;pointer-events:none;display:none;z-index:9000}.tile-painting{cursor:none}.tile-painting .tile-hover{display:block}.tile-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tile-choice{position:relative;aspect-ratio:1;border:1px solid #344344;border-radius:6px;background-color:#2a3a38;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:auto;overflow:hidden;padding:0}.tile-choice .tile-name{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;background:#101b1ccc;color:#d5ddd3;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.tile-choice.active{outline:2px solid var(--lime);outline-offset:2px}.tile-choice.erase{display:grid;place-items:center;font-size:22px;background-image:none}.tile-transforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tile-transforms .quiet-btn{white-space:nowrap;padding:0 8px}.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.edge{stroke:#84928a;stroke-width:3;opacity:.78}.edge.opening-edge{stroke:#7d94a8;stroke-dasharray:7 6;opacity:.65}.edge.selected{stroke:var(--blue);stroke-width:4}.edge.reachable-forward{stroke:#a7db70;stroke-width:5}.edge.reachable-backward{stroke:#83baff;stroke-width:5}.node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #cad4c8;border-radius:50%;background:#263735;color:#f2f4e9;display:grid;place-items:center;font:500 13px var(--mono);box-shadow:0 3px 14px #07101099;z-index:2;user-select:none;touch-action:none;transition:box-shadow .15s,background .15s,border-color .15s}.node:hover{box-shadow:0 0 0 5px #d8f36a28,0 3px 14px #07101099}.node.origin{border-color:var(--blue);background:#28527b;color:#fff;box-shadow:0 0 0 5px #8ebeff24}.node.start{border-color:var(--lime)}.node.pawn{background:var(--lime);color:#18211c;border-color:#f6ffba;box-shadow:0 0 0 7px #d8f36a30}.node.horde{background:var(--orange);border-color:#ffd0bf;color:#2b1711;box-shadow:0 0 0 7px #ff875d30}.node.challenge:after{content:'✦';position:absolute;top:-9px;right:-7px;color:var(--lime);font-size:14px;text-shadow:0 2px 5px #000}.node.horde-house:before{content:'☠';position:absolute;bottom:-10px;right:-7px;color:var(--orange);font-size:14px;text-shadow:0 2px 5px #000}.node.blocked{border-style:dashed;border-color:#ff8b79}.node.hidden-route{box-shadow:0 0 0 2px #db93d5,0 3px 14px #07101099}.node.forward{background:#45633b;border-color:#b9ef85;box-shadow:0 0 0 5px #a7db7026}.node.backward{background:#315277;border-color:#9bcaff;box-shadow:0 0 0 5px #83baff26}.node.out-of-range{opacity:.5}.node.mini-horde:after{content:'●';position:absolute;top:-10px;left:-4px;color:#ffad7d;font-size:15px}.node.opening{width:38px;height:38px;border-style:dashed;border-color:#7d94a8;background:#1d2c33;color:#b9cddd;font-size:11px}.node.checkpoint{border-color:var(--blue)}.node.checkpoint:before{content:'⚑';position:absolute;top:-12px;left:-8px;color:var(--blue);font-size:15px;text-shadow:0 2px 5px #000}.pickup{position:absolute;width:34px;height:34px;transform:translate(-50%,-115%);display:grid;place-items:center;border-radius:50%;background:#101b1cd9;border:2px solid #d8f36a;box-shadow:0 0 0 5px #d8f36a26,0 5px 16px #0008;font-size:18px;z-index:2500;pointer-events:none;animation:pickupPulse 1.4s ease-in-out infinite}.pickup.car{width:46px;height:46px;font-size:25px;border-color:#ffd23f}.placed-barricade{position:absolute;width:42px;height:42px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:9px;background:#2b1c10e8;border:2px solid #ffb35c;box-shadow:0 5px 16px #0009;font-size:22px;z-index:2600;pointer-events:none}.placed-barricade .pickup-name{position:absolute;top:40px;left:50%;transform:translateX(-50%);padding:1px 5px;border-radius:999px;background:#101b1cd9;color:#ffe2b8;font-size:9px;white-space:nowrap}.inventory button{border:1px solid #ffb35c;background:#3a2817;border-radius:5px;padding:5px 7px;font:700 10px var(--mono);color:#ffe2b8;white-space:nowrap;cursor:pointer}.inventory button:disabled{opacity:.42;cursor:default}.pickup.defense{border-color:#83baff;box-shadow:0 0 0 5px #83baff26,0 5px 16px #0008}.pickup.speed{border-color:#ffd23f;box-shadow:0 0 0 5px #ffd23f26,0 5px 16px #0008}.pickup .pickup-name{position:absolute;top:32px;left:50%;transform:translateX(-50%);padding:1px 5px;border-radius:999px;background:#101b1cd9;color:#f2f4e9;font-size:9px;line-height:1.35;white-space:nowrap}.power-bars{display:grid;gap:6px;margin:8px 0}.power-bar{display:grid;grid-template-columns:64px 1fr 34px;gap:7px;align-items:center;font-size:11px}.power-track{height:9px;border-radius:999px;background:#263735;overflow:hidden}.power-fill{height:100%;background:var(--lime)}.power-fill.shield{background:var(--blue)}.power-fill.shoes{background:#ffd23f}.pickup-options{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}.pickup-options label{display:flex;gap:5px;align-items:center;font-size:11px}.visible-bars{display:grid;grid-template-columns:repeat(3,minmax(74px,1fr));gap:7px;min-width:min(430px,72vw)}.visible-bar{display:grid;gap:2px;font:10px var(--mono);white-space:nowrap}.visible-bar-head{display:flex;justify-content:space-between;gap:5px;color:#cad2c8}.visible-bar-track{height:7px;border-radius:9px;background:#344344;overflow:hidden}.visible-bar-fill{height:100%;transition:width .25s}.visible-bar-fill.health{background:#b4db73}.visible-bar-fill.stamina{background:#ffd23f}.visible-bar-fill.ammo{background:#ff9b62}.power-bar{grid-template-columns:118px 1fr 42px}.power-fill.health{background:#ff8f7a}.power-fill.stamina{background:#ffd23f}.power-fill.ammo{background:#ff9b62}.test-hidden-bars{display:none;position:absolute;left:10px;top:58px;z-index:6;width:min(230px,62vw);padding:8px 10px;border:1px solid #4a5552;border-radius:9px;background:#101a1bd9;box-shadow:0 8px 24px #0008}.test-hidden-bars.show{display:block}.test-hidden-bars h3{margin:0 0 6px;font:10px var(--mono);letter-spacing:.06em;color:#d8f36a}@media(max-width:520px){.visible-bars{gap:5px;min-width:0;width:100%}.visible-bar{font-size:9px}.hud{width:100%;gap:5px}.inventory span{font-size:8px;padding:3px}.test-hidden-bars{top:52px}}@keyframes pickupPulse{50%{transform:translate(-50%,-128%) scale(1.08)}}
     .pawn-marker{position:absolute;width:76px;height:76px;transform:translate(-50%,-50%);display:none;z-index:3001;pointer-events:none;filter:drop-shadow(0 7px 12px #07101099)}.pawn-marker.show{display:block}.mini-marker{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:grid;place-items:center;font-size:15px;z-index:2999;pointer-events:none;box-shadow:0 4px 14px #07101099}.horde-marker{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:3px solid #ffd0bf;border-radius:50%;background:#ff875dcc;color:#2b1711;display:none;place-items:center;font-size:24px;z-index:3000;pointer-events:none;box-shadow:0 0 0 8px #ff875d2e,0 8px 24px #07101099;}.horde-marker.show{display:grid}.empty-note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#b1beb2}.empty-note strong{display:block;font:600 19px var(--display);color:#edf0e5;margin-bottom:7px}.empty-note span{font-size:12px}.floating{position:absolute;z-index:6;display:flex;gap:6px;pointer-events:auto}.zoom-tools{right:14px;bottom:14px}.floating .icon-btn{width:44px;height:44px;min-height:44px;background:#111c1de8;pointer-events:auto;touch-action:manipulation}.fit-tools{left:14px;top:14px}.phase-tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#b9c6ba;background:#101a1bdc;border:1px solid #344344;border-radius:5px;padding:8px 11px;white-space:nowrap;z-index:3}.hint{position:absolute;bottom:17px;left:18px;font:10px var(--mono);color:#91a09c;background:#101a1bdc;padding:7px 9px;border-radius:4px;pointer-events:none;z-index:2}
     aside{border-left:1px solid #293737;background:#152222;overflow:auto;z-index:4;padding:18px 17px 26px}.panel-heading{font:600 15px var(--display);color:#edf0e5;margin:0 0 5px}.panel-sub{font-size:11px;color:var(--muted);margin:0 0 18px}.section-title{font:500 10px var(--mono);text-transform:uppercase;color:#9daaa0;letter-spacing:.05em;margin:19px 0 9px;display:flex;align-items:center;justify-content:space-between}.field{display:grid;gap:6px;margin:0 0 12px}.field label{font-size:11px;color:#b7c3b9}.field input,.field textarea,.field select{background:#101b1c;border:1px solid #344344;border-radius:5px;color:#edf0e5;padding:9px 10px;font-size:12px;width:100%}.field textarea{resize:vertical;min-height:96px;line-height:1.45}.field input[type=file]{padding:7px;font-size:10px}.field input::placeholder,.field textarea::placeholder{color:#6e7c77}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #293737;font-size:11px;color:#c7d0c6}.toggle-row input{accent-color:var(--lime);width:15px;height:15px}.empty-panel{padding:18px 13px;border:1px dashed #3c4c49;border-radius:5px;color:#91a09c;font-size:11px;line-height:1.5;text-align:center}.node-summary{font:11px var(--mono);color:var(--lime);margin-bottom:13px}.panel-actions{display:flex;gap:7px;margin-top:12px}.panel-actions button{flex:1}.danger{color:#ff9a87;border-color:#70473d}
     footer{background:#111c1d;border-top:1px solid #293737;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;gap:12px;z-index:5}.mode-switch{display:inline-flex;background:#1a2929;border:1px solid #344344;border-radius:6px;padding:3px;gap:3px;width:max-content}.mode-switch button{border:0;background:transparent;color:#9eaca3;border-radius:4px;padding:7px 13px;font-size:11px}.mode-switch button.active{background:#d8f36a;color:#18211c;font-weight:700}.game-controls{display:flex;align-items:center;gap:9px}.roll-btn{background:var(--lime);color:#17211b;border:0;border-radius:6px;padding:10px 15px;font-weight:700;font-size:12px}.roll-btn:disabled{opacity:.5;cursor:default}.dice{display:flex;gap:5px}.die{width:37px;height:37px;border:1px solid #445552;background:#1b2b2a;border-radius:7px;display:grid;place-items:center;font:700 16px var(--display);cursor:pointer}.die.selected{border-color:var(--lime);background:var(--lime);color:#17211b;box-shadow:0 0 0 3px #d8f36a55;transform:scale(1.12)}.die{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}.node.forward,.node.backward{animation:reachablePulse 1s ease-in-out infinite alternate}@keyframes reachablePulse{from{box-shadow:0 0 0 4px #d8f36a33}to{box-shadow:0 0 0 10px #d8f36a66}}.die.used{opacity:.35;text-decoration:line-through}.turn-note{font:10px var(--mono);color:#91a09c;white-space:nowrap}.hud{justify-self:end;display:flex;align-items:center;gap:12px}.health{display:flex;align-items:center;gap:7px;font:10px var(--mono);white-space:nowrap}.health-track{width:80px;height:7px;border-radius:9px;background:#344344;overflow:hidden}.health-fill{height:100%;width:100%;background:#b4db73;transition:width .25s,background .25s}.inventory{display:flex;gap:7px}.inventory span{border:1px solid #344344;border-radius:4px;padding:6px 7px;font:10px var(--mono);color:#cad2c8;white-space:nowrap}
@@ -266,39 +266,37 @@
           <button class="quiet-btn" id="panelDraftBtn" style="width:100%;margin-bottom:14px">Salvar rascunho no GitHub</button>
           <div id="nodeEditor"><div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div></div>
           <div class="section-title">Barrinhas do jogador e pickups</div>
-          <p class="panel-sub"><strong>Visíveis ao jogador:</strong> vida, estamina e munição. <strong>Invisíveis:</strong> Espada da Palavra, Escudo da Fé e Calçado das Boas Novas — só aparecem aqui no editor e no modo teste. As invisíveis enchem nas casas de desafio e definem quantos itens temáticos aparecem perto da rota. Estamina gasta ao correr e recupera na pausa/desafios; munição vem de itens de ataque e desafios e é gasta ao atacar a horda.</p>
+          <p class="panel-sub"><strong>Visíveis ao jogador:</strong> vida, estamina e munição. <strong>Invisíveis:</strong> Espada da Palavra, Escudo da Fé e Calçado das Boas Novas — só aparecem aqui no editor e no modo teste. Pickups deste começo: <strong>AK-47</strong> (você começa com ela e 50 tiros; dispara sozinha em zumbis muito perto), <strong>barricada</strong> (fica no inventário para posicionar atrás de você e segurar a horda por alguns turnos) e <strong>carro</strong> (surge aproximadamente a cada 30 casas; ao passar, você entra e avança umas 10 casas). As invisíveis enchem nas casas de desafio e aumentam AK-47/barricadas perto da rota.</p>
           <div class="power-bars" id="powerMeterState"></div><div class="pickup-options" id="pickupOptions"></div>
           <div class="horde-controls">
             <div class="field"><label for="powerInitialHealth">❤ Vida inicial</label><input id="powerInitialHealth" type="number" min="1" max="999" step="1"></div>
             <div class="field"><label for="powerMaxHealth">❤ Vida máxima</label><input id="powerMaxHealth" type="number" min="10" max="999" step="5"></div>
             <div class="field"><label for="powerInitialStamina">⚡ Estamina inicial</label><input id="powerInitialStamina" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerMaxStamina">⚡ Estamina máxima</label><input id="powerMaxStamina" type="number" min="10" max="999" step="5"></div>
-            <div class="field"><label for="powerInitialAmmo">🔸 Munição inicial</label><input id="powerInitialAmmo" type="number" min="0" max="999" step="1"></div>
-            <div class="field"><label for="powerMaxAmmo">🔸 Munição máxima</label><input id="powerMaxAmmo" type="number" min="1" max="999" step="1"></div>
+            <div class="field"><label for="powerInitialAmmo">🔫 Tiros iniciais da AK-47</label><input id="powerInitialAmmo" type="number" min="0" max="999" step="1"></div>
+            <div class="field"><label for="powerMaxAmmo">🔫 Tiros máximos da AK-47</label><input id="powerMaxAmmo" type="number" min="1" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaPerHouse">Estamina gasta por casa</label><input id="powerStaminaPerHouse" type="number" min="0" max="100" step="1"></div>
             <div class="field"><label for="powerStaminaPauseRecovery">Estamina recupera na pausa</label><input id="powerStaminaPauseRecovery" type="number" min="0" max="999" step="1"></div>
             <div class="field"><label for="powerStaminaChallengeRecovery">Estamina recupera no desafio</label><input id="powerStaminaChallengeRecovery" type="number" min="0" max="999" step="1"></div>
-            <div class="field"><label for="powerAmmoPerAttackItem">Munição por item de ataque</label><input id="powerAmmoPerAttackItem" type="number" min="0" max="100" step="1"></div>
-            <div class="field"><label for="powerAmmoCostPerAttack">Munição gasta por ataque</label><input id="powerAmmoCostPerAttack" type="number" min="0" max="100" step="1"></div>
+            <div class="field"><label for="powerAkAmmoPickup">AK-47 no mapa: tiros ganhos</label><input id="powerAkAmmoPickup" type="number" min="0" max="999" step="1"></div>
+            <div class="field"><label for="powerAkRangePx">AK-47: alcance do tiro (px)</label><input id="powerAkRangePx" type="number" min="40" max="600" step="10"></div>
+            <div class="field"><label for="powerAkDamage">AK-47: zumbis por tiro</label><input id="powerAkDamage" type="number" min="1" max="20" step="1"></div>
+            <div class="field"><label for="powerAkShotsPerSecond">AK-47: tiros por segundo</label><input id="powerAkShotsPerSecond" type="number" min="1" max="30" step="1"></div>
+            <div class="field"><label for="powerInitialBarricades">🚧 Barricadas iniciais</label><input id="powerInitialBarricades" type="number" min="0" max="99" step="1"></div>
+            <div class="field"><label for="powerBarricadeDurationTurns">Barricada segura a horda (turnos)</label><input id="powerBarricadeDurationTurns" type="number" min="1" max="30" step="1"></div>
+            <div class="field"><label for="powerCarEveryHouses">🚗 Carro a cada (casas, aprox.)</label><input id="powerCarEveryHouses" type="number" min="3" max="200" step="1"></div>
+            <div class="field"><label for="powerCarAdvanceHouses">Carro avança (casas)</label><input id="powerCarAdvanceHouses" type="number" min="1" max="50" step="1"></div>
             <div class="field"><label for="powerInitialSword">⚔ Espada da Palavra inicial (invisível)</label><input id="powerInitialSword" type="number" min="0" max="100" step="1"></div>
             <div class="field"><label for="powerInitialShield">🛡 Escudo da Fé inicial (invisível)</label><input id="powerInitialShield" type="number" min="0" max="100" step="1"></div>
             <div class="field"><label for="powerInitialShoes">👟 Calçado das Boas Novas inicial (invisível)</label><input id="powerInitialShoes" type="number" min="0" max="100" step="1"></div>
             <div class="field"><label for="powerMeterMax">Teto das barrinhas invisíveis</label><input id="powerMeterMax" type="number" min="10" max="999" step="5"></div>
-            <div class="field"><label for="powerSpawnBaseWeapon">Ataque: itens base (barrinha zerada)</label><input id="powerSpawnBaseWeapon" type="number" min="0" max="20" step="1"></div>
-            <div class="field"><label for="powerSpawnBaseDefense">Defesa: itens base (barrinha zerada)</label><input id="powerSpawnBaseDefense" type="number" min="0" max="20" step="1"></div>
-            <div class="field"><label for="powerSpawnBaseSpeed">Velocidade: itens base (barrinha zerada)</label><input id="powerSpawnBaseSpeed" type="number" min="0" max="20" step="1"></div>
-            <div class="field"><label for="powerSpawnPerMeterWeapon">Ataque: aumento por ponto da barrinha</label><input id="powerSpawnPerMeterWeapon" type="number" min="0" max="1" step="0.01"></div>
-            <div class="field"><label for="powerSpawnPerMeterDefense">Defesa: aumento por ponto da barrinha</label><input id="powerSpawnPerMeterDefense" type="number" min="0" max="1" step="0.01"></div>
-            <div class="field"><label for="powerSpawnPerMeterSpeed">Velocidade: aumento por ponto da barrinha</label><input id="powerSpawnPerMeterSpeed" type="number" min="0" max="1" step="0.01"></div>
-            <div class="field"><label for="powerMaxPerType">Máx. itens de cada tipo</label><input id="powerMaxPerType" type="number" min="0" max="30" step="1"></div>
+            <div class="field"><label for="powerSpawnBaseWeapon">AK-47: itens base (barrinha zerada)</label><input id="powerSpawnBaseWeapon" type="number" min="0" max="20" step="1"></div>
+            <div class="field"><label for="powerSpawnBaseDefense">Barricada: itens base (barrinha zerada)</label><input id="powerSpawnBaseDefense" type="number" min="0" max="20" step="1"></div>
+            <div class="field"><label for="powerSpawnPerMeterWeapon">AK-47: aumento por ponto da barrinha</label><input id="powerSpawnPerMeterWeapon" type="number" min="0" max="1" step="0.01"></div>
+            <div class="field"><label for="powerSpawnPerMeterDefense">Barricada: aumento por ponto da barrinha</label><input id="powerSpawnPerMeterDefense" type="number" min="0" max="1" step="0.01"></div>
+            <div class="field"><label for="powerMaxPerType">Máx. AK-47/barricadas de cada tipo</label><input id="powerMaxPerType" type="number" min="0" max="30" step="1"></div>
             <div class="field"><label for="powerSpawnRadius">Alcance do spawn (casas)</label><input id="powerSpawnRadius" type="number" min="2" max="60" step="1"></div>
             <div class="field"><label for="powerRespawnTurns">Repor itens a cada (turnos)</label><input id="powerRespawnTurns" type="number" min="1" max="20" step="1"></div>
-            <div class="field"><label for="powerPickupGain">Ganho do medidor ao pegar</label><input id="powerPickupGain" type="number" min="0" max="100" step="1"></div>
-            <div class="field"><label for="powerSwordPush">Arma empurra horda (casas)</label><input id="powerSwordPush" type="number" min="0" max="10" step="1"></div>
-            <div class="field"><label for="powerSwordRange">Arma alcança horda até (casas)</label><input id="powerSwordRange" type="number" min="0" max="30" step="1"></div>
-            <div class="field"><label for="powerShieldCharges">Defesa: golpes absorvidos</label><input id="powerShieldCharges" type="number" min="0" max="5" step="1"></div>
-            <div class="field"><label for="powerSpeedExtra">Velocidade: casas extras no dado</label><input id="powerSpeedExtra" type="number" min="0" max="6" step="1"></div>
-            <div class="field"><label for="powerSpeedTurns">Velocidade dura (turnos)</label><input id="powerSpeedTurns" type="number" min="1" max="10" step="1"></div>
           </div>
           <p class="panel-sub">A massa principal segue a rota mais curta; a parte que se espalha entra pelas outras saídas da bifurcação. Casa bloqueada represada: a horda não passa até abrir. Mini-hordas andam metade dos passos.</p>
           <div class="status-message" id="sideMessage"></div>
@@ -312,7 +310,7 @@
           <div class="section-title">Objetivo</div>
           <div class="empty-panel" id="gameObjective">Avance pelo percurso e alcance os checkpoints ⚑.</div>
           <div class="section-title">Itens no caminho</div>
-          <div class="empty-panel">🔪🪓🔫 ataque · 🚧🛡️🦺 defesa · 👟🛼🚲🏍️ velocidade<br>Itens surgem no caminho conforme sua jornada. Passe por cima para pegar.</div>
+          <div class="empty-panel">🔫 AK-47 automática · 🚧 barricada no inventário · 🚗 carro a cada ~30 casas<br>AK-47 e barricada: passe por cima para pegar. Carro: passe por ele para entrar e avançar rápido.</div>
           <div class="panel-actions"><button class="quiet-btn" id="checkpointBtn">⚑ Voltar ao checkpoint</button></div><div class="panel-actions"><button class="quiet-btn danger" id="restartGame">Começar de novo</button></div><div class="status-message" id="checkpointInfo"></div>
           <div class="section-title">Bolsa</div>
           <div class="empty-panel" id="inventoryDetail">Nenhum item coletado.</div>
@@ -354,8 +352,8 @@
       <div class="hud"><div class="visible-bars" aria-label="Barrinhas do jogador">
         <div class="visible-bar"><div class="visible-bar-head"><span>❤ VIDA</span><b id="healthValue">100/100</b></div><div class="visible-bar-track"><div class="visible-bar-fill health" id="healthFill"></div></div></div>
         <div class="visible-bar"><div class="visible-bar-head"><span>⚡ ESTAMINA</span><b id="staminaValue">100/100</b></div><div class="visible-bar-track"><div class="visible-bar-fill stamina" id="staminaFill"></div></div></div>
-        <div class="visible-bar"><div class="visible-bar-head"><span>🔸 MUNIÇÃO</span><b id="ammoValue">6/30</b></div><div class="visible-bar-track"><div class="visible-bar-fill ammo" id="ammoFill"></div></div></div>
-      </div><div class="inventory"><span id="keysHud">Chaves 0</span><span id="hordeHud">Horda atrás de você</span></div></div>
+        <div class="visible-bar"><div class="visible-bar-head"><span>🔫 AK-47</span><b id="ammoValue">50/150</b></div><div class="visible-bar-track"><div class="visible-bar-fill ammo" id="ammoFill"></div></div></div>
+      </div><div class="inventory"><span id="keysHud">Chaves 0</span><button type="button" id="barricadeBtn" title="Posicionar uma barricada atrás de você">🚧 Barricada ×1</button><span id="hordeHud">Horda atrás de você</span></div></div>
     </footer>
   </div>
   <section class="challenge-sheet" id="tuningSheet" aria-hidden="true" aria-label="Ajustes do jogador e da horda">
@@ -393,7 +391,7 @@
               <div class="field"><label>👟 Calçado das Boas Novas +/−</label><input id="choice1Shoes" type="number" min="-100"></div>
               <div class="field"><label>❤ Vida +/−</label><input id="choice1Health" type="number" min="-100"></div>
               <div class="field"><label>⚡ Estamina +/−</label><input id="choice1Stamina" type="number" min="-999"></div><div class="field"><label>🔸 Munição +/−</label><input id="choice1Ammo" type="number" min="-999"></div><div class="field"><label>🔑 Chaves</label><input id="choice1Keys" type="number" min="0"></div>
-              <div class="field"><label>Item ganho</label><select id="choice1Item"><option value="">Nenhum item</option><option value="faca">🔪 Faca</option><option value="machado">🪓 Machado</option><option value="pistola">🔫 Pistola</option><option value="barricada">🚧 Barricada</option><option value="escudoMetal">🛡️ Escudo de metal</option><option value="colete">🦺 Colete</option><option value="tenis">👟 Tênis de corrida</option><option value="patins">🛼 Patins</option><option value="bicicleta">🚲 Bicicleta</option><option value="motocicleta">🏍️ Motocicleta</option></select></div>
+              <div class="field"><label>Item ganho</label><select id="choice1Item"><option value="">Nenhum item</option><option value="ak47">🔫 AK-47 (+tiros)</option><option value="barricada">🚧 Barricada (inventário)</option><option value="carro">🚗 Carro (avança rápido)</option></select></div>
               <div class="field"><label>Turnos de espera</label><input id="choice1Wait" type="number" min="0"></div>
               <div class="field"><label>Dano de vida</label><input id="choice1Damage" type="number" min="0"></div>
             </div></div>
@@ -405,7 +403,7 @@
               <div class="field"><label>👟 Calçado das Boas Novas +/−</label><input id="choice2Shoes" type="number" min="-100"></div>
               <div class="field"><label>❤ Vida +/−</label><input id="choice2Health" type="number" min="-100"></div>
               <div class="field"><label>⚡ Estamina +/−</label><input id="choice2Stamina" type="number" min="-999"></div><div class="field"><label>🔸 Munição +/−</label><input id="choice2Ammo" type="number" min="-999"></div><div class="field"><label>🔑 Chaves</label><input id="choice2Keys" type="number" min="0"></div>
-              <div class="field"><label>Item ganho</label><select id="choice2Item"><option value="">Nenhum item</option><option value="faca">🔪 Faca</option><option value="machado">🪓 Machado</option><option value="pistola">🔫 Pistola</option><option value="barricada">🚧 Barricada</option><option value="escudoMetal">🛡️ Escudo de metal</option><option value="colete">🦺 Colete</option><option value="tenis">👟 Tênis de corrida</option><option value="patins">🛼 Patins</option><option value="bicicleta">🚲 Bicicleta</option><option value="motocicleta">🏍️ Motocicleta</option></select></div>
+              <div class="field"><label>Item ganho</label><select id="choice2Item"><option value="">Nenhum item</option><option value="ak47">🔫 AK-47 (+tiros)</option><option value="barricada">🚧 Barricada (inventário)</option><option value="carro">🚗 Carro (avança rápido)</option></select></div>
               <div class="field"><label>Turnos de espera</label><input id="choice2Wait" type="number" min="0"></div>
               <div class="field"><label>Dano de vida</label><input id="choice2Damage" type="number" min="0"></div>
             </div></div>
@@ -500,7 +498,7 @@
         }
       }
       const $=id=>document.getElementById(id);
-      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:2,singleDieVersion:1,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},powerConfig:{initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:6,maxAmmo:30,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2},pickups:[],pickupSeq:0,lastPickupSpawnTurn:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,stamina:100,ammo:6,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint',savedBoardsSyncAt:0,cloudSaveQueued:false};
+      const state={nodes:[],nextId:-10,background:'',tiles:[],tileCells:[],tileSize:256,selectedTile:null,tileRotation:0,tileFlipX:false,tileFlipY:false,history:[],future:[],hordeEntryTurns:2,hordeStepsPerTurn:2,singleDieVersion:1,hordeConfig:{count:220,halfWidth:65,baseSpeed:58,separationRadius:18,separationForce:115,cellSize:28,wallBounce:.35,runSpeed:90,splitPercent:25},powerConfig:{initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:50,maxAmmo:150,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2},pickups:[],pickupSeq:0,lastPickupSpawnTurn:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,boardTitle:'Novo tabuleiro',mode:'game',isEditor:false,hasGame:false,checkpoint:null,origin:null,connectArmed:false,selected:null,tool:'select',pan:{x:120,y:80},zoom:.75,dice:null,used:[],chosenDie:0,pawn:null,health:100,stamina:100,ammo:50,barricades:1,placedBarricades:[],housesTravelled:0,nextCarAt:30,pendingCarBoost:false,keys:0,faith:0,sword:0,shoes:0,wait:0,horde:null,miniHordes:[],openedBlocks:[],turnPhase:'player',turnNumber:1,hordeTurnsLeft:0,hordeAnimating:false,hordeTurnTimer:null,hordeTurnToken:0,pawnPos:null,hordePos:null,miniHordePos:[],hordeHitThisTurn:false,playerAngle:0,playerAnimPhase:0,cameraFollow:true,openingVersion:1,cameraAnimation:null,moveTarget:null,pendingMove:null,autosave:null,gameAutosave:null,gameProgressKey:null,saveStatus:'saved',dirty:false,demoVersion:null,demoSnapshot:null,testBoardSnapshot:null,draftAutosave:null,draftSaving:false,draftReady:false,draftSavedAt:null,draftSnapshot:null,gameVersion:null,cloudUser:null,cloudReady:false,cloudAutosave:null,cloudSaving:false,cloudSavedAt:null,cloudSnapshot:null,cloudProgressAutosave:null,cloudProgressSaving:false,cloudStatus:'signed-out',cloudStatusMessage:'',cloudLastError:'',cloudPublishSavedAt:null,cloudProgressSavedAt:null,cloudProgressMessage:'',editorSection:null,nodeToolMode:'create',tileToolMode:'paint',savedBoardsSyncAt:0,cloudSaveQueued:false};
       const area=$('boardArea'), world=$('mapWorld');
       function clampHordeEntryTurns(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(20,Math.round(n))):2}
       function clampHordeSteps(value){const n=Number(value);return Number.isFinite(n)?Math.max(1,Math.min(12,Math.round(n))):2}
@@ -520,12 +518,13 @@
         const rawSteps=clampHordeSteps(obj.hordeStepsPerTurn),steps=Number(obj.singleDieVersion)>=1?rawSteps:Math.max(1,Math.ceil(rawSteps/2));return{hordeEntryTurns:entry,hordeStepsPerTurn:steps,singleDieVersion:1,hordeConfig:clampHordeConfig(obj.hordeConfig)};
       }
 
-      const POWER_CONFIG_DEFAULTS={initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:6,maxAmmo:30,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2};
-      const POWER_CONFIG_LIMITS={initialHealth:[1,999],maxHealth:[10,999],initialStamina:[0,999],maxStamina:[10,999],initialAmmo:[0,999],maxAmmo:[1,999],staminaPerHouse:[0,100],staminaPauseRecovery:[0,999],staminaChallengeRecovery:[0,999],ammoPerAttackItem:[0,100],ammoCostPerAttack:[0,100],initialSword:[0,100],initialShield:[0,100],initialShoes:[0,100],meterMax:[10,999],spawnBaseWeapon:[0,20],spawnBaseDefense:[0,20],spawnBaseSpeed:[0,20],spawnPerMeterWeapon:[0,1],spawnPerMeterDefense:[0,1],spawnPerMeterSpeed:[0,1],maxPerType:[0,30],spawnRadius:[2,60],respawnTurns:[1,20],pickupGain:[0,100],swordPush:[0,10],swordRange:[0,30],shieldCharges:[0,5],speedExtra:[0,6],speedTurns:[1,10]};
-      const PICKUP_CATALOG={faca:{type:'weapon',icon:'🔪',name:'Faca',tier:1,power:1},machado:{type:'weapon',icon:'🪓',name:'Machado',tier:2,power:2},pistola:{type:'weapon',icon:'🔫',name:'Pistola',tier:3,power:3},barricada:{type:'defense',icon:'🚧',name:'Barricada',tier:1,power:1},escudoMetal:{type:'defense',icon:'🛡️',name:'Escudo de metal',tier:2,power:1},colete:{type:'defense',icon:'🦺',name:'Colete',tier:3,power:2},tenis:{type:'speed',icon:'👟',name:'Tênis de corrida',tier:1,power:1},patins:{type:'speed',icon:'🛼',name:'Patins',tier:1,power:1},bicicleta:{type:'speed',icon:'🚲',name:'Bicicleta',tier:2,power:2},motocicleta:{type:'speed',icon:'🏍️',name:'Motocicleta',tier:3,power:3}};
-      function clampPowerConfig(raw={}){const source=raw&&typeof raw==='object'?raw:{};const legacyBase=Number(source.spawnBase),legacyPer=Number(source.spawnPerMeter);const migrated={...source};for(const suffix of['Weapon','Defense','Speed']){if(migrated['spawnBase'+suffix]==null)migrated['spawnBase'+suffix]=Number.isFinite(legacyBase)&&legacyBase>0?legacyBase:1;if(migrated['spawnPerMeter'+suffix]==null)migrated['spawnPerMeter'+suffix]=Number.isFinite(legacyPer)?legacyPer:.08}const out={};for(const key of Object.keys(POWER_CONFIG_DEFAULTS)){const n=Number(migrated[key]),[min,max]=POWER_CONFIG_LIMITS[key];out[key]=Number.isFinite(n)?Math.max(min,Math.min(max,n)):POWER_CONFIG_DEFAULTS[key];if(!key.startsWith('spawnPerMeter'))out[key]=Math.round(out[key])}if(source.catalogVersion!==2&&source.catalogVersion!==3)out.pickupGain=0;out.initialHealth=Math.min(out.initialHealth,out.maxHealth);out.initialStamina=Math.min(out.initialStamina,out.maxStamina);out.initialAmmo=Math.min(out.initialAmmo,out.maxAmmo);out.catalogVersion=3;out.enabledItems=Array.isArray(source.enabledItems)?source.enabledItems.filter(id=>PICKUP_CATALOG[id]):Object.keys(PICKUP_CATALOG);return out}
-      const POWER_CONTROL_FIELDS={powerInitialHealth:'initialHealth',powerMaxHealth:'maxHealth',powerInitialStamina:'initialStamina',powerMaxStamina:'maxStamina',powerInitialAmmo:'initialAmmo',powerMaxAmmo:'maxAmmo',powerStaminaPerHouse:'staminaPerHouse',powerStaminaPauseRecovery:'staminaPauseRecovery',powerStaminaChallengeRecovery:'staminaChallengeRecovery',powerAmmoPerAttackItem:'ammoPerAttackItem',powerAmmoCostPerAttack:'ammoCostPerAttack',powerInitialSword:'initialSword',powerInitialShield:'initialShield',powerInitialShoes:'initialShoes',powerMeterMax:'meterMax',powerSpawnBaseWeapon:'spawnBaseWeapon',powerSpawnBaseDefense:'spawnBaseDefense',powerSpawnBaseSpeed:'spawnBaseSpeed',powerSpawnPerMeterWeapon:'spawnPerMeterWeapon',powerSpawnPerMeterDefense:'spawnPerMeterDefense',powerSpawnPerMeterSpeed:'spawnPerMeterSpeed',powerMaxPerType:'maxPerType',powerSpawnRadius:'spawnRadius',powerRespawnTurns:'respawnTurns',powerPickupGain:'pickupGain',powerSwordPush:'swordPush',powerSwordRange:'swordRange',powerShieldCharges:'shieldCharges',powerSpeedExtra:'speedExtra',powerSpeedTurns:'speedTurns'};
-      function syncPowerControls(){const cfg=clampPowerConfig(state.powerConfig);for(const [id,key]of Object.entries(POWER_CONTROL_FIELDS)){const el=$(id);if(el&&document.activeElement!==el)el.value=cfg[key]}const bar=(label,value,max,cls)=>`<div class="power-bar"><span>${label}</span><span class="power-track"><span class="power-fill ${cls}" style="display:block;width:${max?Math.min(100,(value/max)*100):0}%"></span></span><b>${Math.round(value)}/${max}</b></div>`;const visibleBars=bar('❤ Vida',state.health||0,cfg.maxHealth,'health')+bar('⚡ Estamina',state.stamina||0,cfg.maxStamina,'stamina')+bar('🔸 Munição',state.ammo||0,cfg.maxAmmo,'ammo');const hiddenBars=bar('⚔ Espada da Palavra',state.sword||0,cfg.meterMax,'')+bar('🛡 Escudo da Fé',state.faith||0,cfg.meterMax,'shield')+bar('👟 Calçado das Boas Novas',state.shoes||0,cfg.meterMax,'shoes');const el=$('powerMeterState');if(el)el.innerHTML=`<span class="panel-sub"><strong>Visíveis ao jogador</strong></span>`+visibleBars+`<span class="panel-sub"><strong>Invisíveis · só editor/teste</strong></span>`+hiddenBars+`<span class="panel-sub">${state.pickups.length} itens no mapa</span>`;const testEl=$('testPowerMeterState'),testBox=$('testHiddenBars');if(testEl)testEl.innerHTML=hiddenBars;if(testBox)testBox.classList.toggle('show',!!state.isEditor&&state.mode==='game');const opts=$('pickupOptions');if(opts&&!opts.children.length){for(const [id,item]of Object.entries(PICKUP_CATALOG)){const label=document.createElement('label');label.innerHTML=`<input type="checkbox" data-pickup-item="${id}"> ${item.icon} ${item.name}`;const box=label.querySelector('input');box.checked=cfg.enabledItems.includes(id);box.onchange=()=>{const cur=clampPowerConfig(state.powerConfig);cur.enabledItems=box.checked?[...new Set([...cur.enabledItems,id])]:cur.enabledItems.filter(x=>x!==id);state.powerConfig=cur;render();scheduleSave()};opts.append(label)}}}
+      const POWER_CONFIG_DEFAULTS={initialHealth:100,maxHealth:100,initialStamina:100,maxStamina:100,initialAmmo:50,maxAmmo:150,staminaPerHouse:2,staminaPauseRecovery:8,staminaChallengeRecovery:10,ammoPerAttackItem:4,ammoCostPerAttack:2,akAmmoPickup:30,akRangePx:170,akDamage:1,akShotsPerSecond:6,initialBarricades:1,barricadeDurationTurns:3,carEveryHouses:30,carAdvanceHouses:10,initialSword:0,initialShield:0,initialShoes:0,meterMax:100,spawnBaseWeapon:1,spawnBaseDefense:1,spawnBaseSpeed:1,spawnPerMeterWeapon:.08,spawnPerMeterDefense:.08,spawnPerMeterSpeed:.08,maxPerType:8,spawnRadius:14,respawnTurns:1,pickupGain:0,swordPush:2,swordRange:6,shieldCharges:1,speedExtra:1,speedTurns:2};
+      const POWER_CONFIG_LIMITS={initialHealth:[1,999],maxHealth:[10,999],initialStamina:[0,999],maxStamina:[10,999],initialAmmo:[0,999],maxAmmo:[1,999],staminaPerHouse:[0,100],staminaPauseRecovery:[0,999],staminaChallengeRecovery:[0,999],ammoPerAttackItem:[0,100],ammoCostPerAttack:[0,100],akAmmoPickup:[0,999],akRangePx:[40,600],akDamage:[1,20],akShotsPerSecond:[1,30],initialBarricades:[0,99],barricadeDurationTurns:[1,30],carEveryHouses:[3,200],carAdvanceHouses:[1,50],initialSword:[0,100],initialShield:[0,100],initialShoes:[0,100],meterMax:[10,999],spawnBaseWeapon:[0,20],spawnBaseDefense:[0,20],spawnBaseSpeed:[0,20],spawnPerMeterWeapon:[0,1],spawnPerMeterDefense:[0,1],spawnPerMeterSpeed:[0,1],maxPerType:[0,30],spawnRadius:[2,60],respawnTurns:[1,20],pickupGain:[0,100],swordPush:[0,10],swordRange:[0,30],shieldCharges:[0,5],speedExtra:[0,6],speedTurns:[1,10]};
+      const PICKUP_CATALOG={ak47:{type:'weapon',icon:'🔫',name:'AK-47',tier:1,power:1},barricada:{type:'defense',icon:'🚧',name:'Barricada',tier:1,power:1},carro:{type:'speed',icon:'🚗',name:'Carro',tier:1,power:1}};
+      const LEGACY_ITEM_MAP={faca:'ak47',machado:'ak47',pistola:'ak47',escudoMetal:'barricada',colete:'barricada',tenis:'carro',patins:'carro',bicicleta:'carro',motocicleta:'carro'};function normalizeItemId(id){return PICKUP_CATALOG[id]?id:(LEGACY_ITEM_MAP[id]||'')}
+      function clampPowerConfig(raw={}){const source=raw&&typeof raw==='object'?raw:{};const legacyBase=Number(source.spawnBase),legacyPer=Number(source.spawnPerMeter);const migrated={...source};for(const suffix of['Weapon','Defense','Speed']){if(migrated['spawnBase'+suffix]==null)migrated['spawnBase'+suffix]=Number.isFinite(legacyBase)&&legacyBase>0?legacyBase:1;if(migrated['spawnPerMeter'+suffix]==null)migrated['spawnPerMeter'+suffix]=Number.isFinite(legacyPer)?legacyPer:.08}const out={};for(const key of Object.keys(POWER_CONFIG_DEFAULTS)){const n=Number(migrated[key]),[min,max]=POWER_CONFIG_LIMITS[key];out[key]=Number.isFinite(n)?Math.max(min,Math.min(max,n)):POWER_CONFIG_DEFAULTS[key];if(!key.startsWith('spawnPerMeter'))out[key]=Math.round(out[key])}if(Number(source.catalogVersion||0)<4){if(out.initialAmmo===6)out.initialAmmo=50;if(out.maxAmmo===30)out.maxAmmo=150;out.pickupGain=0}out.initialHealth=Math.min(out.initialHealth,out.maxHealth);out.initialStamina=Math.min(out.initialStamina,out.maxStamina);out.initialAmmo=Math.min(out.initialAmmo,out.maxAmmo);out.catalogVersion=4;out.enabledItems=Array.isArray(source.enabledItems)?[...new Set(source.enabledItems.map(normalizeItemId).filter(Boolean))]:Object.keys(PICKUP_CATALOG);if(!out.enabledItems.length)out.enabledItems=Object.keys(PICKUP_CATALOG);return out}
+      const POWER_CONTROL_FIELDS={powerInitialHealth:'initialHealth',powerMaxHealth:'maxHealth',powerInitialStamina:'initialStamina',powerMaxStamina:'maxStamina',powerInitialAmmo:'initialAmmo',powerMaxAmmo:'maxAmmo',powerStaminaPerHouse:'staminaPerHouse',powerStaminaPauseRecovery:'staminaPauseRecovery',powerStaminaChallengeRecovery:'staminaChallengeRecovery',powerAkAmmoPickup:'akAmmoPickup',powerAkRangePx:'akRangePx',powerAkDamage:'akDamage',powerAkShotsPerSecond:'akShotsPerSecond',powerInitialBarricades:'initialBarricades',powerBarricadeDurationTurns:'barricadeDurationTurns',powerCarEveryHouses:'carEveryHouses',powerCarAdvanceHouses:'carAdvanceHouses',powerInitialSword:'initialSword',powerInitialShield:'initialShield',powerInitialShoes:'initialShoes',powerMeterMax:'meterMax',powerSpawnBaseWeapon:'spawnBaseWeapon',powerSpawnBaseDefense:'spawnBaseDefense',powerSpawnPerMeterWeapon:'spawnPerMeterWeapon',powerSpawnPerMeterDefense:'spawnPerMeterDefense',powerMaxPerType:'maxPerType',powerSpawnRadius:'spawnRadius',powerRespawnTurns:'respawnTurns'};
+      function syncPowerControls(){const cfg=clampPowerConfig(state.powerConfig);for(const [id,key]of Object.entries(POWER_CONTROL_FIELDS)){const el=$(id);if(el&&document.activeElement!==el)el.value=cfg[key]}const bar=(label,value,max,cls)=>`<div class="power-bar"><span>${label}</span><span class="power-track"><span class="power-fill ${cls}" style="display:block;width:${max?Math.min(100,(value/max)*100):0}%"></span></span><b>${Math.round(value)}/${max}</b></div>`;const visibleBars=bar('❤ Vida',state.health||0,cfg.maxHealth,'health')+bar('⚡ Estamina',state.stamina||0,cfg.maxStamina,'stamina')+bar('🔸 Munição',state.ammo||0,cfg.maxAmmo,'ammo');const hiddenBars=bar('⚔ Espada da Palavra',state.sword||0,cfg.meterMax,'')+bar('🛡 Escudo da Fé',state.faith||0,cfg.meterMax,'shield')+bar('👟 Calçado das Boas Novas',state.shoes||0,cfg.meterMax,'shoes');const el=$('powerMeterState');if(el)el.innerHTML=`<span class="panel-sub"><strong>Visíveis ao jogador</strong></span>`+visibleBars+`<span class="panel-sub"><strong>Invisíveis · só editor/teste</strong></span>`+hiddenBars+`<span class="panel-sub">${state.pickups.length} itens no mapa · 🚧 ${state.barricades||0} no inventário</span>`;const testEl=$('testPowerMeterState'),testBox=$('testHiddenBars');if(testEl)testEl.innerHTML=hiddenBars;if(testBox)testBox.classList.toggle('show',!!state.isEditor&&state.mode==='game');const opts=$('pickupOptions');if(opts&&!opts.children.length){for(const [id,item]of Object.entries(PICKUP_CATALOG)){const label=document.createElement('label');label.innerHTML=`<input type="checkbox" data-pickup-item="${id}"> ${item.icon} ${item.name}`;const box=label.querySelector('input');box.checked=cfg.enabledItems.includes(id);box.onchange=()=>{const cur=clampPowerConfig(state.powerConfig);cur.enabledItems=box.checked?[...new Set([...cur.enabledItems,id])]:cur.enabledItems.filter(x=>x!==id);state.powerConfig=cur;render();scheduleSave()};opts.append(label)}}}
       function clampMeter(value){const max=clampPowerConfig(state.powerConfig).meterMax;return Math.max(0,Math.min(max,Number(value)||0))}
       function clampVisibleBar(value,max){return Math.max(0,Math.min(max,Number.isFinite(Number(value))?Number(value):0))}
       function normalizeVisibleBars(){const cfg=clampPowerConfig(state.powerConfig);state.health=clampVisibleBar(state.health,cfg.maxHealth);state.stamina=clampVisibleBar(state.stamina,cfg.maxStamina);state.ammo=clampVisibleBar(state.ammo,cfg.maxAmmo);return cfg}
@@ -660,7 +659,7 @@
         $('rollBtn').disabled=!playerTurn||!!state.dice||state.nodes.length===0||state.health<=0;
         $('die1').textContent=state.dice?state.dice[0]:'·';$('die1').classList.toggle('selected',!!state.dice);
         $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.wait>0?`Espera: ${state.wait} turno${state.wait===1?'':'s'} · role para passar`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · pausado';
-        {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`Chaves ${state.keys}`;$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · Munição ${Math.round(state.ammo)} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
+        {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`Chaves ${state.keys}`;{const bb=$('barricadeBtn');if(bb){bb.textContent=`🚧 Barricada ×${state.barricades||0}`;bb.disabled=state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!(state.barricades>0)}}$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · AK-47 ${Math.round(state.ammo)} tiros · Barricadas: ${state.barricades||0} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
         updateHistoryButtons();renderNodeEditor();
       }
       function renderNodeEditor(){const node=findNode(state.selected);const root=$('nodeEditor');if(!node){root.innerHTML='<div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div>';return}
@@ -672,7 +671,7 @@
         $('removeNodeBtn').addEventListener('click',()=>deleteNode(node.id));$('removeEdgeBtn').addEventListener('click',()=>{pushHistory();node.edges=[];state.nodes.forEach(n=>n.edges=(n.edges||[]).filter(id=>id!==node.id));render();scheduleSave()});
       }
       let challengeEditingId=null,challengeDraftImage='';
-      function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,stamina:Number(r.stamina)||0,ammo:Number(r.ammo)||0,keys:Math.max(0,Number(r.keys)||0),item:PICKUP_CATALOG[r.item]?r.item:'',wait:Math.max(0,Number(r.wait)||0),damage:Math.max(0,Number(r.damage)||0)}}
+      function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,stamina:Number(r.stamina)||0,ammo:Number(r.ammo)||0,keys:Math.max(0,Number(r.keys)||0),item:normalizeItemId(r.item),wait:Math.max(0,Number(r.wait)||0),damage:Math.max(0,Number(r.damage)||0)}}
       function normalizeChallengeChoices(c={}){
         const source=Array.isArray(c.choices)&&c.choices.length?c.choices:Array.isArray(c.options)&&c.options.length?c.options:Array.isArray(c.opcoes)&&c.opcoes.length?c.opcoes:null;
         const oldRewards=normalizeChallengeRewards(c.rewards||{});
@@ -1002,11 +1001,53 @@
 
       // Barrinhas: vida/estamina/munição visíveis; Espada da Palavra/Escudo da Fé/Calçado das Boas Novas invisíveis. Desafios sobem
       // os medidores e cada medidor faz spawnar mais itens do seu tipo.
-      const PICKUP_TYPES={weapon:{meter:'sword',label:'ataque',baseKey:'spawnBaseWeapon',perMeterKey:'spawnPerMeterWeapon'},defense:{meter:'faith',label:'defesa',baseKey:'spawnBaseDefense',perMeterKey:'spawnPerMeterDefense'},speed:{meter:'shoes',label:'velocidade',baseKey:'spawnBaseSpeed',perMeterKey:'spawnPerMeterSpeed'}};function pickupItem(item){return PICKUP_CATALOG[item?.itemId]||Object.values(PICKUP_CATALOG).find(x=>x.type===item?.type)}function choosePickupItem(type,cfg){const meter=clampMeter(state[PICKUP_TYPES[type].meter]),ratio=cfg.meterMax?meter/cfg.meterMax:0;const pool=Object.entries(PICKUP_CATALOG).filter(([id,item])=>item.type===type&&cfg.enabledItems.includes(id)&&(item.tier===1||(item.tier===2&&ratio>=.3)||(item.tier===3&&ratio>=.65)));if(!pool.length)return null;const weighted=pool.flatMap(([id,item])=>Array(item.tier===3?2:item.tier===2?3:4).fill(id));return weighted[Math.floor(Math.random()*weighted.length)]}
+      const PICKUP_TYPES={weapon:{meter:'sword',label:'AK-47',baseKey:'spawnBaseWeapon',perMeterKey:'spawnPerMeterWeapon'},defense:{meter:'faith',label:'barricada',baseKey:'spawnBaseDefense',perMeterKey:'spawnPerMeterDefense'},speed:{meter:'shoes',label:'carro',baseKey:'spawnBaseSpeed',perMeterKey:'spawnPerMeterSpeed'}};
+      function pickupItem(item){const id=normalizeItemId(item?.itemId);return PICKUP_CATALOG[id]||Object.values(PICKUP_CATALOG).find(x=>x.type===item?.type)}
+      function normalizePickups(list){
+        if(!Array.isArray(list))return[];
+        const out=[];let carSeen=false;
+        for(const raw of list){
+          if(!raw||!findNode(raw.nodeId))continue;
+          const itemId=normalizeItemId(raw.itemId)||(raw.type==='weapon'?'ak47':raw.type==='defense'?'barricada':raw.type==='speed'?'carro':'');
+          if(!itemId)continue;
+          if(itemId==='carro'){if(carSeen)continue;carSeen=true}
+          if(out.some(item=>item.nodeId===raw.nodeId))continue;
+          out.push({id:raw.id||out.length+1,nodeId:raw.nodeId,type:PICKUP_CATALOG[itemId].type,itemId,spawnTurn:raw.spawnTurn||0});
+        }
+        return out;
+      }
+      function normalizePlacedBarricades(list){
+        if(!Array.isArray(list))return[];
+        return list.filter(b=>b&&findNode(b.fromId)&&findNode(b.toId)).map(b=>({fromId:b.fromId,toId:b.toId,placedTurn:Number(b.placedTurn)||state.turnNumber,expiresAfterTurn:Number(b.expiresAfterTurn)||state.turnNumber}));
+      }
+      function barricadeBlocksEdge(a,b){
+        return (state.placedBarricades||[]).some(bar=>state.turnNumber<=bar.expiresAfterTurn&&((bar.fromId===a&&bar.toId===b)||(bar.fromId===b&&bar.toId===a)));
+      }
+      function pruneBarricades(notify=false){
+        const before=(state.placedBarricades||[]).length;
+        state.placedBarricades=(state.placedBarricades||[]).filter(bar=>state.turnNumber<=bar.expiresAfterTurn&&findNode(bar.fromId)&&findNode(bar.toId));
+        if(notify&&state.placedBarricades.length<before)toast('🚧 A barricada quebrou — a horda pode passar');
+        return before-state.placedBarricades.length;
+      }
+      function placeBarricade(){
+        if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating)return false;
+        if(!(state.barricades>0)){toast('Sem barricada no inventário');return false}
+        // Atrás do jogador, na passagem por onde a horda vem.
+        const preds=neighbors(state.pawn,true).filter(id=>id!==state.pawn&&findNode(id)&&!barricadeBlocksEdge(id,state.pawn));
+        if(!preds.length){toast('Não há passagem atrás de você para barrar');return false}
+        preds.sort((a,b)=>(hordeDistance(state.horde,a)??999)-(hordeDistance(state.horde,b)??999));
+        const fromId=preds[0],cfg=clampPowerConfig(state.powerConfig);
+        state.barricades--;
+        state.placedBarricades=[...(state.placedBarricades||[]),{fromId,toId:state.pawn,placedTurn:state.turnNumber,expiresAfterTurn:state.turnNumber+cfg.barricadeDurationTurns-1}];
+        toast(`🚧 Barricada posicionada atrás de você · segura a horda por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}`);
+        $('gameLog').textContent=`Barricada posicionada entre os nós ${findNode(fromId)?.label||fromId} e ${findNode(state.pawn)?.label||state.pawn}. A horda não passa por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}. Restam ${state.barricades} no inventário.`;
+        render();scheduleGameProgressSave();
+        return true;
+      }
       function desiredPickupCount(type,cfg=clampPowerConfig(state.powerConfig)){
         const info=PICKUP_TYPES[type],meter=clampMeter(state[info.meter]);
-        // Itens já existem por padrão, mesmo com a barrinha zerada;
-        // encher a barrinha só aumenta a quantidade acima dessa base.
+        // AK-47/barricada já existem por padrão; a barrinha invisível
+        // enchendo só aumenta a quantidade acima dessa base.
         return Math.max(0,Math.min(cfg.maxPerType,Math.floor(cfg[info.baseKey]+meter*cfg[info.perMeterKey])));
       }
       function pickupCandidates(){
@@ -1020,23 +1061,50 @@
         }).map(node=>({node,d:forward.has(node.id)?forward.get(node.id):around.get(node.id),ahead:forward.has(node.id)}))
           .sort((a,b)=>(b.ahead-a.ahead)||a.d-b.d||Math.random()-.5);
       }
+      function ensureCarPickup(cfg=clampPowerConfig(state.powerConfig)){
+        if(state.mode!=='game'||state.pawn==null||!cfg.enabledItems.includes('carro'))return 0;
+        if(!Number.isFinite(state.nextCarAt)||state.nextCarAt<=0)state.nextCarAt=(state.housesTravelled||0)+cfg.carEveryHouses;
+        while(state.nextCarAt<=(state.housesTravelled||0))state.nextCarAt+=cfg.carEveryHouses;
+        const forward=bfs(state.pawn).distance;
+        const existing=state.pickups.find(item=>item.itemId==='carro');
+        if(existing){
+          // Carro ficou para trás (outra rota): reposiciona à frente.
+          if(forward.has(existing.nodeId)&&existing.nodeId!==state.pawn)return 0;
+          state.pickups=state.pickups.filter(item=>item!==existing);
+        }
+        const occupied=new Set(state.pickups.map(item=>item.nodeId));
+        const remaining=Math.max(1,state.nextCarAt-(state.housesTravelled||0));
+        const candidates=state.nodes
+          .filter(node=>forward.has(node.id)&&forward.get(node.id)>=1&&!isOpeningNode(node)&&!node.blocked&&!occupied.has(node.id)&&node.id!==state.horde)
+          .map(node=>({node,d:forward.get(node.id)}));
+        if(!candidates.length)return 0;
+        // Aproximadamente a cada N casas: na casa do marco, ou na mais
+        // distante alcançável se a pista acabar antes (demo curta).
+        candidates.sort((a,b)=>Math.abs(a.d-remaining)-Math.abs(b.d-remaining)||b.d-a.d);
+        const chosen=candidates[0].node;
+        state.pickups.push({id:++state.pickupSeq,nodeId:chosen.id,type:'speed',itemId:'carro',spawnTurn:state.turnNumber});
+        return 1;
+      }
       function spawnPickups(force=false){
         if(state.mode!=='game'||state.pawn==null)return 0;
         const cfg=clampPowerConfig(state.powerConfig);
-        if(!force&&state.turnNumber-state.lastPickupSpawnTurn<cfg.respawnTurns)return 0;
+        pruneBarricades(false);
+        if(!force&&state.turnNumber-state.lastPickupSpawnTurn<cfg.respawnTurns)return ensureCarPickup(cfg);
         state.lastPickupSpawnTurn=state.turnNumber;
         let spawned=0;
-        for(const type of Object.keys(PICKUP_TYPES)){
-          let need=desiredPickupCount(type,cfg)-state.pickups.filter(item=>item.type===type).length;
+        for(const type of ['weapon','defense']){
+          const itemId=type==='weapon'?'ak47':'barricada';
+          if(!cfg.enabledItems.includes(itemId))continue;
+          let need=desiredPickupCount(type,cfg)-state.pickups.filter(item=>item.itemId===itemId).length;
           while(need>0){
             const candidates=pickupCandidates();if(!candidates.length)break;
-            // Perto o bastante para alcançar, longe o bastante para fugir até lá.
             const pool=candidates.slice(0,Math.min(candidates.length,Math.max(3,Math.ceil(candidates.length/2))));
-            const chosen=pool[Math.floor(Math.random()*pool.length)].node,itemId=choosePickupItem(type,cfg);if(!itemId)break;
+            const chosen=pool[Math.floor(Math.random()*pool.length)].node;
             state.pickups.push({id:++state.pickupSeq,nodeId:chosen.id,type,itemId,spawnTurn:state.turnNumber});
             spawned++;need--;
           }
         }
+        spawned+=ensureCarPickup(cfg);
         if(spawned)renderPickups();
         return spawned;
       }
@@ -1045,58 +1113,83 @@
         if(state.mode!=='game')return;
         for(const item of state.pickups){
           const node=findNode(item.nodeId);if(!node)continue;
-          const info=pickupItem(item);if(!info)continue;const el=document.createElement('div');el.className=`pickup ${item.type}`;el.innerHTML=`<span>${info.icon}</span><span class="pickup-name">${info.name}</span>`;
-          el.title=`${info.name} (${PICKUP_TYPES[item.type].label}): passe por cima para pegar`;
+          const info=pickupItem(item);if(!info)continue;const el=document.createElement('div');el.className=`pickup ${item.type}${item.itemId==='carro'?' car':''}`;el.innerHTML=`<span>${info.icon}</span><span class="pickup-name">${info.name}</span>`;
+          el.title=item.itemId==='carro'?'Carro: passe por ele para entrar e avançar rápido':item.itemId==='barricada'?'Barricada: passe por cima para guardar no inventário':'AK-47: passe por cima para pegar tiros';
           el.style.left=node.x+'px';el.style.top=node.y+'px';root.append(el);
         }
-      }
-
-      function useAttackItem(info){
-        const cfg=clampPowerConfig(state.powerConfig),gain=cfg.ammoPerAttackItem*Math.max(1,info.power||1);
-        gainAmmo(gain);
-        const dist=hordeDistance(),push=Math.max(1,cfg.swordPush+info.power-1),range=cfg.swordRange+info.power*2,cost=cfg.ammoCostPerAttack*Math.max(1,info.power||1);
-        let pushed=false,spent=0;
-        if(state.horde!=null&&dist!=null&&dist<=range&&state.ammo>=cost){
-          const target=stepAway(state.horde,state.pawn,push);
-          if(target!==state.horde){state.ammo=clampVisibleBar(state.ammo-cost,cfg.maxAmmo);spent=cost;state.horde=target;state.hordePos=nodePos(target);state.weaponPushedTarget=target;resetHordeMass();pushed=true}
+        for(const bar of state.placedBarricades||[]){
+          if(state.turnNumber>bar.expiresAfterTurn)continue;
+          const a=findNode(bar.fromId),b=findNode(bar.toId);if(!a||!b)continue;
+          const el=document.createElement('div');el.className='placed-barricade';
+          const left=Math.max(0,bar.expiresAfterTurn-state.turnNumber+1);
+          el.innerHTML=`<span>🚧</span><span class="pickup-name">Barricada · ${left} turno${left===1?'':'s'}</span>`;
+          el.style.left=((a.x+b.x)/2)+'px';el.style.top=((a.y+b.y)/2)+'px';root.append(el);
         }
-        return{gain,spent,pushed,inRange:dist!=null&&dist<=range};
+      }
+      function grantPickupItem(itemId){
+        const cfg=clampPowerConfig(state.powerConfig);
+        if(itemId==='ak47'){gainAmmo(cfg.akAmmoPickup);return cfg.akAmmoPickup}
+        if(itemId==='barricada'){state.barricades=(state.barricades||0)+1;return 1}
+        if(itemId==='carro'){state.pendingCarBoost=true;return cfg.carAdvanceHouses}
+        return 0;
       }
       function grantChallengeItem(itemId){
-        const info=PICKUP_CATALOG[itemId];if(!info)return false;
-        const cfg=clampPowerConfig(state.powerConfig);
-        if(info.type==='weapon'){
-          useAttackItem(info);
-        }else if(info.type==='defense'){
-          state.shieldReady=(state.shieldReady||0)+Math.max(1,cfg.shieldCharges+info.power-1);
-        }else{
-          state.speedBoostTurns=Math.max(state.speedBoostTurns||0,cfg.speedTurns+info.power-1);
-          state.speedBoostExtra=Math.max(state.speedBoostExtra||0,cfg.speedExtra+Math.floor(info.power/2));
-        }
+        const id=normalizeItemId(itemId);if(!id)return false;
+        grantPickupItem(id);
         return true;
       }
       function collectPickupAtNode(nodeId){
         const index=state.pickups.findIndex(item=>item.nodeId===nodeId);
         if(index<0||state.mode!=='game')return false;
         const [item]=state.pickups.splice(index,1),cfg=clampPowerConfig(state.powerConfig);
-        const meter=PICKUP_TYPES[item.type].meter,info=pickupItem(item)||{icon:'✦',name:'Item',power:1};
-        if(cfg.pickupGain)state[meter]=clampMeter((state[meter]||0)+cfg.pickupGain);
-        if(item.type==='weapon'){
-          const result=useAttackItem(info);
-          if(result.pushed){toast(`${info.icon} ${info.name}: a horda recuou · −${result.spent} munição`);$('gameLog').textContent=`Você pegou ${info.name} (+${result.gain} munição), gastou ${result.spent} e a horda recuou. Restam ${Math.round(state.ammo)}.`}
-          else{toast(`${info.icon} ${info.name} pega · +${result.gain} munição`);$('gameLog').textContent=`Você pegou ${info.name} passando e ganhou ${result.gain} de munição. Total: ${Math.round(state.ammo)}.`}
-        }else if(item.type==='defense'){
-          state.shieldReady=(state.shieldReady||0)+Math.max(1,cfg.shieldCharges+info.power-1);
-          toast(`${info.icon} ${info.name}: defesa pronta`);$('gameLog').textContent=`Você pegou ${info.name} passando; ela absorve golpe da horda.`;
-        }else{
-          state.speedBoostTurns=Math.max(state.speedBoostTurns||0,cfg.speedTurns+info.power-1);state.speedBoostExtra=Math.max(state.speedBoostExtra||0,cfg.speedExtra+Math.floor(info.power/2));
-          toast(`${info.icon} ${info.name}: acelera!`);$('gameLog').textContent=`Você pegou ${info.name} passando e ganhou casas extras no dado.`;
+        const info=pickupItem(item)||{icon:'✦',name:'Item'};
+        if(item.itemId==='ak47'){
+          gainAmmo(cfg.akAmmoPickup);
+          toast(`🔫 AK-47: +${cfg.akAmmoPickup} tiros · total ${Math.round(state.ammo)}`);
+          $('gameLog').textContent=`Você pegou uma AK-47 passando: +${cfg.akAmmoPickup} tiros. Ela dispara sozinha quando os zumbis chegam muito perto.`;
+        }else if(item.itemId==='barricada'){
+          state.barricades=(state.barricades||0)+1;
+          toast(`🚧 Barricada guardada · inventário ×${state.barricades}`);
+          $('gameLog').textContent=`Barricada no inventário (×${state.barricades}). Toque em 🚧 Barricada no seu turno para posicionar atrás de você.`;
+        }else if(item.itemId==='carro'){
+          state.nextCarAt=(Number(state.nextCarAt)||cfg.carEveryHouses)+cfg.carEveryHouses;
+          toast(`🚗 Você entrou no carro! Avançando umas ${cfg.carAdvanceHouses} casas…`);
+          $('gameLog').textContent='Você entrou no carro e acelera pela pista, deixando a horda para trás.';
         }
         renderPickups();scheduleGameProgressSave();
         return true;
       }
       function collectPickupsAlongPath(path){
         let got=false;for(const id of (path||[]).slice(1))got=collectPickupAtNode(id)||got;return got;
+      }
+      // Rota do carro: segue em frente o máximo que der, sem voltar,
+      // parando antes de casa bloqueada.
+      function carRouteFrom(startId,houses){
+        const route=[startId],seen=new Set([startId]);let cursor=startId;
+        const depthFrom=(id,seenSet)=>{
+          let best=0;
+          for(const next of neighbors(id)){
+            if(seenSet.has(next))continue;const node=findNode(next);
+            if(!node||isOpeningNode(node)||(node.blocked&&!state.openedBlocks.includes(next)))continue;
+            seenSet.add(next);best=Math.max(best,1+depthFrom(next,seenSet));seenSet.delete(next);
+          }
+          return best;
+        };
+        for(let i=0;i<houses;i++){
+          const options=neighbors(cursor).filter(id=>{const node=findNode(id);return node&&!seen.has(id)&&!isOpeningNode(node)&&(!node.blocked||state.openedBlocks.includes(id))});
+          if(!options.length)break;
+          options.sort((a,b)=>depthFrom(b,new Set(seen))-depthFrom(a,new Set(seen)));
+          cursor=options[0];seen.add(cursor);route.push(cursor);
+        }
+        return route;
+      }
+      function extendPathWithCar(path){
+        const cfg=clampPowerConfig(state.powerConfig);
+        const carIndex=path.findIndex(id=>state.pickups.some(item=>item.nodeId===id&&item.itemId==='carro'));
+        if(carIndex<0)return{path,carHouses:0};
+        const route=carRouteFrom(path[carIndex],cfg.carAdvanceHouses);
+        const extended=[...path.slice(0,carIndex+1),...route.slice(1)];
+        return{path:extended,carHouses:Math.max(0,route.length-1)};
       }
       function startNode(){return findNode(1)||state.nodes.filter(n=>Number(n.id)>0).sort((a,b)=>a.id-b.id)[0]||state.nodes.slice().sort((a,b)=>a.id-b.id)[0]||null}
       function openingRoute(){
@@ -1183,7 +1276,7 @@
       // Adaptado da simulação do Nathan: skins top-down procedurais, separação
       // leve (boids) com grade espacial, contenção nas bordas e velocidades
       // individuais. A frente lógica continua mandando em distância/dano.
-      const zombieSkins=[],zombies=[];let zombiePoolKey='';
+      const zombieSkins=[],zombies=[],akTracers=[];let zombiePoolKey='';
       function buildZombieSkins(){
         const palettes=[
           {name:'common',body:'#4b6b4f',clothes:'#3f4752',accent:'#6d8f70',r:8},
@@ -1214,7 +1307,7 @@
         while(queue.length){
           const id=queue.shift();
           for(const next of undirectedNeighbors(id)){
-            if(distance.has(next)||!hordePassable(next))continue;
+            if(distance.has(next)||!hordePassable(next)||barricadeBlocksEdge(id,next))continue;
             distance.set(next,distance.get(id)+1);queue.push(next);
           }
         }
@@ -1223,7 +1316,7 @@
       // Próxima casa de um zumbi: maioria pela rota mais curta; a parte que se
       // espalha entra pelas outras saídas. Casa bloqueada é intransponível.
       function chooseHordeNextNode(from,prev,target,explorer,rand=Math.random){
-        const candidates=undirectedNeighbors(from).filter(id=>hordePassable(id));
+        const candidates=undirectedNeighbors(from).filter(id=>hordePassable(id)&&!barricadeBlocksEdge(from,id));
         if(!candidates.length)return from;
         const distances=hordeDistancesTo(target);
         const scored=candidates.map(id=>({id,d:distances.has(id)?distances.get(id):Infinity}));
@@ -1306,6 +1399,7 @@
         });
         const sepR=cfg.separationRadius,sepR2=sepR*sepR;
         zombies.forEach((z,i)=>{
+          if(z.deadAt){if(performance.now()-z.deadAt>900){z.deadAt=0;z.dist-=520;placeZombie(z)}return}
           let sepX=0,sepY=0;
           const cx=Math.floor(z.x/cs),cy=Math.floor(z.y/cs);
           for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){
@@ -1329,7 +1423,7 @@
           if(z.lateral<-maxLat)z.lateral=-maxLat-(z.lateral+maxLat)*cfg.wallBounce*.2;
           z.lateral=Math.max(-maxLat,Math.min(maxLat,z.lateral));
           // Casa bloqueada à frente: represado antes de entrar, esperando abrir.
-          if(!hordePassable(z.to)&&z.to!==targetId)z.dist=Math.min(z.dist,Math.max(0,seg.len-(z.stopOffset||24)));
+          if((!hordePassable(z.to)||barricadeBlocksEdge(z.from,z.to))&&z.to!==targetId)z.dist=Math.min(z.dist,Math.max(0,seg.len-(z.stopOffset||24)));
           if(z.dist>=seg.len){
             const arrived=z.to;
             const next=chooseHordeNextNode(arrived,z.from,targetId,z.explorer);
@@ -1377,9 +1471,20 @@
         for(const z of sorted){
           const skin=zombieSkins[z.skinIndex];if(!skin)continue;
           const wobble=Math.sin(z.wobblePhase)*.08;
-          ctx.save();ctx.translate(z.x,z.y);ctx.rotate(z.angle+wobble);
+          ctx.save();ctx.translate(z.x,z.y);ctx.rotate(z.angle+wobble+(z.deadAt?1.35:0));
+          if(z.deadAt)ctx.globalAlpha=.38;
           ctx.drawImage(skin.canvas,-skin.half,-skin.half);
           ctx.restore();
+        }
+        // Traçantes da AK-47
+        const nowMs=performance.now();
+        for(let i=akTracers.length-1;i>=0;i--){
+          const tr=akTracers[i],age=(nowMs-tr.at)/130;
+          if(age>=1){akTracers.splice(i,1);continue}
+          ctx.save();ctx.globalAlpha=1-age;ctx.strokeStyle='#ffe27a';ctx.lineWidth=2.4;ctx.lineCap='round';
+          ctx.beginPath();ctx.moveTo(tr.x1,tr.y1);ctx.lineTo(tr.x2,tr.y2);ctx.stroke();
+          ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(tr.x1,tr.y1,4.5,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#ffb35c';ctx.beginPath();ctx.arc(tr.x2,tr.y2,3.5,0,Math.PI*2);ctx.fill();ctx.restore();
         }
       }
       function animateRun({playerPath,hordeSteps=0,miniSteps=0,phase='running',collide=true,hordePathOverride=null}){
@@ -1401,7 +1506,7 @@
           const duration=maxLen?Math.max(500,maxLen/runSpeed*1000):0;
           const frontSpeed=duration?hordeLen/(duration/1000):0;
           const massSpeedFactor=Math.max(1,Math.min(2.2,frontSpeed/Math.max(1,clampHordeConfig(state.hordeConfig).baseSpeed)));
-          let hordeFrozenAt=null;const miniGone=new Set();let died=false;state.weaponPushedTarget=null;
+          let hordeFrozenAt=null;const miniGone=new Set();let died=false;state.weaponPushedTarget=null;let akCooldown=0,akShotsFired=0;const akCfg=clampPowerConfig(state.powerConfig);
           // Já estar na mesma casa no início não bate de novo ao fugir:
           // só conta se ela alcançar de novo ou terminar na sua casa.
           let hordeWasOutside=!(state.hordePos&&state.pawnPos)||Math.hypot(state.hordePos.x-state.pawnPos.x,state.hordePos.y-state.pawnPos.y)>=44;
@@ -1436,6 +1541,24 @@
             if(hordeFrozenAt==null)updateHordeMass(dt,destination,massSpeedFactor);
             const prevPawnPos=state.pawnPos;
             state.pawnPos=pointAlong(playerPoints,playerLen*t);
+            // AK-47 automática: zumbi muito perto, ela dispara sozinha.
+            if(phase!=='intro'&&state.pawnPos&&state.ammo>0){
+              akCooldown-=dt;
+              const near=zombies.filter(z=>!z.deadAt&&Math.hypot(z.x-state.pawnPos.x,z.y-state.pawnPos.y)<=akCfg.akRangePx)
+                .sort((a,b)=>Math.hypot(a.x-state.pawnPos.x,a.y-state.pawnPos.y)-Math.hypot(b.x-state.pawnPos.x,b.y-state.pawnPos.y));
+              if(near.length&&akCooldown<=0){
+                akCooldown=1/Math.max(1,akCfg.akShotsPerSecond);
+                state.ammo=clampVisibleBar(state.ammo-1,akCfg.maxAmmo);akShotsFired++;
+                const victims=near.slice(0,Math.max(1,akCfg.akDamage));
+                for(const z of victims)z.deadAt=performance.now();
+                akTracers.push({x1:state.pawnPos.x,y1:state.pawnPos.y,x2:victims[0].x,y2:victims[0].y,at:performance.now()});
+                const av=$('ammoValue'),af=$('ammoFill');
+                if(av)av.textContent=`${Math.round(state.ammo)}/${akCfg.maxAmmo}`;
+                if(af)af.style.width=(akCfg.maxAmmo?state.ammo/akCfg.maxAmmo*100:0)+'%';
+                if(akShotsFired===1)toast('🔫 AK-47 disparando!');
+                drawHordeMass();
+              }
+            }
             if(phase!=='intro')for(const mark of pickupThresholds)if(!mark.done&&t>=mark.at){mark.done=true;collectPickupAtNode(mark.nodeId)}
             if(prevPawnPos&&state.pawnPos){
               const dx=state.pawnPos.x-prevPawnPos.x,dy=state.pawnPos.y-prevPawnPos.y,moved=Math.hypot(dx,dy);
@@ -1471,7 +1594,7 @@
             }
             if(died){settle();finish({cancelled:false,died:true});return}
             if(t<1){state.runAnimation=requestAnimationFrame(frame);return}
-            settle();finish({cancelled:false,died:false});
+            settle();if(akShotsFired)$('gameLog').textContent=`🔫 AK-47 disparou ${akShotsFired} vez${akShotsFired===1?'':'es'} · restam ${Math.round(state.ammo)} tiros.`;finish({cancelled:false,died:false});
           };
           state.runAnimation=requestAnimationFrame(frame);
         });
@@ -1501,7 +1624,7 @@
         // Estado da partida começa fechado: tabuleiro em tela cheia do workspace.
         $('workspace').classList.remove('panel-open');$('panelToggle').setAttribute('aria-expanded','false');
         const start=startNode(),route=openingRoute();
-        state.mode='game';state.origin=null;state.pawn=start.id;state.keys=0;{const pc=clampPowerConfig(state.powerConfig);state.health=pc.initialHealth;state.stamina=pc.initialStamina;state.ammo=pc.initialAmmo;state.sword=clampMeter(pc.initialSword);state.faith=clampMeter(pc.initialShield);state.shoes=clampMeter(pc.initialShoes)}state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;
+        state.mode='game';state.origin=null;state.pawn=start.id;state.keys=0;{const pc=clampPowerConfig(state.powerConfig);state.health=pc.initialHealth;state.stamina=pc.initialStamina;state.ammo=pc.initialAmmo;state.sword=clampMeter(pc.initialSword);state.faith=clampMeter(pc.initialShield);state.shoes=clampMeter(pc.initialShoes)}state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;{const pc=clampPowerConfig(state.powerConfig);state.barricades=pc.initialBarricades;state.nextCarAt=pc.carEveryHouses}state.placedBarricades=[];state.housesTravelled=0;state.pendingCarBoost=false;akTracers.length=0;
         state.openedBlocks.forEach(id=>{const node=findNode(id);if(node)node.blocked=true});
         state.miniHordes=[];state.miniHordePos=[];state.openedBlocks=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
         state.turnNumber=1;state.hordeTurnsLeft=0;state.hordeHitThisTurn=false;
@@ -1533,13 +1656,13 @@
         toast('Faça seu movimento — comece o jogo');
         render();framePlayerPlanning();scheduleGameProgressSave();
       }
-      function checkpointSnapshot(){normalizeVisibleBars();return{nodeId:state.pawn,health:state.health,stamina:state.stamina,ammo:state.ammo,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,shieldReady:state.shieldReady||0,speedBoostTurns:state.speedBoostTurns||0,speedBoostExtra:state.speedBoostExtra||0,pickups:state.pickups.map(item=>({...item})),pickupSeq:state.pickupSeq,lastPickupSpawnTurn:state.lastPickupSpawnTurn,openedBlocks:[...state.openedBlocks]}}
+      function checkpointSnapshot(){normalizeVisibleBars();return{nodeId:state.pawn,health:state.health,stamina:state.stamina,ammo:state.ammo,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,shieldReady:state.shieldReady||0,speedBoostTurns:state.speedBoostTurns||0,speedBoostExtra:state.speedBoostExtra||0,pickups:state.pickups.map(item=>({...item})),pickupSeq:state.pickupSeq,lastPickupSpawnTurn:state.lastPickupSpawnTurn,barricades:state.barricades||0,placedBarricades:(state.placedBarricades||[]).map(b=>({...b})),housesTravelled:state.housesTravelled||0,nextCarAt:state.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses,openedBlocks:[...state.openedBlocks]}}
       function saveCheckpoint(node){state.checkpoint=checkpointSnapshot();$('gameLog').textContent=`Checkpoint alcançado no nó ${node.label||node.id} ⚑ Progresso salvo.`;toast('⚑ Checkpoint salvo')}
       function respawnAtCheckpoint(manual=false){
         const cp=state.checkpoint&&findNode(state.checkpoint.nodeId)?state.checkpoint:{nodeId:startNode()?.id,health:clampPowerConfig(state.powerConfig).initialHealth,stamina:clampPowerConfig(state.powerConfig).initialStamina,ammo:clampPowerConfig(state.powerConfig).initialAmmo,keys:0,faith:0,sword:0,shoes:0,shieldReady:0,speedBoostTurns:0,speedBoostExtra:0,pickups:[],openedBlocks:[]};
         if(cp.nodeId==null)return;
         cancelHordeTurn();cancelCameraAnimation();
-        {const cfg=clampPowerConfig(state.powerConfig);state.pawn=cp.nodeId;state.pawnPos=nodePos(cp.nodeId);state.health=clampVisibleBar(Math.max(Math.min(50,cfg.maxHealth),Number(cp.health)||cfg.initialHealth),cfg.maxHealth);state.stamina=clampVisibleBar(cp.stamina??cfg.initialStamina,cfg.maxStamina);state.ammo=clampVisibleBar(cp.ammo??cfg.initialAmmo,cfg.maxAmmo)}state.keys=cp.keys||0;state.faith=clampMeter(cp.faith);state.sword=clampMeter(cp.sword);state.shoes=clampMeter(cp.shoes);state.shieldReady=cp.shieldReady||0;state.speedBoostTurns=cp.speedBoostTurns||0;state.speedBoostExtra=cp.speedBoostExtra||0;state.pickups=Array.isArray(cp.pickups)?cp.pickups.filter(item=>findNode(item.nodeId)&&PICKUP_TYPES[item.type]).map(item=>({...item})):[];state.pickupSeq=cp.pickupSeq||state.pickups.length;state.lastPickupSpawnTurn=cp.lastPickupSpawnTurn||0;state.wait=0;
+        {const cfg=clampPowerConfig(state.powerConfig);state.pawn=cp.nodeId;state.pawnPos=nodePos(cp.nodeId);state.health=clampVisibleBar(Math.max(Math.min(50,cfg.maxHealth),Number(cp.health)||cfg.initialHealth),cfg.maxHealth);state.stamina=clampVisibleBar(cp.stamina??cfg.initialStamina,cfg.maxStamina);state.ammo=clampVisibleBar(cp.ammo??cfg.initialAmmo,cfg.maxAmmo)}state.keys=cp.keys||0;state.faith=clampMeter(cp.faith);state.sword=clampMeter(cp.sword);state.shoes=clampMeter(cp.shoes);state.shieldReady=cp.shieldReady||0;state.speedBoostTurns=cp.speedBoostTurns||0;state.speedBoostExtra=cp.speedBoostExtra||0;state.pickups=normalizePickups(cp.pickups);state.pickupSeq=cp.pickupSeq||state.pickups.length;state.lastPickupSpawnTurn=cp.lastPickupSpawnTurn||0;state.barricades=cp.barricades??clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=normalizePlacedBarricades(cp.placedBarricades);state.housesTravelled=cp.housesTravelled||0;state.nextCarAt=cp.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;state.wait=0;
         state.openedBlocks=Array.isArray(cp.openedBlocks)?[...cp.openedBlocks]:[];
         state.nodes.forEach(node=>{if(state.openedBlocks.includes(node.id))node.blocked=false});
         state.miniHordes=[];state.miniHordePos=[];state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;
@@ -1576,7 +1699,7 @@
           if(result.died||handleDeath())return;
           beginPlayerTurn();return;
         }
-        $('toast').classList.remove('show');clearTimeout(toast.timer);const speedExtra=state.speedBoostTurns>0?(state.speedBoostExtra||clampPowerConfig(state.powerConfig).speedExtra):0;state.dice=[1+Math.floor(Math.random()*6)+speedExtra];if(speedExtra){state.speedBoostTurns--;toast('💨 Aceleração: dado com casas extras')}state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();scheduleGameProgressSave();
+        $('toast').classList.remove('show');clearTimeout(toast.timer);state.dice=[1+Math.floor(Math.random()*6)];state.used=[];state.chosenDie=0;state.moveTarget=getReachable(state.dice[0]);render();scheduleGameProgressSave();
         const targets=[...state.moveTarget.reachable.keys()];
         if(targets.length===1){await confirmMove(targets[0]);return}
         if(targets.length>1){const msg=`Dado ${state.dice[0]} · bifurcação: toque num destino destacado`;toast(msg);$('gameLog').textContent=msg;const destinations=[findNode(state.pawn),...targets.map(findNode)];if(findNode(state.horde)&&hordeDistance()!=null&&hordeDistance()<=8)destinations.push(findNode(state.horde));framePoints(destinations,{pad:90,maxZoom:1.05,onlyIfNeeded:true});render();return}
@@ -1609,13 +1732,32 @@
       async function confirmMove(id){
         if(state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating)return;
         const entry=state.moveTarget?.parents.get(id);
-        const path=entry?pathTo(id,entry):[state.pawn,id];
+        const dicePath=entry?pathTo(id,entry):[state.pawn,id];
         const nodeBefore=findNode(id);if(nodeBefore?.blocked){const keyNeed=Number(nodeBefore.challenge?.keyRequired)||1;if(state.keys<keyNeed){toast(`Chave faltando: precisa de ${keyNeed}`);return}state.keys-=keyNeed;nodeBefore.blocked=false;if(!state.openedBlocks.includes(id))state.openedBlocks.push(id);toast('Chave usada. A casa está aberta.')}
-        state.used=[0];state.moveTarget=null;state.pendingMove=null;spendStaminaForHouses(Math.max(0,path.length-1));render();scheduleGameProgressSave();
+        // Carro no caminho: entra e avança rápido na mesma corrida,
+        // com a horda se movendo ao mesmo tempo.
+        const {path,carHouses}=extendPathWithCar(dicePath);
+        const destination=path[path.length-1];
+        state.used=[0];state.moveTarget=null;state.pendingMove=null;spendStaminaForHouses(Math.max(0,dicePath.length-1));render();scheduleGameProgressSave();
         const result=await animateRun({playerPath:path,hordeSteps:state.hordeStepsPerTurn,miniSteps:Math.ceil(state.hordeStepsPerTurn/2)});
         if(result.cancelled)return;
+        state.housesTravelled=(state.housesTravelled||0)+Math.max(0,path.length-1);
         if(result.died||handleDeath())return;
-        const node=findNode(id);await resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);finishTurn();
+        let node=findNode(destination);await resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);
+        // Carro ganho numa casa de desafio: avança logo em seguida.
+        while(state.pendingCarBoost&&state.health>0){
+          state.pendingCarBoost=false;
+          const cfg=clampPowerConfig(state.powerConfig);
+          const route=carRouteFrom(state.pawn,cfg.carAdvanceHouses);
+          if(route.length<2)break;
+          toast(`🚗 Você entrou no carro! Avançando umas ${cfg.carAdvanceHouses} casas…`);
+          const carResult=await animateRun({playerPath:route,hordeSteps:state.hordeStepsPerTurn,miniSteps:Math.ceil(state.hordeStepsPerTurn/2)});
+          if(carResult.cancelled)return;
+          state.housesTravelled=(state.housesTravelled||0)+Math.max(0,route.length-1);
+          if(carResult.died||handleDeath())return;
+          node=findNode(route[route.length-1]);await resolveChallenge(node);if(handleDeath())return;if(node?.checkpoint)saveCheckpoint(node);
+        }
+        finishTurn();
       }
       async function resolveChallenge(node){
         if(!node||!node.challenge?.type||node.challenge.type==='none'){
@@ -1640,7 +1782,7 @@
         const summary=challengeChoiceSummary(choice);
         toast(`✦ ${choice.text} · ${summary}`);
         $('gameLog').textContent=`Casa de desafio: você escolheu “${choice.text}”. ${summary}.`;
-        if(meterGain>0)spawnPickups(true);
+        spawnPickups(true);
         render();scheduleGameProgressSave();
         return choice;
       }
@@ -1663,7 +1805,7 @@
         const toTarget=undirectedDistances(target),current=toTarget.get(from);
         if(current==null||current===0)return from;
         const pawn=findNode(to);
-        const candidates=undirectedNeighbors(from).filter(id=>toTarget.get(id)===current-1)
+        const candidates=undirectedNeighbors(from).filter(id=>toTarget.get(id)===current-1&&!barricadeBlocksEdge(from,id))
           .sort((a,b)=>{const na=findNode(a),nb=findNode(b);return Math.hypot(na.x-pawn.x,na.y-pawn.y)-Math.hypot(nb.x-pawn.x,nb.y-pawn.y)});
         return candidates[0]??from;
       }
@@ -1676,7 +1818,7 @@
       }
       function beginPlayerTurn(){
         if(state.mode!=='game')return;
-        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;recoverStamina(clampPowerConfig(state.powerConfig).staminaPauseRecovery);spawnPickups();state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.hordeHitThisTurn=false;
+        state.hordeAnimating=false;state.turnPhase='player';state.turnNumber++;pruneBarricades(true);recoverStamina(clampPowerConfig(state.powerConfig).staminaPauseRecovery);spawnPickups();state.dice=null;state.used=[];state.chosenDie=0;state.moveTarget=null;state.hordeHitThisTurn=false;
         const dist=hordeDistance();
         $('gameLog').textContent=`Faça seu movimento — jogo pausado. ${dist===0?'A horda está na sua casa: fuja!':dist==null?'A horda não tem rota até você.':`A horda está a ${dist} casa${dist===1?'':'s'}.`} Jogue o dado.`;
         render();framePlayerPlanning();scheduleGameProgressSave();
@@ -1747,7 +1889,7 @@
       function resetGameState(){
         cancelHordeTurn();cancelCameraAnimation();
         state.pawn=null;state.pawnPos=null;state.hordePos=null;state.miniHordePos=[];state.hordeHitThisTurn=false;{const cfg=clampPowerConfig(state.powerConfig);state.health=cfg.initialHealth;state.stamina=cfg.initialStamina;state.ammo=cfg.initialAmmo}
-        state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;
+        state.keys=0;state.faith=0;state.sword=0;state.shoes=0;state.pickups=[];state.pickupSeq=0;state.lastPickupSpawnTurn=0;state.shieldReady=0;state.speedBoostTurns=0;state.speedBoostExtra=0;state.wait=0;state.barricades=clampPowerConfig(state.powerConfig).initialBarricades;state.placedBarricades=[];state.housesTravelled=0;state.nextCarAt=clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;akTracers.length=0;
         state.horde=null;state.miniHordes=[];state.openedBlocks=[];state.dice=null;
         state.used=[];state.chosenDie=0;state.moveTarget=null;state.pendingMove=null;state.gameProgressKey=null;state.checkpoint=null;
         state.turnPhase='player';state.turnNumber=1;state.hordeTurnsLeft=0;
@@ -2784,7 +2926,7 @@
         return true;
       }
       function gameProgressSnapshot(){
-        normalizeVisibleBars();return{pawn:state.pawn,health:state.health,stamina:state.stamina,ammo:state.ammo,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,shieldReady:state.shieldReady||0,speedBoostTurns:state.speedBoostTurns||0,speedBoostExtra:state.speedBoostExtra||0,pickups:state.pickups.map(item=>({...item})),pickupSeq:state.pickupSeq,lastPickupSpawnTurn:state.lastPickupSpawnTurn,wait:state.wait,horde:state.horde,miniHordes:state.miniHordes,openedBlocks:state.openedBlocks,dice:state.dice,used:state.used,chosenDie:state.chosenDie,checkpoint:state.checkpoint,turnPhase:state.turnPhase,turnNumber:state.turnNumber,hordeTurnsLeft:0,hordeHitThisTurn:state.hordeHitThisTurn};
+        normalizeVisibleBars();return{pawn:state.pawn,health:state.health,stamina:state.stamina,ammo:state.ammo,keys:state.keys,faith:state.faith,sword:state.sword,shoes:state.shoes,shieldReady:state.shieldReady||0,speedBoostTurns:state.speedBoostTurns||0,speedBoostExtra:state.speedBoostExtra||0,pickups:state.pickups.map(item=>({...item})),pickupSeq:state.pickupSeq,lastPickupSpawnTurn:state.lastPickupSpawnTurn,barricades:state.barricades||0,placedBarricades:(state.placedBarricades||[]).map(b=>({...b})),housesTravelled:state.housesTravelled||0,nextCarAt:state.nextCarAt||clampPowerConfig(state.powerConfig).carEveryHouses,wait:state.wait,horde:state.horde,miniHordes:state.miniHordes,openedBlocks:state.openedBlocks,dice:state.dice,used:state.used,chosenDie:state.chosenDie,checkpoint:state.checkpoint,turnPhase:state.turnPhase,turnNumber:state.turnNumber,hordeTurnsLeft:0,hordeHitThisTurn:state.hordeHitThisTurn};
       }
       function scheduleGameProgressSave(){
         if(state.isEditor||!state.gameProgressKey)return;
@@ -2804,8 +2946,8 @@
       }
       function applyGameProgress(progress,source='local'){
         if(!progress||!Number.isFinite(progress.pawn)||!findNode(progress.pawn))return false;
-        for(const key of ['pawn','health','stamina','ammo','keys','faith','sword','shoes','shieldReady','speedBoostTurns','speedBoostExtra','pickupSeq','lastPickupSpawnTurn','wait','horde','dice','used','chosenDie'])if(progress[key]!==undefined)state[key]=progress[key];
-        {const cfg=clampPowerConfig(state.powerConfig);if(progress.stamina===undefined)state.stamina=cfg.initialStamina;if(progress.ammo===undefined)state.ammo=cfg.initialAmmo;normalizeVisibleBars()}state.faith=clampMeter(state.faith);state.sword=clampMeter(state.sword);state.shoes=clampMeter(state.shoes);state.pickups=Array.isArray(progress.pickups)?progress.pickups.filter(item=>item&&findNode(item.nodeId)&&PICKUP_TYPES[item.type]).map(item=>({...item})):[];
+        for(const key of ['pawn','health','stamina','ammo','keys','faith','sword','shoes','shieldReady','speedBoostTurns','speedBoostExtra','pickupSeq','lastPickupSpawnTurn','barricades','housesTravelled','nextCarAt','wait','horde','dice','used','chosenDie'])if(progress[key]!==undefined)state[key]=progress[key];
+        {const cfg=clampPowerConfig(state.powerConfig);if(progress.stamina===undefined)state.stamina=cfg.initialStamina;if(progress.ammo===undefined)state.ammo=cfg.initialAmmo;normalizeVisibleBars()}state.faith=clampMeter(state.faith);state.sword=clampMeter(state.sword);state.shoes=clampMeter(state.shoes);state.pickups=normalizePickups(progress.pickups);state.placedBarricades=normalizePlacedBarricades(progress.placedBarricades);if(progress.barricades===undefined)state.barricades=clampPowerConfig(state.powerConfig).initialBarricades;if(!state.nextCarAt)state.nextCarAt=clampPowerConfig(state.powerConfig).carEveryHouses;state.pendingCarBoost=false;
         state.miniHordes=Array.isArray(progress.miniHordes)?progress.miniHordes:[];
         state.openedBlocks=Array.isArray(progress.openedBlocks)?progress.openedBlocks:[];
         state.openedBlocks.forEach(id=>{const node=findNode(id);if(node)node.blocked=false});
@@ -2942,7 +3084,7 @@
       function importBoard(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),content=parsed&&parsed.content&&Array.isArray(parsed.content.nodes)?parsed.content:parsed;if(!content||!Array.isArray(content.nodes))throw new Error('formato inválido');pushHistory();restore(content);if(parsed.title)state.boardTitle=parsed.title;state.demoVersion=isDemoJogo(parsed)?parsed.version:(content.demoVersion||null);state.demoSnapshot=null;render();scheduleSave();toast('Tabuleiro importado')}catch{toast('Arquivo JSON inválido')}};reader.readAsText(file)}
       function useExample(){const n=findNode(challengeEditingId??state.selected);if(!n){toast('Selecione um nó primeiro');return}if($('challengeSheet').classList.contains('open')){$('challengeType').value='supplies';$('challengeTitle').value='Mochila abandonada';$('challengeText').value='Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.';$('choice1Text').value='Pegar a mochila';$('choice1Keys').value=1;$('choice1Faith').value=25;$('choice1Sword').value=0;$('choice1Shoes').value=25;$('choice1Health').value=0;$('choice1Item').value='';$('choice1Wait').value=0;$('choice1Damage').value=0;$('choice2Text').value='Comer e descansar';$('choice2Keys').value=0;$('choice2Faith').value=0;$('choice2Sword').value=0;$('choice2Shoes').value=0;$('choice2Health').value=20;$('choice2Item').value='';$('choice2Wait').value=0;$('choice2Damage').value=0;toast('Exemplo preenchido · toque em Aplicar');return}pushHistory();n.challenge={type:'supplies',title:'Mochila abandonada',text:'Entre os escombros há uma mochila intacta.\nO que sobrou pode fazer diferença.',image:'',keyRequired:0,shortcutLevel:0,choices:[{text:'Pegar a mochila',rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}},{text:'Comer e descansar',rewards:{keys:0,faith:0,sword:0,shoes:0,health:20,item:'',wait:0,damage:0}}],rewards:{keys:1,faith:25,sword:0,shoes:25,health:0,item:'',wait:0,damage:0}};render();scheduleSave();toast('Exemplo aplicado ao nó')}
       function copyModel(){const model={type:'event',title:'',text:'',image:'',keyRequired:0,shortcutLevel:0,rewards:{keys:0,wait:0,faith:0,sword:0,shoes:0,damage:0}};navigator.clipboard?.writeText(JSON.stringify(model,null,2)).then(()=>toast('Modelo JSON copiado')).catch(()=>toast(JSON.stringify(model)))}
-      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>setNodeTool('challenge');$('hordeTool').onclick=()=>setNodeTool(state.tool==='horde'?'create':'horde');$('tileTool').onclick=()=>openEditorSection('tiles');$('selectTool').onclick=()=>openEditorSection('node');$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});Object.entries(POWER_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.powerConfig=clampPowerConfig({...state.powerConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+      $('editorMode').onclick=stopGame;$('gameMode').onclick=testCurrentBoard;$('testBoardBtn').onclick=testCurrentBoard;$('rollBtn').onclick=rollDice;{const bb=$('barricadeBtn');if(bb)bb.onclick=placeBarricade}document.querySelectorAll('.floating').forEach(el=>{['pointerdown','pointerup','pointercancel','click','wheel','touchstart','touchend'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))});$('fitBtn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;fit()};$('zoomIn').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1.08)};$('zoomOut').onclick=()=>{cancelCameraAnimation();state.cameraFollow=false;zoomBy(1/1.08)};$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('deleteBtn').onclick=()=>state.selected!=null&&deleteNode(state.selected);$('savedBtn').onclick=openSaved;$('newBoardBtn').onclick=openNewBoard;$('tilesBtn').onclick=openTiles;$('tilesFile').onchange=async e=>{if(!e.target.files.length)return;pushHistory();for(const file of e.target.files){if(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png'))continue;const image=await readFile(file),size=await imageSize(image);state.tiles.push({id:`tile-${Date.now()}-${state.tiles.length}-${Math.random().toString(36).slice(2,7)}`,name:file.name,image,...size})}e.target.value='';render();scheduleSave();openTiles()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importBoard(e.target.files[0]);$('exportBtn').onclick=exportBoard;$('exampleBtn').onclick=useExample;$('copyModelBtn').onclick=copyModel;$('challengeTool').onclick=()=>setNodeTool('challenge');$('hordeTool').onclick=()=>setNodeTool(state.tool==='horde'?'create':'horde');$('tileTool').onclick=()=>openEditorSection('tiles');$('selectTool').onclick=()=>openEditorSection('node');$('hordeStepsPerTurn').onchange=()=>{state.hordeStepsPerTurn=clampHordeSteps($('hordeStepsPerTurn').value);render();scheduleSave()};Object.entries(HORDE_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.hordeConfig=clampHordeConfig({...state.hordeConfig,[key]:Number(el.value)});render();scheduleSave()}});Object.entries(POWER_CONTROL_FIELDS).forEach(([id,key])=>{const el=$(id);if(el)el.onchange=()=>{state.powerConfig=clampPowerConfig({...state.powerConfig,[key]:Number(el.value)});render();scheduleSave()}});$('panelToggle').onclick=()=>$('workspace').classList.toggle('panel-open');$('checkpointBtn').onclick=()=>{if(state.mode==='game')respawnAtCheckpoint(true)};$('restartGame').onclick=confirmRestartGame;$('modalClose').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
       $('exportJogoBtn').onclick=exportJogo;$('publishBtn').onclick=openPublish;$('draftBtn').onclick=openDraftSave;$('panelDraftBtn').onclick=openDraftSave;
       $('googleBtn').onclick=toggleGoogleLogin;$('panelGoogleBtn').onclick=toggleGoogleLogin;$('playerGoogleBtn').onclick=toggleGoogleLogin;$('cloudPublishBtn').onclick=openCloudPublish;$('cloudSaveNowBtn').onclick=saveDraftToCloudNow;$('firebaseConfigBtn').onclick=openFirebaseConfig;
       $('panelToggle').onclick=()=>{const open=$('workspace').classList.toggle('panel-open'),label=open?'Fechar painel':'Abrir painel';$('panelToggle').setAttribute('aria-expanded',String(open));$('panelToggle').setAttribute('aria-label',label);$('panelToggle').title=label};

@@ -1,5 +1,5 @@
 {
-  "version": "demo-choices-1",
+  "version": "demo-pickups-ak-barricada-carro-1",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -521,14 +521,14 @@
               }
             },
             {
-              "text": "Encher a garrafa e correr",
+              "text": "Entrar no carro e acelerar",
               "rewards": {
                 "sword": 0,
                 "faith": 0,
                 "shoes": 25,
                 "health": 0,
                 "keys": 0,
-                "item": "patins",
+                "item": "carro",
                 "wait": 0,
                 "damage": 0,
                 "stamina": 0,
@@ -850,30 +850,31 @@
       "shieldCharges": 1,
       "speedExtra": 1,
       "speedTurns": 2,
-      "catalogVersion": 3,
+      "catalogVersion": 4,
       "enabledItems": [
-        "faca",
-        "machado",
-        "pistola",
+        "ak47",
         "barricada",
-        "escudoMetal",
-        "colete",
-        "tenis",
-        "patins",
-        "bicicleta",
-        "motocicleta"
+        "carro"
       ],
       "initialHealth": 100,
       "maxHealth": 100,
       "initialStamina": 100,
       "maxStamina": 100,
-      "initialAmmo": 6,
-      "maxAmmo": 30,
+      "initialAmmo": 50,
+      "maxAmmo": 150,
       "staminaPerHouse": 2,
       "staminaPauseRecovery": 8,
       "staminaChallengeRecovery": 10,
       "ammoPerAttackItem": 4,
-      "ammoCostPerAttack": 2
+      "ammoCostPerAttack": 2,
+      "akAmmoPickup": 30,
+      "akRangePx": 170,
+      "akDamage": 1,
+      "akShotsPerSecond": 6,
+      "initialBarricades": 1,
+      "barricadeDurationTurns": 3,
+      "carEveryHouses": 30,
+      "carAdvanceHouses": 10
     },
     "singleDieVersion": 1
   }

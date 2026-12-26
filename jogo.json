@@ -874,7 +874,10 @@
       "initialBarricades": 1,
       "barricadeDurationTurns": 3,
       "carEveryHouses": 30,
-      "carAdvanceHouses": 10
+      "carAdvanceHouses": 10,
+      "staminaMinSpeedPercent": 35,
+      "staminaWaitRecoveryPerSecond": 6,
+      "hordeStepsPerWaitSecond": 0.4
     },
     "singleDieVersion": 1
   }

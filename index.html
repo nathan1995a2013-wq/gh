@@ -160,6 +160,35 @@
       body.mode-game .inventory span{padding:3px 4px}
     }
 
+
+    /* Bandeja de itens (inventário) na parte de baixo do jogo */
+    .hud{flex-direction:column;align-items:stretch;gap:5px}
+    .item-tray{display:flex;gap:6px;align-items:stretch;padding:5px 6px;background:#0d1617;border:1px solid #344344;border-radius:10px}
+    .item-slot{position:relative;flex:0 0 auto;width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #3a4a47;border-radius:8px;background:#1a2929;color:#dfe6da;padding:2px}
+    .item-slot .item-icon{font-size:19px;line-height:1}
+    .item-slot .item-name{font:700 8px var(--mono);letter-spacing:.02em;color:#aebbb2;white-space:nowrap}
+    .item-slot .item-qty{position:absolute;top:-6px;right:-6px;min-width:18px;padding:1px 4px;border-radius:999px;background:#d8f36a;color:#18211c;font:800 10px var(--mono);text-align:center;box-shadow:0 2px 6px #0009}
+    .item-slot.empty{border-style:dashed;opacity:.45}
+    button.item-slot.usable{border-color:#ffb35c;background:#3a2817;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    button.item-slot.usable:active{transform:scale(.94)}
+    button.item-slot.usable:disabled{opacity:.45;cursor:default}
+    button.item-slot.usable .item-name{color:#ffe2b8}
+    .tray-status{align-self:center;margin-left:auto;font:10px var(--mono);color:#cad2c8;white-space:nowrap;padding:0 2px}
+    .app{grid-template-rows:58px minmax(0,1fr) 112px}
+    body.mode-editor .app{grid-template-rows:58px minmax(0,1fr) 12px}
+    @media(max-width:850px){
+      body.mode-game .app{grid-template-rows:48px minmax(0,1fr) 132px}
+      body.mode-game footer{grid-template-columns:auto 1fr;align-content:center}
+      body.mode-game .hud{grid-column:1/-1;grid-row:2;width:100%}
+      body.mode-game .visible-bars{width:100%}
+      .item-tray{justify-content:flex-start}
+      .item-slot{width:44px;height:44px}
+      .tray-status{font-size:9px}
+    }
+    @media(max-width:850px) and (max-height:500px){
+      body.mode-game .app{grid-template-rows:48px minmax(0,1fr) 116px}
+      .item-slot{width:38px;height:38px}.item-slot .item-icon{font-size:16px}
+    }
     /* Casa de desafio: ferramenta do Nó, folha inferior limpa */
     .challenge-sheet{position:fixed;inset:0;z-index:20;display:none;background:#07101099}
     .challenge-sheet.open{display:block}
@@ -389,7 +418,7 @@
         <div class="visible-bar" id="healthBar"><div class="visible-bar-head"><span>❤ VIDA</span><b id="healthValue">100/100</b></div><div class="visible-bar-track"><div class="visible-bar-fill health" id="healthFill"></div></div></div>
         <div class="visible-bar"><div class="visible-bar-head"><span>⚡ ESTAMINA</span><b id="staminaValue">100/100</b></div><div class="visible-bar-track"><div class="visible-bar-fill stamina" id="staminaFill"></div></div></div>
         <div class="visible-bar"><div class="visible-bar-head"><span>🔫 AK-47</span><b id="ammoValue">50/150</b></div><div class="visible-bar-track"><div class="visible-bar-fill ammo" id="ammoFill"></div></div></div>
-      </div><div class="inventory"><span id="keysHud">Chaves 0</span><button type="button" id="barricadeBtn" title="Posicionar uma barricada atrás de você">🚧 Barricada ×1</button><span id="hordeHud">Horda atrás de você</span></div></div>
+      </div><div class="item-tray" aria-label="Bandeja de itens"><button type="button" class="item-slot usable" id="barricadeBtn" title="Toque para posicionar a barricada na casa anterior, entre você e a horda" aria-label="Posicionar barricada na casa anterior, entre você e a horda"><span class="item-icon">🚧</span><span class="item-name">Barricada</span><b class="item-qty" id="barricadeQty">×1</b></button><div class="item-slot" title="Chaves no inventário"><span class="item-icon">🔑</span><span class="item-name">Chave</span><b class="item-qty" id="keysHud">×0</b></div><div class="item-slot" title="Tiros da AK-47"><span class="item-icon">🔫</span><span class="item-name">AK-47</span><b class="item-qty" id="ammoTrayQty">50</b></div><div class="item-slot empty" aria-hidden="true"><span class="item-icon">·</span><span class="item-name">Vazio</span></div><span class="tray-status" id="hordeHud">Horda atrás de você</span></div></div>
     </footer>
   </div>
   <section class="challenge-sheet" id="tuningSheet" aria-hidden="true" aria-label="Ajustes do jogador e da horda">
@@ -701,7 +730,7 @@
         $('rollBtn').disabled=!playerTurn||!!state.dice||state.nodes.length===0||state.health<=0;
         $('die1').textContent=state.dice?state.dice[0]:'·';$('die1').classList.toggle('selected',!!state.dice);
         $('turnNote').textContent=state.mode!=='game'?'Crie uma trilha para jogar':state.turnPhase==='intro'?'Abertura · correndo':state.turnPhase==='running'?'Correndo · a horda vem atrás':state.waitSeconds>0?`Esperando ${Math.ceil(state.waitSeconds)}s · a horda continua`:state.dice?`Dado ${state.dice[0]} · toque numa casa destacada`:'Jogue o dado · pausado';
-        {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`Chaves ${state.keys}`;{const bb=$('barricadeBtn');if(bb){bb.textContent=`🚧 Barricada ×${state.barricades||0}`;bb.disabled=state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!(state.barricades>0)}}$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · AK-47 ${Math.round(state.ammo)} tiros · Barricadas: ${state.barricades||0} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
+        {const cfg=normalizeVisibleBars();const pct=(v,m)=>m?Math.max(0,Math.min(100,v/m*100)):0;$('healthValue').textContent=`${Math.round(state.health)}/${cfg.maxHealth}`;$('healthFill').style.width=pct(state.health,cfg.maxHealth)+'%';$('healthFill').style.background=state.health<cfg.maxHealth*.35?'#ff875d':'#b4db73';$('staminaValue').textContent=`${Math.round(state.stamina)}/${cfg.maxStamina}`;$('staminaFill').style.width=pct(state.stamina,cfg.maxStamina)+'%';$('ammoValue').textContent=`${Math.round(state.ammo)}/${cfg.maxAmmo}`;$('ammoFill').style.width=pct(state.ammo,cfg.maxAmmo)+'%'}$('keysHud').textContent=`×${state.keys||0}`;$('ammoTrayQty').textContent=`${Math.round(state.ammo)}`;{const bb=$('barricadeBtn');if(bb){$('barricadeQty').textContent=`×${state.barricades||0}`;bb.classList.toggle('empty',!(state.barricades>0));bb.disabled=state.mode!=='game'||state.turnPhase!=='player'||state.hordeAnimating||!(state.barricades>0)}}$('hordeHud').textContent=state.mode!=='game'?'Horda por turnos':state.horde!=null?(hordeDist===0?'Horda aqui!':hordeDist==null?'Horda sem rota':`Horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'Horda atrás de você';$('inventoryDetail').textContent=`Vida ${Math.round(state.health)} · Estamina ${Math.round(state.stamina)} · AK-47 ${Math.round(state.ammo)} tiros · Barricadas: ${state.barricades||0} · Chaves: ${state.keys}`;$('gameObjective').textContent=state.mode==='game'&&state.turnPhase==='intro'?`Abertura · correndo para o nó 1 · ${hordeStatus}.`:state.mode==='game'&&state.turnPhase==='running'?`Turno ${state.turnNumber} · correndo · ${hordeStatus}.`:state.pawn!=null?`Turno ${state.turnNumber} · peão no nó ${findNode(state.pawn)?.label||state.pawn} · ${hordeStatus}.`:'Avance pelo percurso e alcance os checkpoints ⚑.';$('checkpointInfo').textContent=state.checkpoint?`Checkpoint atual: nó ${findNode(state.checkpoint.nodeId)?.label||state.checkpoint.nodeId} ⚑ · progresso salvo neste aparelho.`:'Nenhum checkpoint alcançado ainda.';
         updateHistoryButtons();renderNodeEditor();
       }
       function renderNodeEditor(){const node=findNode(state.selected);const root=$('nodeEditor');if(!node){root.innerHTML='<div class="empty-panel">Selecione um nó para editar suas propriedades.<br><br>Arraste o tabuleiro para navegar. Segure um nó por meio segundo para movê-lo.</div>';return}
@@ -1106,8 +1135,8 @@
         const fromId=preds[0],cfg=clampPowerConfig(state.powerConfig);
         state.barricades--;
         state.placedBarricades=[...(state.placedBarricades||[]),{fromId,toId:state.pawn,placedTurn:state.turnNumber,expiresAfterTurn:state.turnNumber+cfg.barricadeDurationTurns-1}];
-        toast(`🚧 Barricada posicionada atrás de você · segura a horda por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}`);
-        $('gameLog').textContent=`Barricada posicionada entre os nós ${findNode(fromId)?.label||fromId} e ${findNode(state.pawn)?.label||state.pawn}. A horda não passa por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}. Restam ${state.barricades} no inventário.`;
+        toast(`🚧 Barricada na casa anterior, entre você e a horda · segura por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}`);
+        $('gameLog').textContent=`Barricada posicionada na casa anterior (nó ${findNode(fromId)?.label||fromId}), entre você e a horda. A horda não passa por ${cfg.barricadeDurationTurns} turno${cfg.barricadeDurationTurns===1?'':'s'}. Restam ${state.barricades} no inventário.`;
         render();scheduleGameProgressSave();
         return true;
       }
@@ -1181,7 +1210,7 @@
         for(const item of state.pickups){
           const node=findNode(item.nodeId);if(!node)continue;
           const info=pickupItem(item);if(!info)continue;const el=document.createElement('div');el.className=`pickup ${item.type}${item.itemId==='carro'?' car':''}`;el.innerHTML=`<span>${info.icon}</span><span class="pickup-name">${info.name}</span>`;
-          el.title=item.itemId==='carro'?'Carro: passe por ele para entrar e avançar rápido':item.itemId==='barricada'?'Barricada: passe por cima para guardar no inventário':'AK-47: passe por cima para pegar tiros';
+          el.title=item.itemId==='carro'?'Carro: passe por ele para entrar e avançar rápido':item.itemId==='barricada'?'Barricada: passe por cima para guardar na bandeja de itens':'AK-47: passe por cima para pegar tiros';
           el.style.left=node.x+'px';el.style.top=node.y+'px';root.append(el);
         }
         for(const bar of state.placedBarricades||[]){
@@ -1217,7 +1246,7 @@
         }else if(item.itemId==='barricada'){
           state.barricades=(state.barricades||0)+1;
           toast(`🚧 Barricada guardada · inventário ×${state.barricades}`);
-          $('gameLog').textContent=`Barricada no inventário (×${state.barricades}). Toque em 🚧 Barricada no seu turno para posicionar atrás de você.`;
+          $('gameLog').textContent=`Barricada na bandeja de itens (×${state.barricades}). No seu turno, toque nela para posicionar na casa anterior, entre você e a horda.`;
         }else if(item.itemId==='carro'){
           state.nextCarAt=(Number(state.nextCarAt)||cfg.carEveryHouses)+cfg.carEveryHouses;
           toast(`🚗 Você entrou no carro! Avançando umas ${cfg.carAdvanceHouses} casas…`);

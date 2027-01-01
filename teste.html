@@ -8,6 +8,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="description" content="Jogue tabuleiros digitais no navegador, online ou offline neste aparelho.">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/rastro.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -239,6 +240,23 @@
     @keyframes pawnHeal{30%{filter:drop-shadow(0 0 18px #8fe388) brightness(1.5)}}
     @keyframes pawnHurt{20%{margin-left:-7px;filter:drop-shadow(0 0 16px #ff5a3c) brightness(1.7) sepia(1) hue-rotate(-45deg)}45%{margin-left:6px}70%{margin-left:-4px}100%{margin-left:0}}
     @media(max-width:520px){.challenge-card{max-height:92dvh}.challenge-grid{grid-template-columns:1fr 1fr}.challenge-foot button{font-size:11px}}
+    .scene-actor{position:absolute;width:74px;height:54px;transform:translate(-50%,-88%);z-index:2700;pointer-events:none;filter:drop-shadow(0 6px 8px #000a)}
+    .scene-actor .body{position:absolute;left:12px;top:28px;width:48px;height:17px;border-radius:999px;background:linear-gradient(90deg,#315f7d,#7a3b35);transform:rotate(-8deg)}
+    .scene-actor .head{position:absolute;left:2px;top:20px;width:22px;height:22px;border-radius:50%;background:#e8b083;border:3px solid #3a2417}
+    .scene-actor .leg{position:absolute;left:52px;top:34px;width:24px;height:8px;border-radius:999px;background:#263735;transform:rotate(12deg)}
+    .scene-actor .leg.two{top:43px;transform:rotate(-5deg)}
+    .scene-actor .wound{position:absolute;left:34px;top:31px;width:15px;height:10px;border-radius:50%;background:#c92f2f;box-shadow:0 0 0 4px #fff3}
+    .scene-actor .label{position:absolute;left:50%;top:-17px;transform:translateX(-50%);padding:2px 7px;border-radius:999px;background:#101b1ce8;color:#ffe2b8;font:800 10px var(--mono);white-space:nowrap}
+    .scene-actor.choice{animation:scenePulse 1s ease-in-out infinite}
+    .scene-actor.healing .wound{background:#7ed957}.scene-actor.healing:after{content:'✚ ❤ ✚';position:absolute;left:18px;top:-4px;color:#b4ff9a;font-size:17px;font-weight:900;animation:sceneHearts .8s ease-in-out infinite alternate;text-shadow:0 2px 6px #000}
+    .scene-actor.healed .body{transform:rotate(-72deg) translate(-12px,-8px)}.scene-actor.healed .head{left:22px;top:2px}.scene-actor.healed .leg{display:none}.scene-actor.healed .wound{background:#fff}
+    .scene-progress{position:absolute;left:8px;right:8px;bottom:-8px;height:6px;border-radius:99px;background:#0009;overflow:hidden;display:none}.scene-actor.healing .scene-progress{display:block}.scene-progress i{display:block;height:100%;width:0;background:#b4ff9a;animation:sceneProgress var(--scene-duration,5s) linear forwards}
+    @keyframes scenePulse{50%{transform:translate(-50%,-96%) scale(1.06)}}@keyframes sceneHearts{to{transform:translateY(-9px) scale(1.12)}}@keyframes sceneProgress{to{width:100%}}
+    .scene-choices{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:13;display:none;gap:10px;width:min(560px,calc(100% - 20px))}
+    .scene-choices.show{display:flex}.scene-choice{flex:1;min-height:72px;border:3px solid #ffe2b8;border-radius:16px;background:#3a2817f2;color:#fff;font:900 18px var(--display);box-shadow:0 10px 28px #000a;cursor:pointer;touch-action:manipulation;padding:10px}
+    .scene-choice small{display:block;font:700 11px var(--mono);color:#ffe2b8;margin-top:4px}.scene-choice:active{transform:scale(.97)}
+    .scene-caption{position:absolute;left:50%;bottom:102px;transform:translateX(-50%);z-index:13;display:none;max-width:calc(100% - 24px);padding:8px 13px;border-radius:999px;background:#101b1ce8;color:#fff;font:800 14px var(--display);text-align:center;box-shadow:0 8px 24px #000a}
+    .scene-caption.show{display:block}
   </style>
 </head>
 <body class="player-mode">
@@ -289,7 +307,7 @@
         <div class="empty-note" id="emptyNote"><strong id="emptyTitle">Jogo em construção</strong><span id="emptyDescription">Volte mais tarde.</span></div>
         <div class="phase-tag" id="phaseTag">JOGO · correndo</div>
         <div class="floating zoom-tools"><button class="icon-btn" id="fitBtn" title="Encaixar tabuleiro" aria-label="Encaixar tabuleiro">⤢</button><button class="icon-btn" id="zoomOut" title="Diminuir zoom" aria-label="Diminuir zoom">−</button><button class="icon-btn" id="zoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button></div>
-        <div class="hint" id="boardHint">Selecione uma casa iluminada para mover</div><div class="fork-choices" id="forkChoices" aria-label="Escolha a direção da bifurcação"></div>
+        <div class="hint" id="boardHint">Selecione uma casa iluminada para mover</div><div class="fork-choices" id="forkChoices" aria-label="Escolha a direção da bifurcação"></div><div class="scene-caption" id="sceneCaption" aria-live="polite"></div><div class="scene-choices" id="sceneChoices" aria-label="Ações da cena"></div>
       </section>
       <aside id="sidePanel">
         <div class="sheet-handle" aria-hidden="true"></div><div class="mobile-drawer-head"><strong id="mobileDrawerTitle">Painel</strong><button class="icon-btn" id="panelClose" title="Fechar painel" aria-label="Fechar painel">×</button></div>
@@ -443,6 +461,8 @@
           <div class="challenge-grid"><div class="field"><label>Tipo</label><select id="challengeType"><option value="event">Evento</option><option value="wait">Espera</option><option value="block">Bloqueio</option><option value="ambush">Emboscada</option><option value="supplies">Suprimentos</option></select></div>
           <div class="field"><label>Título</label><input id="challengeTitle" maxlength="80" placeholder="Ex.: O portão enferrujado"></div></div>
           <div class="field"><label>Texto ou pergunta (até 6 linhas)</label><textarea id="challengeText" rows="4" placeholder="Descreva o que acontece ou pergunte ao jogador..."></textarea></div>
+          <div class="challenge-grid"><div class="field"><label>Ator na cena (no mapa)</label><select id="challengeActor"><option value="">Nenhum — só texto/modal</option><option value="wounded">🧍 Pessoa ferida na estrada</option></select></div><div class="field"><label>Tempo da ação de ajudar (segundos)</label><input id="challengeSceneSeconds" type="number" min="1" max="60" step="0.5" value="5"></div></div>
+          <p class="panel-sub">Com ator, a decisão acontece no mapa: o personagem aparece na estrada, o jogador para e escolhe a ação. Ajudar executa a animação de cura enquanto a horda se aproxima.</p>
           <div class="field"><label>Imagem (opcional)</label><input id="challengeImage" type="file" accept="image/*"></div>
         </div>
         <div class="challenge-section"><h3>2 · Duas escolhas do jogador</h3>
@@ -496,8 +516,8 @@
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <div class="health-flash" id="healthFlash" aria-hidden="true"></div>
-<script>window.RASTRO_JOGO={
-  "version": "demo-sem-dado-decisoes-1",
+  <script>window.RASTRO_JOGO={
+  "version": "demo-cena-pessoa-ferida-1",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -733,54 +753,51 @@
           4
         ],
         "challenge": {
-          "type": "supplies",
-          "title": "Mochila abandonada",
-          "text": "Entre os escombros há uma mochila intacta.\nVocê encontra uma chave.",
+          "type": "event",
+          "actor": "wounded",
+          "sceneSeconds": 5,
+          "title": "Pessoa ferida na estrada",
+          "text": "Uma pessoa ferida está caída na estrada.",
           "image": "",
           "keyRequired": 0,
           "shortcutLevel": 0,
-          "rewards": {
-            "sword": 0,
-            "faith": 25,
-            "shoes": 25,
-            "health": 0,
-            "keys": 1,
-            "item": "",
-            "damage": 0,
-            "waitSeconds": 0
-          },
           "choices": [
             {
-              "text": "Pegar a mochila",
+              "text": "Ajudar",
               "rewards": {
                 "sword": 0,
-                "faith": 25,
+                "faith": 0,
                 "shoes": 25,
                 "health": 0,
-                "keys": 1,
-                "item": "",
-                "damage": 0,
-                "stamina": 0,
+                "stamina": 10,
                 "ammo": 0,
-                "waitSeconds": 0
+                "keys": 0,
+                "item": "",
+                "waitSeconds": 5,
+                "damage": 0
               }
             },
             {
-              "text": "Comer e descansar",
+              "text": "Seguir",
               "rewards": {
                 "sword": 0,
                 "faith": 0,
                 "shoes": 0,
-                "health": 20,
+                "health": 0,
+                "stamina": 0,
+                "ammo": 0,
                 "keys": 0,
                 "item": "",
-                "damage": 0,
-                "stamina": 20,
-                "ammo": 0,
-                "waitSeconds": 0
+                "waitSeconds": 0,
+                "damage": 0
               }
             }
-          ]
+          ],
+          "rewards": {
+            "shoes": 25,
+            "stamina": 10,
+            "waitSeconds": 5
+          }
         }
       },
       {
@@ -1381,8 +1398,19 @@
     },
     "singleDieVersion": 1
   }
-};</script>
-  <script>
+};window.RASTRO_FIREBASE_CONFIG={
+  "firebaseConfig": {
+    "apiKey": "AIzaSyDG3Bl_thvaCvt53Dy5paFCtaZXJDgjzio",
+    "authDomain": "rastro-1d305.firebaseapp.com",
+    "projectId": "rastro-1d305",
+    "storageBucket": "rastro-1d305.firebasestorage.app",
+    "messagingSenderId": "299950658106",
+    "appId": "1:299950658106:web:6e94b3c25a569a2cd65b03",
+    "measurementId": "G-B11L97PY8K"
+  }
+}
+;</script>
+<script>
     (()=>{
       const STORAGE_KEY='rastro-board-v1', SAVED_KEY='rastro-saved-boards-v1';
       const GAME_CACHE_KEY='rastro-jogo-cache-v1', GAME_PROGRESS_KEY='rastro-game-progress-v1';
@@ -1605,6 +1633,7 @@
         const nodesEl=$('nodes');nodesEl.replaceChildren();$('edges').replaceChildren();$('emptyNote').hidden=state.nodes.length>0;$('emptyTitle').textContent=state.isEditor?'Desenhe seu percurso':'Jogo em construção';$('emptyDescription').textContent=state.isEditor?'Toque para criar o nó -10: desenhe a abertura -10 até 0, depois o 1':'Volte mais tarde.';
         state.nodes.forEach(node=>{(node.edges||[]).forEach(target=>{const dest=findNode(target);if(!dest)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',node.x);line.setAttribute('y1',node.y);line.setAttribute('x2',dest.x);line.setAttribute('y2',dest.y);line.setAttribute('class',`edge ${isOpeningNode(node)&&isOpeningNode(dest)?'opening-edge':''} ${state.origin===node.id?'selected':''} ${state.turnPhase==='fork'&&node.id===state.pawn&&state.moveTarget?.reachable?.has(dest.id)?'fork-edge':state.moveTarget?.path?.includes(node.id)&&state.moveTarget?.path?.includes(dest.id)?'reachable-forward':''}`);$('edges').append(line)})});
         state.nodes.forEach(node=>{const el=document.createElement('button');el.className='node';el.dataset.id=node.id;el.textContent=node.label||node.id;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.zIndex=String(2000+Math.max(0,Math.min(900,Math.round(node.y/10))));el.title=`Nó ${node.label||node.id}`;if(isOpeningNode(node))el.classList.add('opening');if(state.origin===node.id)el.classList.add('origin');if(state.selected===node.id)el.classList.add('start');if(node.challenge?.type&&node.challenge.type!=='none')el.classList.add('challenge');if(node.horde)el.classList.add('horde-house');if(node.checkpoint)el.classList.add('checkpoint');if(node.blocked)el.classList.add('blocked');if(node.hiddenShortcut)el.classList.add('hidden-route');if(state.mode==='game'&&state.moveTarget){const kind=state.moveTarget.reachable.get(node.id);if(kind){el.classList.add(kind);if(state.turnPhase==='fork')el.classList.add('fork-target')}else if(node.id!==state.pawn)el.classList.add('out-of-range')}if(state.mode==='game'&&!state.hordeAnimating&&state.pawn===node.id)el.classList.add('pawn');if(!state.hordeAnimating&&state.horde===node.id)el.classList.add('horde');if(state.miniHordes.includes(node.id))el.classList.add('mini-horde');nodesEl.append(el)});
+        state.nodes.forEach(node=>{if(challengeActor(node.challenge||{})!=='wounded')return;const el=document.createElement('div');const phase=state.sceneAction?.nodeId===node.id?state.sceneAction.phase:'';el.className=`scene-actor wounded ${phase}`;el.style.left=node.x+'px';el.style.top=node.y+'px';el.style.setProperty('--scene-duration',(state.sceneAction?.seconds||challengeSceneSeconds(node.challenge))+'s');el.innerHTML=`<span class="label">${phase==='healing'?'curando…':phase==='healed'?'obrigado!':'pessoa ferida'}</span><span class="head"></span><span class="body"></span><span class="wound"></span><span class="leg"></span><span class="leg two"></span><span class="scene-progress"><i></i></span>`;nodesEl.append(el)});
         const hordeDist=state.mode==='game'?hordeDistance():null,hordeStatus=state.horde!=null?(hordeDist===0?'a horda alcançou você':hordeDist==null?'horda sem rota até você':`horda a ${hordeDist} casa${hordeDist===1?'':'s'}`):'a horda está atrás de você';
         $('phaseTag').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`EDITOR · próximo nó ${nextNodeId()} conecta no nó ${findNode(state.origin).label||state.origin}`:'EDITOR · crie a abertura -10 até 0'):(state.turnPhase==='intro'?'ABERTURA · correndo para o nó 1':state.turnPhase==='running'?'CORRENDO · a horda vem atrás':state.turnPhase==='fork'?'BIFURCAÇÃO · escolha a direção — a horda vem':state.turnPhase==='decision'?'DECISÃO · escolha um caminho':'CORRENDO SOZINHO · a horda vem atrás');
         $('boardHint').textContent=state.mode==='editor'?(state.origin!=null&&findNode(state.origin)?`Toque no tabuleiro: o nó ${nextNodeId()} nasce conectado ao nó ${findNode(state.origin).label||state.origin} · toque num nó para conectar a partir dele`:'Toque no tabuleiro para criar o nó -10: crie a abertura -10 até 0, depois o 1'):(state.turnPhase==='intro'?`Abertura: fuja para o nó 1 · ${hordeStatus}`:state.turnPhase==='running'?`Você e a horda correndo ao mesmo tempo · ${hordeStatus}`:`A horda continua vindo enquanto você decide · ${hordeStatus}`);
@@ -1644,6 +1673,8 @@
         if(flash){flash.classList.remove('gain','loss');void flash.offsetWidth;flash.classList.add(gain?'gain':'loss');setTimeout(()=>flash.classList.remove('gain','loss'),1000);}
         if(pawn){pawn.classList.remove('health-gain','health-loss');void pawn.offsetWidth;pawn.classList.add(gain?'health-gain':'health-loss');setTimeout(()=>pawn.classList.remove('health-gain','health-loss'),1000);}
       }
+      function challengeActor(c={}){if(c.actor==='wounded')return'wounded';const txt=`${c.title||''} ${c.text||''} ${(c.choices||[]).map(x=>x.text||'').join(' ')}`.toLowerCase();return /ferid|machucad|sangrando|sobrevivente ca[ií]do/.test(txt)?'wounded':''}
+      function challengeSceneSeconds(c={}){return Math.max(1,Math.min(60,Number(c.sceneSeconds)||5))}
       function normalizeChallengeRewards(raw={}){const r=raw&&typeof raw==='object'?raw:{};return{sword:Number(r.sword)||0,faith:Number(r.faith)||0,shoes:Number(r.shoes)||0,health:Number(r.health)||0,stamina:Number(r.stamina)||0,ammo:Number(r.ammo)||0,keys:Math.max(0,Number(r.keys)||0),item:normalizeItemId(r.item),wait:Math.max(0,Number(r.waitSeconds??r.waitTime??(Number(r.wait)||0)*5)||0),waitSeconds:Math.max(0,Number(r.waitSeconds??r.waitTime??(Number(r.wait)||0)*5)||0),damage:Math.max(0,Number(r.damage)||0)}}
       function normalizeChallengeChoices(c={}){
         const rawSource=c.choices??c.options??c.opcoes;
@@ -1674,7 +1705,7 @@
         state.selected=node.id;challengeEditingId=node.id;
         const c=node.challenge||{};challengeDraftImage=c.image||'';
         $('challengeSheetSub').textContent=`Nó ${node.label||node.id} · texto e duas escolhas, cada uma com suas recompensas`;
-        $('challengeType').value=c.type&&c.type!=='none'?c.type:'event';
+        $('challengeType').value=c.type&&c.type!=='none'?c.type:'event';$('challengeActor').value=challengeActor(c);$('challengeSceneSeconds').value=challengeSceneSeconds(c);
         $('challengeTitle').value=c.title||'';$('challengeText').value=c.text||'';
         $('keyRequired').value=Number(c.keyRequired)||0;$('shortcutLevel').value=Number(c.shortcutLevel)||0;
         normalizeChallengeChoices(c).forEach((choice,i)=>{const n=i+1,cr=choice.rewards;$('choice'+n+'Text').value=choice.text;$('choice'+n+'Sword').value=cr.sword;$('choice'+n+'Faith').value=cr.faith;$('choice'+n+'Shoes').value=cr.shoes;$('choice'+n+'Health').value=cr.health;$('choice'+n+'Stamina').value=cr.stamina;$('choice'+n+'Ammo').value=cr.ammo;$('choice'+n+'Keys').value=cr.keys;$('choice'+n+'Item').value=cr.item;$('choice'+n+'Wait').value=cr.waitSeconds;$('choice'+n+'Damage').value=cr.damage});
@@ -1690,7 +1721,7 @@
         const node=findNode(challengeEditingId);if(!node){closeChallengeEditor();return}
         pushHistory();
         const choices=[1,2].map(n=>({text:$('choice'+n+'Text').value.trim()||(n===1?'Aceitar':'Seguir em frente'),resultImage:sanitizeResultImage($('choice'+n+'ResultImageUrl').value)||(challengeDraftResultImages[n-1].startsWith('data:')?challengeDraftResultImages[n-1]:''),rewards:normalizeChallengeRewards({sword:$('choice'+n+'Sword').value,faith:$('choice'+n+'Faith').value,shoes:$('choice'+n+'Shoes').value,health:$('choice'+n+'Health').value,stamina:$('choice'+n+'Stamina').value,ammo:$('choice'+n+'Ammo').value,keys:$('choice'+n+'Keys').value,item:$('choice'+n+'Item').value,waitSeconds:$('choice'+n+'Wait').value,damage:$('choice'+n+'Damage').value})}));
-        node.challenge={...(node.challenge||{}),type:$('challengeType').value,title:$('challengeTitle').value.trim(),text:$('challengeText').value.split('\n').slice(0,6).join('\n'),image:challengeDraftImage||'',keyRequired:Math.max(0,Number($('keyRequired').value)||0),shortcutLevel:Math.max(0,Number($('shortcutLevel').value)||0),choices,rewards:{...choices[0].rewards}};
+        node.challenge={...(node.challenge||{}),actor:$('challengeActor').value,sceneSeconds:challengeSceneSeconds({sceneSeconds:$('challengeSceneSeconds').value}),type:$('challengeType').value,title:$('challengeTitle').value.trim(),text:$('challengeText').value.split('\n').slice(0,6).join('\n'),image:challengeDraftImage||'',keyRequired:Math.max(0,Number($('keyRequired').value)||0),shortcutLevel:Math.max(0,Number($('shortcutLevel').value)||0),choices,rewards:{...choices[0].rewards}};
         node.blocked=$('challengeBlocked').checked;node.hiddenShortcut=$('challengeShortcut').checked;
         state.selected=node.id;closeChallengeEditor();render();scheduleSave();toast(`✦ Casa de desafio aplicada ao nó ${node.label||node.id}`);
       }
@@ -2894,11 +2925,11 @@
         state.selected=id;state.origin=null;render();
         if(isDecisionNode(node))openChallengePreview(node,'inspect');
       }
-      async function runWaitTime(seconds){
+      async function runWaitTime(seconds,label=''){
         const cfg=clampPowerConfig(state.powerConfig);
         const hordeSteps=Math.max(0,Math.round(seconds*cfg.hordeStepsPerWaitSecond));
-        toast(`⏳ Esperando ${Math.ceil(seconds)}s — a horda não para…`);
-        $('gameLog').textContent=`Você espera ${Math.ceil(seconds)}s recuperando estamina — e a horda continua avançando.`;
+        toast(label||`⏳ Esperando ${Math.ceil(seconds)}s — a horda não para…`);
+        $('gameLog').textContent=label?`${label} A horda continua se aproximando.`:`Você espera ${Math.ceil(seconds)}s recuperando estamina — e a horda continua avançando.`;
         state.waitSeconds=seconds;render();
         const result=await animateRun({playerPath:[state.pawn],hordeSteps,miniSteps:Math.ceil(hordeSteps/2),durationMs:Math.max(300,seconds*1000),waitSeconds:seconds,hordeContinuous:true});
         state.waitSeconds=0;
@@ -3049,7 +3080,44 @@
       function readFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
       function imageSize(source){return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({width:state.tileSize,height:state.tileSize});image.src=source})}
       function showModal(title,sub,body,actions=[]){$('modalTitle').textContent=title;$('modalSub').textContent=sub||'';$('modalBody').innerHTML=body;$('modalFoot').replaceChildren();actions.forEach(({label,primary,run})=>{const b=document.createElement('button');b.className=`quiet-btn ${primary?'primary':''}`;b.textContent=label;b.onclick=run;$('modalFoot').append(b)});if(!$('modal').open)$('modal').showModal()}
+      function openSceneChoice(node){
+        return new Promise(resolve=>{
+          const c=node.challenge||{},choices=normalizeChallengeChoices(c),seconds=challengeSceneSeconds(c);
+          state.challengeChoicePending=true;state.weaponAimMode=false;state.barricadePlaceMode=false;
+          state.sceneAction={nodeId:node.id,phase:'choice',seconds};
+          const box=$('sceneChoices'),caption=$('sceneCaption');
+          caption.textContent='Uma pessoa ferida na estrada. O que fazer?';caption.classList.add('show');
+          box.replaceChildren();box.classList.add('show');
+          framePoints([findNode(state.pawn),node],{pad:110,maxZoom:1.05,onlyIfNeeded:true});
+          let done=false;
+          const finish=choice=>{if(done)return;done=true;box.classList.remove('show');caption.classList.remove('show');state.challengeChoicePending=false;render();resolve(choice)};
+          choices.forEach((choice,index)=>{
+            const b=document.createElement('button');b.type='button';b.className='scene-choice';
+            const label=index===0&&/^(aceitar|pegar|ajudar)/i.test(choice.text)?'🤲 Ajudar':index===1&&/^(seguir|ignorar|continuar)/i.test(choice.text)?'🏃 Seguir':choice.text;
+            b.innerHTML=`${escapeHtml(label)}<small>${index===0?'parar e cuidar dela':'continuar correndo'}</small>`;
+            b.addEventListener('pointerdown',e=>e.stopPropagation());
+            b.addEventListener('click',async e=>{
+              e.stopPropagation();if(done)return;box.classList.remove('show');
+              const r=normalizeChallengeRewards(choice.rewards);
+              if(index===0){
+                state.sceneAction={nodeId:node.id,phase:'healing',seconds};caption.textContent='Você para e cuida dela… a horda se aproxima!';render();
+                await runWaitTime(Math.max(seconds,r.waitSeconds||0),'✚ Curando o sobrevivente ferido…');
+                state.sceneAction={nodeId:node.id,phase:'healed',seconds};caption.textContent='Ela consegue se levantar. Obrigado!';render();
+                await new Promise(r=>setTimeout(r,800));
+              }else{
+                state.sceneAction={nodeId:node.id,phase:'choice',seconds};caption.textContent='Você segue correndo…';render();
+                await new Promise(r=>setTimeout(r,450));
+              }
+              state.sceneAction=null;
+              finish({...choice,rewards:{...r,wait:0,waitSeconds:0}});
+            });
+            box.append(b);
+          });
+          render();
+        });
+      }
       function openChallengeChoice(node){
+        if(challengeActor(node.challenge||{})==='wounded')return openSceneChoice(node);
         return new Promise(resolve=>{
           const c=node.challenge||{},choices=normalizeChallengeChoices(c);
           state.challengeChoicePending=true;state.weaponAimMode=false;state.barricadePlaceMode=false;

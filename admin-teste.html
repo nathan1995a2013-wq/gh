@@ -3049,6 +3049,27 @@
       function readFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
       function imageSize(source){return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({width:state.tileSize,height:state.tileSize});image.src=source})}
       function showModal(title,sub,body,actions=[]){$('modalTitle').textContent=title;$('modalSub').textContent=sub||'';$('modalBody').innerHTML=body;$('modalFoot').replaceChildren();actions.forEach(({label,primary,run})=>{const b=document.createElement('button');b.className=`quiet-btn ${primary?'primary':''}`;b.textContent=label;b.onclick=run;$('modalFoot').append(b)});if(!$('modal').open)$('modal').showModal()}
+      function openChallengeChoice(node){
+        return new Promise(resolve=>{
+          const c=node.challenge||{},choices=normalizeChallengeChoices(c);
+          state.challengeChoicePending=true;state.weaponAimMode=false;state.barricadePlaceMode=false;
+          const img=sanitizeResultImage(c.image);
+          const body=`${img?`<img class="challenge-image" src="${img}" alt="">`:''}<p class="preview-copy">${escapeHtml(c.text||'Você chegou a uma casa de decisão. O que fazer?')}</p>`;
+          let done=false;
+          const finish=choice=>{if(done)return;done=true;state.challengeChoicePending=false;$('modal').close();render();resolve(choice)};
+          showModal(c.title||'Casa de decisão','✦ Escolha — sem dicas',body,choices.map(choice=>({label:choice.text,primary:true,run:()=>{
+            const theme=choiceResultTheme(choice),r=normalizeChallengeRewards(choice.rewards),delta=r.health-r.damage;
+            const resultBody=choice.resultImage?`<img class="challenge-image" src="${choice.resultImage}" alt=""><p class="preview-copy">${escapeHtml(theme.caption)}</p>`:`<div class="empty-panel" style="text-align:center;font-size:64px;padding:28px 12px">${theme.icon}<p class="preview-copy" style="font-size:16px">${escapeHtml(theme.caption)}${delta?` <strong>${delta>0?'+':'−'}${Math.abs(delta)} ❤</strong>`:''}</p></div>`;
+            showModal(choice.text,'Resultado da decisão',resultBody,[{label:'Continuar',primary:true,run:()=>finish(choice)}]);
+          }})));
+          $('modal').oncancel=e=>{if(state.challengeChoicePending)e.preventDefault()};
+          render();
+        });
+      }
+      function openChallengePreview(node){
+        const c=node.challenge||{},choices=normalizeChallengeChoices(c);
+        showModal(c.title||'Casa de decisão','✦ Casa de decisão',`<p class="preview-copy">${escapeHtml(c.text||'')}</p>`,choices.map(choice=>({label:choice.text,run:()=>$('modal').close()})));
+      }
       function openTiles(){
         const choices=state.tiles.map(tile=>`<button class="tile-choice ${state.selectedTile===tile.id?'active':''}" data-tile="${tile.id}" title="${escapeHtml(tile.name)}" style="background-image:url('${tile.image}')"><span class="tile-name">${escapeHtml(String(tile.name||'tile').replace(/\.[^.]+$/,''))}</span></button>`).join('');
         const html=`<div class="panel-actions"><button class="quiet-btn primary" id="addTilesBtn">Adicionar PNGs</button><button class="quiet-btn" id="clearTilesBtn">Apagar cenário</button></div><div class="tile-palette">${choices}<button class="tile-choice erase ${state.selectedTile==='eraser'?'active':''}" data-tile="eraser" title="Apagar">×</button></div><p class="panel-sub">Selecione um tile, feche esta janela e clique ou arraste no tabuleiro para pintar.</p>`;

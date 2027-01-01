@@ -1,5 +1,5 @@
 {
-  "version": "demo-pickups-ak-barricada-carro-1",
+  "version": "demo-sem-dado-decisoes-1",
   "title": "Rastro — demonstração (substitua pelo seu jogo)",
   "content": {
     "nodes": [
@@ -878,7 +878,8 @@
       "staminaMinSpeedPercent": 35,
       "staminaWaitRecoveryPerSecond": 6,
       "hordeStepsPerWaitSecond": 0.4,
-      "staminaDrainSeconds": 20
+      "staminaDrainSeconds": 20,
+      "decisionEveryHouses": 0
     },
     "singleDieVersion": 1
   }
